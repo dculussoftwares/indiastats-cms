@@ -357,6 +357,7 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
   // Fetch years list once on mount and apply the latest-year default (only on first load, so a
   // later "All Years" choice is respected)
   useEffect(() => {
+    let cancelled = false
     async function fetchInitialYears() {
       try {
         const response = await fetch(
@@ -364,6 +365,8 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
         )
         if (response.ok) {
           const result: { years: number[] } = await response.json()
+          // Don't redirect back to this page if the user navigated away meanwhile
+          if (cancelled) return
           setInitialYears(result.years)
           if (!hasYearInURL && result.years.length > 0) {
             const latestYear = String(result.years[0])
@@ -374,10 +377,13 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
       } catch {
         // Years stay empty; the table falls back to all years
       } finally {
-        setYearResolved(true)
+        if (!cancelled) setYearResolved(true)
       }
     }
     fetchInitialYears()
+    return () => {
+      cancelled = true
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

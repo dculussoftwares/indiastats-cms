@@ -3,7 +3,13 @@
 import * as React from 'react'
 import dynamic from 'next/dynamic'
 import { Eye, Loader2 } from 'lucide-react'
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { trackClicked, getPageContext } from '@/analytics'
 import type { AssemblyData } from './QuickViewContent'
@@ -56,10 +62,13 @@ export function TwitterCardModal({
           </Button>
         )}
       </DialogTrigger>
+      {/* DialogContent mounts its children only while open, so the body still loads on demand
+          and stays rendered through the close animation */}
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-        {isOpen && (
-          <QuickViewContent assemblyId={assemblyId} assemblyName={assemblyName} data={data} />
-        )}
+        <DialogHeader>
+          <DialogTitle>Quick View: {assemblyName}</DialogTitle>
+        </DialogHeader>
+        <QuickViewContent assemblyId={assemblyId} assemblyName={assemblyName} data={data} />
       </DialogContent>
     </Dialog>
   )

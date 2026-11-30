@@ -1,7 +1,6 @@
 'use client'
 
 import * as React from 'react'
-import { DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Download, Loader2 } from 'lucide-react'
 import { trackClicked, getPageContext } from '@/analytics'
@@ -319,10 +318,6 @@ export default function QuickViewContent({
 
   return (
     <>
-        <DialogHeader>
-          <DialogTitle>Quick View: {assemblyName}</DialogTitle>
-        </DialogHeader>
-
         <div className="space-y-4">
           {isLoading && (
             <div className="flex items-center justify-center py-12">

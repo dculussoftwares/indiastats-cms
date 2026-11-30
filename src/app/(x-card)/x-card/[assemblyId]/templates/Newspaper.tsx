@@ -252,13 +252,13 @@ export function Newspaper({ data, stats }: { data: CardData; stats: Stats }) {
               >
                 <div
                   style={{
-                    width: `${(data.voters.male / data.voters.total) * 100}%`,
+                    width: `${data.voters.total ? (data.voters.male / data.voters.total) * 100 : 0}%`,
                     backgroundColor: '#2563eb',
                   }}
                 />
                 <div
                   style={{
-                    width: `${(data.voters.female / data.voters.total) * 100}%`,
+                    width: `${data.voters.total ? (data.voters.female / data.voters.total) * 100 : 0}%`,
                     backgroundColor: '#db2777',
                   }}
                 />

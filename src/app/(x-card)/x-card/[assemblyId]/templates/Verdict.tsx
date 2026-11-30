@@ -140,7 +140,7 @@ export function Verdict({ data, stats }: { data: CardData; stats: Stats }) {
                     textTransform: 'uppercase',
                   }}
                 >
-                  Winner
+                  {winDiff === 0 ? 'Tied' : 'Winner'}
                 </span>
               </div>
             </div>
@@ -237,7 +237,7 @@ export function Verdict({ data, stats }: { data: CardData; stats: Stats }) {
                     textTransform: 'uppercase',
                   }}
                 >
-                  Runner Up
+                  {winDiff === 0 ? 'Tied' : 'Runner Up'}
                 </span>
               </div>
             </div>

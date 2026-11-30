@@ -109,7 +109,7 @@ export function RedBanner({ data, stats }: { data: CardData; stats: Stats }) {
           {`MOST WINNING PARTIES (${stats.historyYearRange})`}
         </p>
 
-        {party1 && party2 && (
+        {party1 && (
           <div style={{ display: 'flex', alignItems: 'center', marginBottom: 16, gap: 12 }}>
             {/* Party 1 row */}
             <div
@@ -142,58 +142,65 @@ export function RedBanner({ data, stats }: { data: CardData; stats: Stats }) {
               <span style={{ fontSize: 38, fontWeight: 900, color: '#dc2626' }}>{party1.wins}</span>
             </div>
 
-            {/* VS */}
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 18,
-                  backgroundColor: '#111827',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <span style={{ fontSize: 12, fontWeight: 800, color: '#fff' }}>VS</span>
-              </div>
-              {winDiff > 0 && (
-                <span style={{ fontSize: 12, fontWeight: 800, color: '#dc2626', marginTop: 2 }}>
-                  +{winDiff}
-                </span>
-              )}
-            </div>
+            {/* Only one party may have won in the history window */}
+            {party2 && (
+              <>
+                {/* VS */}
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <div
+                    style={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: 18,
+                      backgroundColor: '#111827',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <span style={{ fontSize: 12, fontWeight: 800, color: '#fff' }}>VS</span>
+                  </div>
+                  {winDiff > 0 && (
+                    <span style={{ fontSize: 12, fontWeight: 800, color: '#dc2626', marginTop: 2 }}>
+                      +{winDiff}
+                    </span>
+                  )}
+                </div>
 
-            {/* Party 2 row */}
-            <div
-              style={{
-                flex: 1,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                backgroundColor: '#f9fafb',
-                borderRadius: 12,
-                padding: '12px 14px',
-                border: '2px solid #e5e7eb',
-              }}
-            >
-              <LeaderCircle
-                party={party2.name}
-                stateCode={data.stateCode ?? 'TN'}
-                size={64}
-                borderColor="#6b7280"
-                borderWidth={3}
-              />
-              <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <PartyLogo party={party2.name} size={24} />
-                  <span style={{ fontSize: 16, fontWeight: 700, color: '#6b7280' }}>
-                    {party2.name}
+                {/* Party 2 row */}
+                <div
+                  style={{
+                    flex: 1,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 12,
+                    backgroundColor: '#f9fafb',
+                    borderRadius: 12,
+                    padding: '12px 14px',
+                    border: '2px solid #e5e7eb',
+                  }}
+                >
+                  <LeaderCircle
+                    party={party2.name}
+                    stateCode={data.stateCode ?? 'TN'}
+                    size={64}
+                    borderColor="#6b7280"
+                    borderWidth={3}
+                  />
+                  <div style={{ flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <PartyLogo party={party2.name} size={24} />
+                      <span style={{ fontSize: 16, fontWeight: 700, color: '#6b7280' }}>
+                        {party2.name}
+                      </span>
+                    </div>
+                  </div>
+                  <span style={{ fontSize: 38, fontWeight: 900, color: '#6b7280' }}>
+                    {party2.wins}
                   </span>
                 </div>
-              </div>
-              <span style={{ fontSize: 38, fontWeight: 900, color: '#6b7280' }}>{party2.wins}</span>
-            </div>
+              </>
+            )}
           </div>
         )}
 
@@ -313,13 +320,13 @@ export function RedBanner({ data, stats }: { data: CardData; stats: Stats }) {
                 >
                   <div
                     style={{
-                      width: `${(data.voters.male / data.voters.total) * 100}%`,
+                      width: `${data.voters.total ? (data.voters.male / data.voters.total) * 100 : 0}%`,
                       backgroundColor: '#3b82f6',
                     }}
                   />
                   <div
                     style={{
-                      width: `${(data.voters.female / data.voters.total) * 100}%`,
+                      width: `${data.voters.total ? (data.voters.female / data.voters.total) * 100 : 0}%`,
                       backgroundColor: '#ec4899',
                     }}
                   />

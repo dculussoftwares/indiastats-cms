@@ -183,7 +183,7 @@ export function Scoreboard({ data, stats }: { data: CardData; stats: Stats }) {
           style={{
             fontSize: 12,
             fontWeight: 700,
-            color: '#475569',
+            color: '#94a3b8',
             textTransform: 'uppercase',
             letterSpacing: 2,
             textAlign: 'center',
@@ -209,7 +209,7 @@ export function Scoreboard({ data, stats }: { data: CardData; stats: Stats }) {
               style={{
                 fontSize: 12,
                 fontWeight: 700,
-                color: '#475569',
+                color: '#94a3b8',
                 textTransform: 'uppercase',
                 letterSpacing: 2,
                 textAlign: 'center',

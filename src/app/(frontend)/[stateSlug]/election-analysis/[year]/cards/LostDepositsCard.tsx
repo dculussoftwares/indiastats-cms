@@ -136,19 +136,24 @@ export function LostDepositsCard({
         </div>
 
         {/* Accordion: assembly list for selected party */}
-        {selectedData && selectedData.assemblies.length > 0 && (
+        {selectedData && (
           <div className="mt-4 border border-gray-100 dark:border-gray-800 rounded">
             <div className="flex items-center gap-2 px-3 py-2 bg-gray-50 dark:bg-gray-800/50 rounded-t">
               <PartyLogo party={selectedData.party} size={16} />
               <span className="text-xs font-bold">{selectedData.party}</span>
               <span className="text-xs text-muted-foreground ml-auto">
-                {selectedData.assemblies.length} constituencies where deposit was forfeited
+                {/* Several independents can forfeit in one seat, so count distinct constituencies */}
+                {new Set(selectedData.assemblies.map((a) => a.assemblyId)).size} constituencies
+                where deposit was forfeited
               </span>
             </div>
             <div className="divide-y divide-gray-50 dark:divide-gray-800">
-              {selectedData.assemblies.map((a) => {
+              {selectedData.assemblies.length === 0 && (
+                <p className="px-3 py-2 text-xs text-muted-foreground">No deposits forfeited</p>
+              )}
+              {selectedData.assemblies.map((a, i) => {
                 return (
-                  <div key={a.assemblyId} className="flex items-center gap-3 px-3 py-2">
+                  <div key={`${a.assemblyId}-${i}`} className="flex items-center gap-3 px-3 py-2">
                     <div className="flex-1 min-w-0">
                       <AssemblyLink
                         stateSlug={stateSlug}

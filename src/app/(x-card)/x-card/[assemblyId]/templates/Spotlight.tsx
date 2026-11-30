@@ -62,7 +62,7 @@ export function Spotlight({ data, stats }: { data: CardData; stats: Stats }) {
         >
           {data.name}
         </h2>
-        <p style={{ fontSize: 13, fontWeight: 600, color: '#475569', margin: '0 0 16px 0' }}>
+        <p style={{ fontSize: 13, fontWeight: 600, color: '#94a3b8', margin: '0 0 16px 0' }}>
           {cleanName(data.districtName)} District, {data.stateName}
         </p>
 

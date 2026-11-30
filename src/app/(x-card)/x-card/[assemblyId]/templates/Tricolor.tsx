@@ -103,26 +103,28 @@ export function Tricolor({ data, stats }: { data: CardData; stats: Stats }) {
               <span style={{ fontSize: 34, fontWeight: 900, color: '#c2410c' }}>{party1.wins}</span>
             </div>
           )}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, margin: '2px 0' }}>
-            <div style={{ flex: 1, height: 1, backgroundColor: '#fed7aa' }} />
-            <div
-              style={{
-                width: 24,
-                height: 24,
-                borderRadius: 12,
-                backgroundColor: '#f97316',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <span style={{ fontSize: 9, fontWeight: 800, color: '#fff' }}>VS</span>
+          {party1 && party2 && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, margin: '2px 0' }}>
+              <div style={{ flex: 1, height: 1, backgroundColor: '#fed7aa' }} />
+              <div
+                style={{
+                  width: 24,
+                  height: 24,
+                  borderRadius: 12,
+                  backgroundColor: '#f97316',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <span style={{ fontSize: 9, fontWeight: 800, color: '#fff' }}>VS</span>
+              </div>
+              {winDiff > 0 && (
+                <span style={{ fontSize: 12, fontWeight: 800, color: '#c2410c' }}>+{winDiff}</span>
+              )}
+              <div style={{ flex: 1, height: 1, backgroundColor: '#fed7aa' }} />
             </div>
-            {winDiff > 0 && (
-              <span style={{ fontSize: 12, fontWeight: 800, color: '#c2410c' }}>+{winDiff}</span>
-            )}
-            <div style={{ flex: 1, height: 1, backgroundColor: '#fed7aa' }} />
-          </div>
+          )}
           {party2 && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 8 }}>
               <LeaderCircle

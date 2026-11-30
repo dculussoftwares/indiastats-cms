@@ -107,7 +107,7 @@ export function SteelFrame({ data, stats }: { data: CardData; stats: Stats }) {
           {`MOST WINNING PARTIES (${stats.historyYearRange})`}
         </p>
 
-        {party1 && party2 && (
+        {party1 && (
           <div
             style={{
               display: 'flex',
@@ -155,73 +155,83 @@ export function SteelFrame({ data, stats }: { data: CardData; stats: Stats }) {
               <span style={{ fontSize: 13, fontWeight: 600, color: '#6a6a9a' }}>wins</span>
             </div>
 
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                margin: '0 8px',
-              }}
-            >
-              <div
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 22,
-                  background: 'linear-gradient(135deg, #3a3a5c, #2a2a4a)',
-                  border: '2px solid #5a5a8c',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <span style={{ fontSize: 14, fontWeight: 900, color: '#bcbcec' }}>VS</span>
-              </div>
-              {winDiff > 0 && (
-                <span style={{ fontSize: 13, fontWeight: 800, color: '#bcbcec', marginTop: 4 }}>
-                  +{winDiff}
-                </span>
-              )}
-            </div>
+            {/* Only one party may have won in the history window */}
+            {party2 && (
+              <>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    margin: '0 8px',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 44,
+                      height: 44,
+                      borderRadius: 22,
+                      background: 'linear-gradient(135deg, #3a3a5c, #2a2a4a)',
+                      border: '2px solid #5a5a8c',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <span style={{ fontSize: 14, fontWeight: 900, color: '#bcbcec' }}>VS</span>
+                  </div>
+                  {winDiff > 0 && (
+                    <span style={{ fontSize: 13, fontWeight: 800, color: '#bcbcec', marginTop: 4 }}>
+                      +{winDiff}
+                    </span>
+                  )}
+                </div>
 
-            <div
-              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}
-            >
-              <div
-                style={{
-                  border: '3px solid #4a4a7c',
-                  borderRadius: 44,
-                  padding: 2,
-                  background: 'linear-gradient(135deg, #3a3a5c, #2a2a4a)',
-                }}
-              >
-                <LeaderCircle
-                  party={party2.name}
-                  stateCode={data.stateCode ?? 'TN'}
-                  size={72}
-                  borderColor="#1a1a2e"
-                  borderWidth={2}
-                />
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 10 }}>
-                <PartyLogo party={party2.name} size={26} />
-                <span style={{ fontSize: 17, fontWeight: 700, color: '#9a9acc' }}>
-                  {party2.name}
-                </span>
-              </div>
-              <span
-                style={{
-                  fontSize: 44,
-                  fontWeight: 900,
-                  color: '#6a6a9a',
-                  lineHeight: 1,
-                  marginTop: 2,
-                }}
-              >
-                {party2.wins}
-              </span>
-              <span style={{ fontSize: 13, fontWeight: 600, color: '#4a4a7c' }}>wins</span>
-            </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    flex: 1,
+                  }}
+                >
+                  <div
+                    style={{
+                      border: '3px solid #4a4a7c',
+                      borderRadius: 44,
+                      padding: 2,
+                      background: 'linear-gradient(135deg, #3a3a5c, #2a2a4a)',
+                    }}
+                  >
+                    <LeaderCircle
+                      party={party2.name}
+                      stateCode={data.stateCode ?? 'TN'}
+                      size={72}
+                      borderColor="#1a1a2e"
+                      borderWidth={2}
+                    />
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 10 }}>
+                    <PartyLogo party={party2.name} size={26} />
+                    <span style={{ fontSize: 17, fontWeight: 700, color: '#9a9acc' }}>
+                      {party2.name}
+                    </span>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: 44,
+                      fontWeight: 900,
+                      color: '#6a6a9a',
+                      lineHeight: 1,
+                      marginTop: 2,
+                    }}
+                  >
+                    {party2.wins}
+                  </span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: '#4a4a7c' }}>wins</span>
+                </div>
+              </>
+            )}
           </div>
         )}
 
@@ -231,10 +241,11 @@ export function SteelFrame({ data, stats }: { data: CardData; stats: Stats }) {
             size={100}
             strokeWidth={16}
             dark
+            // A zero-length segment still renders as a dot because of round line caps
             segments={[
               { value: dmkBlocWins, color: '#ef4444' },
               { value: aiadmkBlocWins, color: '#22c55e' },
-            ]}
+            ].filter((seg) => seg.value > 0)}
             centerLabel={`${dmkBlocWins + aiadmkBlocWins}`}
             centerSub="total"
           />
