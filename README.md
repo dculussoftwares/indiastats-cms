@@ -63,7 +63,7 @@ If you find this project useful or interesting, please consider giving it a **St
    pnpm dev
    ```
 
-Open `http://localhost:3000` to see the application.
+Open `http://localhost:3010` to see the application.
 
 ## 🤝 Contributing
 

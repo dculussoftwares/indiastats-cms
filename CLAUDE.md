@@ -29,19 +29,19 @@ pnpm remotion:thumbnail # Render thumbnail → out/thumbnail.png
 
 ## Architecture Overview
 
-**PayloadCMS 3.x + Next.js 15** app serving Tamil Nadu election data (assemblies, districts, booths, election history). Image built here and pushed to GHCR; deployed to Azure Container Apps from the private dculus-infra repo.
+**PayloadCMS 3.x + Next.js 15** app serving Indian state election data (Tamil Nadu and Uttar Pradesh) (assemblies, districts, booths, election history). Image built here and pushed to GHCR; deployed to Azure Container Apps from the private dculus-infra repo.
 
 ### Key Architectural Patterns
 
-1. **State-scoped routing**: All election pages live under `[stateSlug]/` (e.g., `/tamil-nadu/assembly/...`). The `[stateSlug]/layout.tsx` validates the slug via `src/config/states/` registry and wraps children in `<StateProvider>`. Currently only Tamil Nadu (`TN`) is registered.
+1. **State-scoped routing**: All election pages live under `[stateSlug]/` (e.g., `/tamil-nadu/assembly/...`). The `[stateSlug]/layout.tsx` validates the slug via `src/config/states/` registry and wraps children in `<StateProvider>`. Registered states: Tamil Nadu (`TN`) and Uttar Pradesh (`UP`).
 
 2. **State configuration system** (`src/config/states/`): Each state has a `StateConfig` defining party colors, blocs, leader images, GeoJSON map path, and election years. New states are added by creating a config file and registering it in `src/config/states/index.ts`.
 
 3. **Client/Server page split**: Pages follow the pattern of a server component (`page.tsx`) that fetches data via Payload Local API, passing it to a `*Client.tsx` component for interactivity (e.g., `AssemblyPageClient.tsx`, `HomePageClient.tsx`).
 
-4. **PayloadCMS collections** (`src/collections/`): 16 collections registered in `src/payload.config.ts`. Election data collections (Assemblies, Districts, Booths, ElectionHistory, ElectionPredictions, LiveElectionResults) are read-only public. `LiveElectionResults` also allows bearer-token writes via `CRON_SECRET` for the ECI push script. CMS collections (Pages, Posts, Media) use Payload's admin panel with live preview. Globals: `Header`, `Footer`, `SiteSettings`.
+4. **PayloadCMS collections** (`src/collections/`): 17 collections registered in `src/payload.config.ts`. Election data collections (Assemblies, Districts, Booths, ElectionHistory, ElectionPredictions, LiveElectionResults) are read-only public. `LiveElectionResults` also allows bearer-token writes via `CRON_SECRET` for the ECI push script. CMS collections (Pages, Posts, Media) use Payload's admin panel with live preview. Globals: `Header`, `Footer`, `SiteSettings`.
 
-5. **Plugins** (`src/plugins/index.ts`): SEO, redirects, nested docs, form builder, search (Posts only), and Azure Blob Storage (conditional — only active when `AZURE_STORAGE_CONNECTION_STRING` is set).
+5. **Plugins** (`src/plugins/index.ts`): SEO, redirects, nested docs, form builder, search (Posts only), Cloudflare R2 media storage (active when `R2_BUCKET` is set) and a legacy Azure Blob fallback (active when `AZURE_STORAGE_CONNECTION_STRING` is set).
 
 6. **Analytics** (`src/analytics/`): Standardized event system supporting PostHog, Mixpanel, Clarity, GA4, and self-hosted OpenPanel (`src/analytics/providers/openpanel.ts`, first-party `/_e` path, enabled by `NEXT_PUBLIC_OPENPANEL_CLIENT_ID`). Import from `@/analytics`. Uses `events.{namespace}.{action}()` pattern with `setPageContext()` per page. All event/property names are snake_case.
 
@@ -110,31 +110,16 @@ GET /api/booths?where[assemblyId][equals]=ac001
 For counting day (e.g., 2026 election):
 
 ```bash
-# Before counting day: seed with constituency metadata + electors
-pnpm exec tsx scripts/seed-election-results-2026.mts
-
 # On counting day: scrape ECI website (bypasses Akamai WAF via Playwright) + push to DB
 pnpm eci:push                   # defaults to current year
 pnpm eci:push --year=2026       # explicit year
-
-# For future elections: seed live-election-results collection
-pnpm exec tsx scripts/seed-live-election-results.mts --year=2031
 ```
 
-`LiveElectionResults` writes bypass Payload auth if the request carries `Authorization: Bearer <CRON_SECRET>`.
+`eci:push` writes directly to PostgreSQL (needs `DATABASE_URI` and `pnpm exec playwright install chromium`). `LiveElectionResults` API writes bypass Payload auth if the request carries `Authorization: Bearer <CRON_SECRET>`.
 
-## Migration Scripts
+## Data Scripts
 
-Data was migrated from Supabase. Source: `AssemblyDataTable`, `AssemblyHistoricDataTable_V4` (V4 only), `BoothDataTable`.
-
-```bash
-pnpm exec tsx scripts/migrate-supabase.ts              # Full migration
-pnpm exec tsx scripts/migrate-supabase.ts --include-booths  # Include booths (~2h)
-pnpm exec tsx scripts/migrate-remaining.ts             # Fill gaps
-pnpm exec tsx scripts/verify-migration.ts              # Verify counts
-```
-
-Requires `SUPABASE_URL` and `SUPABASE_ANON_KEY` env vars.
+Original data was migrated from Supabase; those one-off migration and live-results seed scripts have been removed. Current scripts in `scripts/` (run with `pnpm exec tsx`) include `seed-up-data.mts`, `seed-up-election-history.mts`, `import-election-predictions.mts`, `seed-blog-posts.mts`, `generate-routing-map.ts` and `push-db-schema.ts`.
 
 ## Design Principles — BBC News Style
 
