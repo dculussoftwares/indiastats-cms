@@ -10,7 +10,8 @@ export const DATA_REVALIDATE_SECONDS = 3600
 
 /**
  * CDN cache headers for public election data responses: fresh for 1h, then served stale for at
- * most another 1h while revalidating, so CDN copies are at most ~2h old after an import.
+ * most another 1h while revalidating. Combined with the 1h server cache, responses can be up to
+ * ~3h old after an import; call revalidateTag() for the affected tags to refresh sooner.
  */
 export const PUBLIC_CACHE_HEADERS = {
   'Cache-Control': `public, s-maxage=${DATA_REVALIDATE_SECONDS}, stale-while-revalidate=${DATA_REVALIDATE_SECONDS}`,

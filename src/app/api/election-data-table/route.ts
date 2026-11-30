@@ -117,8 +117,11 @@ async function buildElectionDataTable(
         select: { assemblyId: true, districtName: true, slug: true, voters: true },
     })
 
-    // If district filtered, scope history to only those assemblyIds
-    if (districtParam && assemblies.docs.length > 0) {
+    // If district filtered, scope history to only those assemblyIds (unknown district -> no rows)
+    if (districtParam) {
+        if (assemblies.docs.length === 0) {
+            return { data: [], filters: { districts: [], years: [], parties: [] }, totalRecords: 0 }
+        }
         const ids = assemblies.docs.map((a) => a.assemblyId)
         whereClause.assemblyId = { in: ids }
     }
