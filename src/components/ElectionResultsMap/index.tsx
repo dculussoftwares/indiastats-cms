@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 
 import '@/components/AssemblyMap/leaflet-style-import'
+import { DonutProgress, NativeGeoJSON, StatusBarRow, Ticker, useMounted } from '@/components/maps/shared'
 import { getPartyColor } from '@/lib/partyColors'
 import { trackClicked, setPageContext, PAGE_NAMES } from '@/analytics'
 import { useStateConfig } from '@/components/providers/StateProvider'
@@ -28,12 +29,6 @@ const MapContainer = dynamic(() => import('react-leaflet').then((m) => m.MapCont
 const Popup = dynamic(() => import('react-leaflet').then((m) => m.Popup), {
   ssr: false,
 })
-
-let L: any = null
-if (typeof window !== 'undefined') {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  L = require('leaflet')
-}
 
 // ── Types ────────────────────────────────────────────────────────────────────
 export type ElectionResultsMapProps = {
@@ -129,56 +124,6 @@ function useFlash(value: number): boolean {
 }
 
 /** Returns `true` after `delay` ms on mount — for staggered CSS entry animations */
-function useMounted(delay = 0): boolean {
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => {
-    const id = setTimeout(() => setMounted(true), delay)
-    return () => clearTimeout(id)
-  }, [delay])
-  return mounted
-}
-
-// ── Ticker component (slide-from-right) ──────────────────────────────────────
-function Ticker({ items }: { items: string[] }) {
-  const [idx, setIdx] = useState(0)
-  const [phase, setPhase] = useState<'enter' | 'show' | 'exit'>('show')
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setPhase('exit')
-      setTimeout(() => {
-        setIdx((i) => (i + 1) % items.length)
-        setPhase('enter')
-        setTimeout(() => setPhase('show'), 40)
-      }, 280)
-    }, 5000)
-    return () => clearInterval(id)
-  }, [items.length])
-
-  const slideStyle: React.CSSProperties = {
-    transition: 'transform 0.28s ease, opacity 0.28s ease',
-    transform:
-      phase === 'enter' ? 'translateX(28px)' : phase === 'exit' ? 'translateX(-28px)' : 'translateX(0)',
-    opacity: phase === 'show' ? 1 : 0,
-  }
-
-  return (
-    <div className="flex shrink-0 items-center gap-3 overflow-hidden border-t border-gray-800 bg-gray-950 px-4 py-2.5">
-      <span className="flex shrink-0 items-center gap-1.5 rounded bg-red-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-300 opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-red-200" />
-        </span>
-        LIVE
-      </span>
-      <div className="flex-1 overflow-hidden">
-        <p className="truncate text-sm font-medium text-gray-200" style={slideStyle}>
-          {items[idx]}
-        </p>
-      </div>
-    </div>
-  )
-}
 
 // ── Vote share mini bar ───────────────────────────────────────────────────────
 function VoteShareBar({
@@ -307,35 +252,6 @@ function PartyRow({
       </div>
     </button>
   )
-}
-
-// ── GeoJSON layer using raw Leaflet ──────────────────────────────────────────
-function NativeGeoJSON({
-  data,
-  style,
-  onEachFeature,
-  refreshKey,
-}: {
-  data: any
-  style: (f: any) => any
-  onEachFeature: (f: any, l: any) => void
-  refreshKey: string
-}) {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const map = require('react-leaflet').useMap()
-  const layerRef = useRef<any>(null)
-
-  useEffect(() => {
-    if (!map || !L) return
-    if (layerRef.current) map.removeLayer(layerRef.current)
-    layerRef.current = L.geoJSON(data, { style, onEachFeature }).addTo(map)
-    return () => {
-      if (layerRef.current && map) map.removeLayer(layerRef.current)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, refreshKey])
-
-  return null
 }
 
 // ── Selected seat card ───────────────────────────────────────────────────────
@@ -548,40 +464,6 @@ function MajorityBar({
   )
 }
 
-// ── Donut progress ring ───────────────────────────────────────────────────────
-function DonutProgress({
-  pct,
-  color,
-  size = 56,
-}: {
-  pct: number
-  color: string
-  size?: number
-}) {
-  const r = (size - 8) / 2
-  const circ = 2 * Math.PI * r
-  const animated = useMounted(400)
-  const dash = animated ? (pct / 100) * circ : 0
-
-  return (
-    <svg width={size} height={size} className="-rotate-90">
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#1f2937" strokeWidth={6} />
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={r}
-        fill="none"
-        stroke={color}
-        strokeWidth={6}
-        strokeDasharray={circ}
-        strokeDashoffset={circ - dash}
-        strokeLinecap="round"
-        style={{ transition: 'stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1) 0.4s' }}
-      />
-    </svg>
-  )
-}
-
 // ── Map tap hint overlay ──────────────────────────────────────────────────────
 function MapTooltip({ onDismiss }: { onDismiss: () => void }) {
   const visible = useMounted(700)
@@ -642,41 +524,6 @@ function TrendingSeatButton({
         <Zap className="h-3 w-3 text-amber-400 opacity-0 transition-opacity group-hover:opacity-100" />
       </div>
     </button>
-  )
-}
-
-// ── Status bar row (extracted to allow useMounted hook) ───────────────────────
-function StatusBarRow({
-  label,
-  count,
-  totalSeats,
-  color,
-  delay,
-}: {
-  label: string
-  count: number
-  totalSeats: number
-  color: string
-  delay: number
-}) {
-  const barIn = useMounted(delay)
-  return (
-    <div className="mb-3">
-      <div className="mb-1 flex items-center justify-between">
-        <span className="text-xs text-gray-500">{label}</span>
-        <span className="text-sm font-bold text-white">{count}</span>
-      </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-gray-800">
-        <div
-          className="h-1.5 rounded-full"
-          style={{
-            width: barIn ? `${(count / totalSeats) * 100}%` : '0%',
-            backgroundColor: color,
-            transition: 'width 1s cubic-bezier(0.4,0,0.2,1) 0.25s',
-          }}
-        />
-      </div>
-    </div>
   )
 }
 
@@ -968,12 +815,15 @@ export function ElectionResultsMap({ data, geoJsonUrl }: ElectionResultsMapProps
             ref={mapRef}
             attributionControl={false}
           >
-            <NativeGeoJSON
-              data={geoJson}
-              style={styleFeature}
-              onEachFeature={onEachFeature}
-              refreshKey={refreshKey}
-            />
+            {/* GeoJSON loads after mount; the layer only rebuilds on refreshKey, so wait for data */}
+            {geoJson && (
+              <NativeGeoJSON
+                data={geoJson}
+                style={styleFeature}
+                onEachFeature={onEachFeature}
+                refreshKey={refreshKey}
+              />
+            )}
 
             {popupPos && selectedSeat && (
               <Popup position={popupPos} closeButton={false} maxWidth={300}>
@@ -1075,7 +925,7 @@ export function ElectionResultsMap({ data, geoJsonUrl }: ElectionResultsMapProps
                 key={item.label}
                 label={item.label}
                 count={item.count}
-                totalSeats={data.totalSeats}
+                total={data.totalSeats}
                 color={item.color}
                 delay={220 + i * 100}
               />

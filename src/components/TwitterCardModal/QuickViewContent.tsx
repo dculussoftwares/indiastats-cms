@@ -1,15 +1,8 @@
 'use client'
 
 import * as React from 'react'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { Download, Loader2, Eye } from 'lucide-react'
+import { Download, Loader2 } from 'lucide-react'
 import { trackClicked, getPageContext } from '@/analytics'
 import { useStateConfig } from '@/components/providers/StateProvider'
 import { formatNumber } from '@/utilities/formatNumber'
@@ -52,7 +45,7 @@ interface AllianceData {
   color: string
 }
 
-interface AssemblyData {
+export interface AssemblyData {
   assemblyId: string
   districtId: string
   name: string
@@ -76,11 +69,10 @@ interface AssemblyData {
   casteData: CasteData | null
 }
 
-interface TwitterCardModalProps {
+export interface QuickViewContentProps {
   assemblyId: string
   assemblyName: string
   data: AssemblyData
-  trigger?: React.ReactNode
 }
 
 // Helper to determine bloc type
@@ -123,28 +115,14 @@ const formatBreakdown = (breakdown?: Record<string, number>) => {
     .join(', ')
 }
 
-export function TwitterCardModal({
+/** Body of the Quick View dialog. Loaded lazily by TwitterCardModal when the dialog opens. */
+export default function QuickViewContent({
   assemblyId,
   assemblyName,
   data,
-  trigger,
-}: TwitterCardModalProps) {
+}: QuickViewContentProps) {
   const state = useStateConfig()
-  const [isOpen, setIsOpen] = React.useState(false)
   const cardRef = React.useRef<HTMLDivElement>(null)
-
-  // Track when Quick View dialog opens
-  const handleOpenChange = (open: boolean) => {
-    setIsOpen(open)
-    if (open) {
-      const pageContext = getPageContext()
-      trackClicked({ name: 'quick_view',
-        page_name: pageContext.page_name || 'Assembly Detail',
-        assembly_id: assemblyId,
-        assembly_name: assemblyName,
-      })
-    }
-  }
 
   const cardData = React.useMemo(() => {
     if (!data) return null
@@ -339,20 +317,7 @@ export function TwitterCardModal({
     cardData?.party1 && cardData?.party2 ? cardData.party1.wins - cardData.party2.wins : 0
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogTrigger asChild>
-        {trigger || (
-          <Button variant="outline" size="sm" className="gap-2">
-            <Eye className="h-4 w-4" />
-            Quick View
-          </Button>
-        )}
-      </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>Quick View: {assemblyName}</DialogTitle>
-        </DialogHeader>
-
+    <>
         <div className="space-y-4">
           {isLoading && (
             <div className="flex items-center justify-center py-12">
@@ -1013,7 +978,6 @@ export function TwitterCardModal({
             </>
           )}
         </div>
-      </DialogContent>
-    </Dialog>
+    </>
   )
 }

@@ -52,6 +52,12 @@ export async function GET(request: NextRequest) {
         const full = searchParams.get('full') === 'true'
         const stateCode = searchParams.get('stateCode') || ''
 
+        // Lightweight mode for the year dropdown — avoids sending every row just to list years
+        if (searchParams.get('yearsOnly') === 'true') {
+            const years = await getElectionYears(stateCode)
+            return NextResponse.json({ years }, { headers: PUBLIC_CACHE_HEADERS })
+        }
+
         let year: number | null = null
         if (yearParam) {
             year = parseInt(yearParam, 10)
@@ -292,6 +298,24 @@ async function buildElectionDataTable(
 
     return response
 }
+
+async function buildElectionYears(stateCode: string): Promise<number[]> {
+    const payload = await getPayload({ config })
+    const records = await payload.find({
+        collection: 'election-history',
+        where: { stateCode: { equals: stateCode } },
+        limit: 50000,
+        pagination: false,
+        depth: 0,
+        select: { electionYear: true },
+    })
+    return Array.from(new Set(records.docs.map((r) => r.electionYear))).sort((a, b) => b - a)
+}
+
+const getElectionYears = unstable_cache(buildElectionYears, ['election-data-years'], {
+    tags: ['election-history'],
+    revalidate: DATA_REVALIDATE_SECONDS,
+})
 
 const getElectionDataTable = unstable_cache(buildElectionDataTable, ['election-data-table'], {
     tags: ['election-history', 'assemblies', 'districts'],
