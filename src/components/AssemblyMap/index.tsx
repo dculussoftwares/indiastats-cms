@@ -16,6 +16,7 @@ import { CasteInsightsPanel } from '@/components/CasteInsightsPanel'
 import { trackClicked, getPageContext, setPageContext, PAGE_NAMES } from '@/analytics'
 import { buildAssemblyUrl } from '@/lib/assemblyRouting'
 import './leaflet-style-import'
+import { NativeGeoJSON } from '@/components/maps/shared'
 
 // Dynamic imports for react-leaflet (SSR disabled)
 const MapContainer = dynamic(() => import('react-leaflet').then((mod) => mod.MapContainer), {
@@ -296,52 +297,6 @@ const MapSyncHandler = ({
 }
 
 // Native GeoJSON component that uses Leaflet directly for proper event binding
-const NativeGeoJSON = ({
-  data,
-  style,
-  onEachFeature,
-  refreshKey,
-  interactive = true,
-}: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  data: any
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  style: any
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onEachFeature: any
-  refreshKey?: string
-  interactive?: boolean
-}) => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const map = require('react-leaflet').useMap()
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const geoJsonLayerRef = useRef<any>(null)
-
-  useEffect(() => {
-    if (!map || !L) return
-
-    // Remove existing layer
-    if (geoJsonLayerRef.current) {
-      map.removeLayer(geoJsonLayerRef.current)
-    }
-
-    // Create new GeoJSON layer with native Leaflet
-    geoJsonLayerRef.current = L.geoJSON(data, {
-      style,
-      onEachFeature,
-      interactive, // Pass interactive option to disable mouse events
-    }).addTo(map)
-
-    return () => {
-      if (geoJsonLayerRef.current && map) {
-        map.removeLayer(geoJsonLayerRef.current)
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, refreshKey]) // Only re-render on refreshKey change, not style/onEachFeature
-
-  return null
-}
 
 export function AssemblyMap({ map, prefetchedMapStats, prefetchedCasteData }: AssemblyMapProps) {
   const router = useRouter()
