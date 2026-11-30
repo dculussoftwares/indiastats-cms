@@ -1,0 +1,4 @@
+
+# Local AdSense credentials
+.env.adsense
+client_secret*.json
