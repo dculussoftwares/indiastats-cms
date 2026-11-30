@@ -14,6 +14,8 @@ pnpm dev          # Dev server → http://localhost:3010  (not 3000)
 pnpm build        # Production build (standalone output for Docker)
 pnpm lint:fix     # ESLint with auto-fix
 pnpm generate:types  # Regenerate src/payload-types.ts after collection changes
+pnpm typecheck    # tsc --noEmit
+pnpm test:unit    # Vitest unit tests (no DB)
 pnpm test:int     # Vitest integration tests
 pnpm test:e2e     # Playwright e2e tests
 ```

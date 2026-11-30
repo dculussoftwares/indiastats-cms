@@ -103,7 +103,7 @@ export function MarginScatterPlot({ constituencies, year, stateSlug }: MarginSca
           Nail-biters vs Landslides
         </CardTitle>
         <p className="text-xs text-muted-foreground mt-1">
-          Each dot = one constituency. X = Turnout %, Y = Winner's margin %. Hover for details.
+          Each dot = one constituency. X = Turnout %, Y = Winner&apos;s margin %. Hover for details.
         </p>
       </CardHeader>
       <CardContent>

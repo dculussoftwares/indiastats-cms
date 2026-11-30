@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { DATA_REVALIDATE_SECONDS, PUBLIC_CACHE_HEADERS } from '@/utilities/apiCache'
+import { parseVoters } from '@/utilities/assemblyVoters'
 
 export async function GET(request: NextRequest) {
     try {
@@ -44,7 +45,7 @@ async function buildMapStats(stateCode: string) {
     let generalSeats = 0
     const districts = new Set<string>()
 
-    assemblies.forEach((assembly: any) => {
+    assemblies.forEach((assembly) => {
         // Get district name for unique count
         if (assembly.districtName) {
             districts.add(assembly.districtName)
@@ -52,13 +53,14 @@ async function buildMapStats(stateCode: string) {
 
         // Aggregate voter data
         if (assembly.voters) {
-            totalMale += Number(assembly.voters.male) || 0
-            totalFemale += Number(assembly.voters.female) || 0
-            totalTrans += Number(assembly.voters.trans) || 0
-            totalVoters += Number(assembly.voters.total) || 0
+            const voters = parseVoters(assembly.voters)
+            totalMale += voters.male
+            totalFemale += voters.female
+            totalTrans += voters.trans
+            totalVoters += voters.total
 
             // Count reserved vs general seats
-            if (assembly.voters.isReservedAc) {
+            if (voters.isReservedAc) {
                 reservedSeats++
             } else {
                 generalSeats++
@@ -72,9 +74,8 @@ async function buildMapStats(stateCode: string) {
     let highestFemaleRatio = { name: '', ratio: 0, assemblyId: '' }
     let mostBooths = { name: '', booths: 0, assemblyId: '' }
 
-    assemblies.forEach((assembly: any) => {
-        const total = Number(assembly.voters?.total) || 0
-        const female = Number(assembly.voters?.female) || 0
+    assemblies.forEach((assembly) => {
+        const { total, female } = parseVoters(assembly.voters)
         const booths = Number(assembly.noOfBooths) || 0
         const name = assembly.name || ''
         const assemblyId = assembly.assemblyId || ''

@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { DATA_REVALIDATE_SECONDS, PUBLIC_CACHE_HEADERS } from '@/utilities/apiCache'
+import { parseVoters } from '@/utilities/assemblyVoters'
 
 interface RouteParams {
     params: Promise<{
@@ -44,9 +45,6 @@ async function buildBooth(boothId: string) {
 
     const assembly = assemblyRecords.docs[0]
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const voters = assembly?.voters as any
-
     return {
         booth: {
             id: doc.id,
@@ -58,7 +56,7 @@ async function buildBooth(boothId: string) {
             pdfLink: doc.pdfLink || '',
         },
         assemblyName: assembly?.name || '',
-        isReservedAc: voters?.isReservedAc || false,
+        isReservedAc: parseVoters(assembly?.voters).isReservedAc,
     }
 }
 

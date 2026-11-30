@@ -75,7 +75,7 @@ async function buildElectionInsights(year1: number, year2: number, stateCode: st
     ])
 
     // Get winners for each year (candidate with most votes per assembly)
-    const getWinners = (docs: any[]): Record<string, WinnerData> => {
+    const getWinners = (docs: typeof records1.docs): Record<string, WinnerData> => {
         const winners: Record<string, WinnerData> = {}
         docs.forEach((record) => {
             const assemblyId = record.assemblyId

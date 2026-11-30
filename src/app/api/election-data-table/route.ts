@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getPayload } from 'payload'
+import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { DATA_REVALIDATE_SECONDS, PUBLIC_CACHE_HEADERS } from '@/utilities/apiCache'
+import { parseVoters } from '@/utilities/assemblyVoters'
 
 export interface CandidateData {
     name: string
@@ -85,7 +86,7 @@ async function buildElectionDataTable(
     const payload = await getPayload({ config })
 
     // Build where clause for election history
-    const whereClause: Record<string, any> = {
+    const whereClause: Where = {
         stateCode: { equals: stateCode },
     }
 
@@ -98,7 +99,7 @@ async function buildElectionDataTable(
     }
 
     // Fetch assemblies for district mapping (scope to district if provided)
-    const assembliesWhere: Record<string, any> = { stateCode: { equals: stateCode } }
+    const assembliesWhere: Where = { stateCode: { equals: stateCode } }
     if (districtParam) {
         assembliesWhere.districtName = { equals: districtParam }
     }
@@ -114,7 +115,7 @@ async function buildElectionDataTable(
 
     // If district filtered, scope history to only those assemblyIds
     if (districtParam && assemblies.docs.length > 0) {
-        const ids = assemblies.docs.map((a: any) => a.assemblyId)
+        const ids = assemblies.docs.map((a) => a.assemblyId)
         whereClause.assemblyId = { in: ids }
     }
 
@@ -149,7 +150,7 @@ async function buildElectionDataTable(
 
     // Create districtName -> { districtId, districtSlug } lookup map
     const districtNameToDataMap: Record<string, { districtId: string; districtSlug: string }> = {}
-    districts.docs.forEach((district: any) => {
+    districts.docs.forEach((district) => {
         if (district.districtName && district.districtId) {
             districtNameToDataMap[district.districtName] = {
                 districtId: district.districtId,
@@ -160,12 +161,8 @@ async function buildElectionDataTable(
 
     // Create assembly lookup map: assemblyId -> { districtId, districtSlug, districtName, assemblySlug, voters }
     const assemblyMap: Record<string, { districtId: string; districtSlug: string; districtName: string; assemblySlug: string; totalElectors: number | null }> = {}
-    assemblies.docs.forEach((assembly: any) => {
-        const voters = assembly.voters
-        let totalElectors: number | null = null
-        if (voters && typeof voters === 'object' && 'total' in voters) {
-            totalElectors = voters.total
-        }
+    assemblies.docs.forEach((assembly) => {
+        const totalElectors = parseVoters(assembly.voters).total || null
         const districtName = assembly.districtName || ''
         const districtData = districtNameToDataMap[districtName] || { districtId: '', districtSlug: '' }
         assemblyMap[assembly.assemblyId] = {
@@ -179,8 +176,8 @@ async function buildElectionDataTable(
     })
 
     // Group records by assemblyId + electionYear
-    const groupedRecords: Record<string, any[]> = {}
-    electionRecords.docs.forEach((record: any) => {
+    const groupedRecords: Record<string, typeof electionRecords.docs> = {}
+    electionRecords.docs.forEach((record) => {
         const key = `${record.assemblyId}_${record.electionYear}`
         if (!groupedRecords[key]) {
             groupedRecords[key] = []
@@ -203,7 +200,7 @@ async function buildElectionDataTable(
         const assemblyInfo = assemblyMap[assemblyId]
         const districtId = assemblyInfo?.districtId || ''
         const districtSlug = assemblyInfo?.districtSlug || districtId
-        const districtName = assemblyInfo?.districtName || firstRecord.districtName || 'Unknown'
+        const districtName = assemblyInfo?.districtName || 'Unknown'
         const assemblySlug = assemblyInfo?.assemblySlug || assemblyId
 
         // Sort candidates by votes (descending)

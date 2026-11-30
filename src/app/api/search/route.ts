@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
     })
 
     const districtIdToSlug = new Map<string, string>()
-    districtsResult.docs.forEach((d: any) => {
+    districtsResult.docs.forEach((d) => {
       if (d.districtId && d.slug) {
         districtIdToSlug.set(d.districtId, d.slug)
       }

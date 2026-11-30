@@ -12,7 +12,7 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import { DistrictSearch, District } from '@/components/DistrictSearch'
-import { AssemblySearch, Assembly } from '@/components/AssemblySearch'
+import { AssemblySearch } from '@/components/AssemblySearch'
 import { trackViewed, trackClicked, getPageContext, PAGE_NAMES } from '@/analytics'
 import type { BlocConfig } from '@/config/states/types'
 
@@ -134,10 +134,6 @@ export function DashboardClient({
       page_path: window.location.pathname,
     })
   }, [])
-
-  const handleAssemblySearch = (district: District, assembly: Assembly) => {
-    console.log('Assembly selected:', { district, assembly })
-  }
 
   return (
     <>
@@ -282,7 +278,7 @@ export function DashboardClient({
       {/* Assembly Search */}
       <section className="mb-8">
         <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">Assembly Search</h2>
-        <AssemblySearch assemblies={assemblies} districts={districts} onSearch={handleAssemblySearch} />
+        <AssemblySearch assemblies={assemblies} districts={districts} />
       </section>
     </>
   )

@@ -66,7 +66,7 @@ async function buildElectionResults(year: number, stateCode: string) {
   // Group by assemblyId and find winner (candidate with most votes)
   const resultsByAssembly: Record<string, ElectionResult> = {}
 
-  electionRecords.docs.forEach((record: any) => {
+  electionRecords.docs.forEach((record) => {
     const assemblyId = record.assemblyId
     const votes = record.candidateVotes || 0
 
@@ -105,7 +105,7 @@ async function buildElectionResults(year: number, stateCode: string) {
     }>
   > = {}
 
-  electionRecords.docs.forEach((record: any) => {
+  electionRecords.docs.forEach((record) => {
     const assemblyId = record.assemblyId
     if (!candidatesByAssembly[assemblyId]) {
       candidatesByAssembly[assemblyId] = []
@@ -169,12 +169,12 @@ async function buildElectionResults(year: number, stateCode: string) {
   // Build party-to-alliance mapping and alliance colors
   const partyToAlliance: Record<string, string> = {}
   const allianceColors: Record<string, string> = {}
-  allianceRecords.docs.forEach((alliance: any) => {
+  allianceRecords.docs.forEach((alliance) => {
     const allianceName = alliance.allianceName
     const color = alliance.color || '#6b7280'
     allianceColors[allianceName] = color
     if (alliance.parties && Array.isArray(alliance.parties)) {
-      alliance.parties.forEach((p: { partyName: string }) => {
+      alliance.parties.forEach((p) => {
         partyToAlliance[p.partyName] = allianceName
       })
     }

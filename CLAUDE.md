@@ -11,7 +11,9 @@ pnpm build              # Production build (output: standalone for Docker)
 pnpm lint               # ESLint
 pnpm lint:fix           # ESLint with auto-fix
 pnpm generate:types     # Regenerate PayloadCMS types → src/payload-types.ts
-pnpm test:int           # Vitest unit/integration tests
+pnpm typecheck          # tsc --noEmit
+pnpm test:unit          # Vitest unit tests (src/**/*.test.ts, no DB)
+pnpm test:int           # Vitest unit + integration tests
 pnpm test:e2e           # Playwright end-to-end tests
 pnpm test:smoke         # Playwright smoke tests only (fast subset)
 pnpm test               # Run both int + e2e

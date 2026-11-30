@@ -54,7 +54,7 @@ async function buildAlliances(stateCode: string, year: number | null) {
         depth: 0,
     })
 
-    return allianceRecords.docs.map((doc: any) => ({
+    return allianceRecords.docs.map((doc) => ({
         electionYear: doc.electionYear,
         allianceName: doc.allianceName,
         parties: doc.parties || [],

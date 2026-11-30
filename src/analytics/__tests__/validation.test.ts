@@ -3,6 +3,8 @@
  * Verifies that the standardized analytics system works correctly
  */
 
+import { beforeEach, describe, expect, test } from 'vitest'
+
 import { normalizeEventName, normalizeProperties, getPageContext, setPageContext, clearPageContext } from '../tracker'
 import { trackViewed, trackClicked, trackImpression } from '../events'
 import { PAGE_NAMES, BUTTON_NAMES, SHARE_PLATFORMS, SEARCH_TYPES, ERROR_SEVERITY } from '../constants'
@@ -146,7 +148,8 @@ describe('Analytics - Integration', () => {
 
   test('complete workflow: trackViewed does not throw', () => {
     expect(() => {
-      trackViewed('assembly', {
+      trackViewed({
+        name: 'assembly',
         page_name: PAGE_NAMES.ASSEMBLY_DETAIL,
         page_url: 'https://example.com/assembly/ac001',
         page_path: '/assembly/ac001',
@@ -159,7 +162,8 @@ describe('Analytics - Integration', () => {
 
   test('complete workflow: trackClicked does not throw', () => {
     expect(() => {
-      trackClicked('button', {
+      trackClicked({
+        name: 'button',
         page_name: PAGE_NAMES.ASSEMBLY_DETAIL,
         button_name: BUTTON_NAMES.DOWNLOAD_QUICK_VIEW,
         button_label: 'Download PNG',
@@ -167,7 +171,8 @@ describe('Analytics - Integration', () => {
     }).not.toThrow()
 
     expect(() => {
-      trackClicked('search', {
+      trackClicked({
+        name: 'search',
         page_name: PAGE_NAMES.ASSEMBLY_DETAIL,
         search_query: 'Chennai',
         search_type: SEARCH_TYPES.ASSEMBLY,
@@ -178,7 +183,8 @@ describe('Analytics - Integration', () => {
 
   test('complete workflow: trackImpression does not throw', () => {
     expect(() => {
-      trackImpression('search_results', {
+      trackImpression({
+        name: 'search_results',
         page_name: PAGE_NAMES.SEARCH_RESULTS,
         search_query: 'Chennai',
         results_count: 5,

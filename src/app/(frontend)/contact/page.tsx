@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 import { Mail, MapPin, Clock, Database, AlertCircle, FileQuestion } from 'lucide-react'
 import { getServerSideURL } from '@/utilities/getURL'
 
@@ -142,13 +143,13 @@ export default function ContactPage() {
       <div className="mt-12 border-t border-border pt-8 text-center">
         <p className="text-muted-foreground text-sm">
           You can also explore our{' '}
-          <a href="/privacy-policy" className="text-red-600 hover:underline">
+          <Link href="/privacy-policy" className="text-red-600 hover:underline">
             Privacy Policy
-          </a>{' '}
+          </Link>{' '}
           or head back to{' '}
-          <a href="/tamil-nadu/dashboard" className="text-red-600 hover:underline">
+          <Link href="/tamil-nadu/dashboard" className="text-red-600 hover:underline">
             Tamil Nadu election data
-          </a>
+          </Link>
           .
         </p>
       </div>

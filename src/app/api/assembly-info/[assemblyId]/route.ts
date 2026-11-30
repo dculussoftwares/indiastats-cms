@@ -5,6 +5,7 @@ import { unstable_cache } from 'next/cache'
 import { getStateByCode, stateCodeToSlug } from '@/config/states'
 import { getEnglishName } from '@/utilities/bilingualName'
 import { DATA_REVALIDATE_SECONDS, PUBLIC_CACHE_HEADERS } from '@/utilities/apiCache'
+import { parseVoters } from '@/utilities/assemblyVoters'
 
 export async function GET(
   _request: NextRequest,
@@ -49,7 +50,7 @@ async function buildAssemblyInfo(assemblyId: string) {
     },
   })
 
-  const assembly = assemblyResult.docs[0] as any
+  const assembly = assemblyResult.docs[0]
   if (!assembly) {
     return null
   }
@@ -65,20 +66,11 @@ async function buildAssemblyInfo(assemblyId: string) {
     select: { electionYear: true, candidateName: true, candidateParty: true, candidateVotes: true },
   })
 
-  let lastWinner: string | null = null
-  let lastWinnerParty: string | null = null
-  let lastYear: number | null = null
-
-  if (historyResult.docs.length > 0) {
-    const sorted = [...historyResult.docs].sort((a: any, b: any) => {
-      if (b.electionYear !== a.electionYear) return b.electionYear - a.electionYear
-      return (b.candidateVotes || 0) - (a.candidateVotes || 0)
-    })
-    const top = sorted[0] as any
-    lastYear = top.electionYear
-    lastWinner = top.candidateName || null
-    lastWinnerParty = top.candidateParty || null
-  }
+  // Sorted by year then votes, so the first record is the latest winner
+  const top = historyResult.docs[0]
+  const lastYear = top?.electionYear ?? null
+  const lastWinner = top?.candidateName || null
+  const lastWinnerParty = top?.candidateParty || null
 
   const name = getEnglishName(assembly.name)
   const districtName = getEnglishName(assembly.districtName)
@@ -94,16 +86,17 @@ async function buildAssemblyInfo(assemblyId: string) {
     depth: 0,
     select: { slug: true },
   })
-  const districtSlug: string = (districtResult.docs[0] as any)?.slug || districtId
+  const districtSlug: string = districtResult.docs[0]?.slug || districtId
   const assemblySlug: string = assembly.slug || assembly.assemblyId
+  const voters = parseVoters(assembly.voters)
 
   return {
     assemblyId: assembly.assemblyId,
     name,
     districtName,
     districtId,
-    isReserved: assembly.voters?.isReservedAc || false,
-    totalVoters: Number(assembly.voters?.total) || 0,
+    isReserved: voters.isReservedAc,
+    totalVoters: voters.total,
     lastElection: lastYear ? { year: lastYear, winner: lastWinner, party: lastWinnerParty } : null,
     pageUrl: `/${stateSlug}/assembly/${districtSlug}/${assemblySlug}`,
   }

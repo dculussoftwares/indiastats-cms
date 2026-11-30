@@ -645,11 +645,9 @@ export function AssemblyMap({ map, prefetchedMapStats, prefetchedCasteData }: As
   // Ref-based callback to clear district selection (for use in event handlers with stale closures)
   const clearDistrictSelectionRef = useRef<() => void>(() => {})
   clearDistrictSelectionRef.current = () => {
-    console.log('Inside clearDistrictSelectionRef callback - calling setters')
     setSelectedDistrict(null)
     setDistrictSearchQuery('')
     selectedDistrictRef.current = null
-    console.log('Setters called successfully')
   }
 
   const pcNameColorMap = useMemo(() => getPcNameColorMap(map.features || []), [map])
@@ -735,7 +733,6 @@ export function AssemblyMap({ map, prefetchedMapStats, prefetchedCasteData }: As
   // Handle feature interactions
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const onEachFeature = (feature: any, layer: any) => {
-    console.log('[DEBUG] onEachFeature called for:', feature?.properties?.ac_name)
     layer.on({
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       mouseover: (event: any) => {
@@ -832,7 +829,6 @@ export function AssemblyMap({ map, prefetchedMapStats, prefetchedCasteData }: As
       click: (e: any) => {
         e.originalEvent?.stopPropagation()
         e.originalEvent?.preventDefault()
-        console.log('=== ASSEMBLY CLICK HANDLER ===')
 
         const { lat, lng } = e.latlng
         const acName = feature?.properties?.ac_name

@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { Database, Map, Users, BarChart3, Globe, ShieldCheck } from 'lucide-react'
@@ -100,7 +101,7 @@ export default async function AboutPage() {
           </h2>
           <p>
             IndiaStats.org was built on a simple belief:{' '}
-            <strong>election data belongs to the people</strong>. In India's vibrant democracy,
+            <strong>election data belongs to the people</strong>. In India&apos;s vibrant democracy,
             voters, journalists, researchers, and political analysts need reliable, machine-readable
             electoral information — yet that data has historically been scattered across PDFs,
             scanned documents, and official portals that are difficult to navigate.
@@ -198,9 +199,9 @@ export default async function AboutPage() {
             Our data team cross-validates records against multiple sources before publishing. Where
             discrepancies exist, we default to the most recent official ECI publication. If you spot
             an error, please{' '}
-            <a href="/contact" className="text-red-600 hover:underline">
+            <Link href="/contact" className="text-red-600 hover:underline">
               contact us
-            </a>{' '}
+            </Link>{' '}
             — we take data accuracy seriously and aim to correct verified errors within 48 hours.
           </p>
         </section>
@@ -221,9 +222,9 @@ export default async function AboutPage() {
             AI-assisted text is checked against the underlying dataset before publishing, and any
             figure that cannot be traced to an official source is removed rather than published. If
             you find AI-assisted content that misrepresents the underlying data, please{' '}
-            <a href="/contact" className="text-red-600 hover:underline">
+            <Link href="/contact" className="text-red-600 hover:underline">
               contact us
-            </a>{' '}
+            </Link>{' '}
             and we will correct it.
           </p>
         </section>
@@ -301,23 +302,23 @@ export default async function AboutPage() {
       <div className="mt-12 border-t border-border pt-8 text-center space-y-2">
         <p className="text-muted-foreground text-sm">
           Questions?{' '}
-          <a href="/contact" className="text-red-600 hover:underline">
+          <Link href="/contact" className="text-red-600 hover:underline">
             Contact us
-          </a>{' '}
+          </Link>{' '}
           or explore{' '}
-          <a href="/tamil-nadu/dashboard" className="text-red-600 hover:underline">
+          <Link href="/tamil-nadu/dashboard" className="text-red-600 hover:underline">
             Tamil Nadu election data
-          </a>
+          </Link>
           .
         </p>
         <p className="text-muted-foreground text-sm">
-          <a href="/privacy-policy" className="text-red-600 hover:underline">
+          <Link href="/privacy-policy" className="text-red-600 hover:underline">
             Privacy Policy
-          </a>
+          </Link>
           {' · '}
-          <a href="/terms" className="text-red-600 hover:underline">
+          <Link href="/terms" className="text-red-600 hover:underline">
             Terms of Service
-          </a>
+          </Link>
         </p>
       </div>
     </div>

@@ -12,7 +12,9 @@ pnpm lint                # next lint
 pnpm lint:fix            # ESLint with auto-fix
 pnpm generate:types      # Regenerate src/payload-types.ts after collection changes
 pnpm generate:importmap  # Regenerate Payload admin import map (after adding plugin/admin components)
-pnpm test:int            # Vitest (jsdom) — tests/int/**/*.int.spec.ts
+pnpm typecheck           # tsc --noEmit
+pnpm test:unit           # Vitest unit tests — src/**/*.test.ts (no DB needed)
+pnpm test:int            # Vitest (jsdom) — tests/int/**/*.int.spec.ts + unit tests
 pnpm test:e2e            # Playwright — tests/e2e/**/*.e2e.spec.ts
 pnpm test:smoke          # Playwright smoke subset only
 pnpm eci:push            # Scrape ECI + write live results directly to PostgreSQL
@@ -26,11 +28,11 @@ pnpm exec playwright test tests/e2e/smoke.spec.ts
 
 ## Verification gotchas
 
-- **No `typecheck` script.** Type-check via `pnpm exec tsc --noEmit`, or rely on `pnpm build` (which runs `tsc`). `next build` is the real type gate.
-- **`next build` ignores ESLint** (`eslint.ignoreDuringBuilds: true` in next.config.js). Lint is a separate, manual step — don't assume a green build means clean lint.
+- **CI gate:** `.github/workflows/ci.yml` runs `pnpm typecheck`, `pnpm lint` and `pnpm test:unit` on PRs and pushes to `main`. Keep all three green (lint must have 0 errors).
+- **`next build` ignores ESLint** (`eslint.ignoreDuringBuilds: true` in next.config.js) — run `pnpm lint` separately.
 - ESLint rules `@typescript-eslint/no-explicit-any`, `no-empty-object-type`, `ban-ts-comment` are **warnings**, not errors. Unused vars must be prefixed `_`.
 - **Port mismatch:** `pnpm dev` serves on **3010**, but `playwright.config.ts` `webServer`/`baseURL` target **3000**. Reconcile (run a server on 3000, or set `BASE_URL`) before `pnpm test:e2e` locally. Set `BASE_URL=http://localhost:3010` when testing against `pnpm dev`.
-- Integration tests (`tests/int/`) use jsdom; only 3 test files exist today (`tests/int/api.int.spec.ts`, `tests/e2e/frontend.e2e.spec.ts`, `tests/e2e/smoke.spec.ts`).
+- Unit tests live next to source as `src/**/*.test.ts` (import `describe`/`test`/`expect` from `vitest`; no globals). `tests/int/api.int.spec.ts` needs a database and `PAYLOAD_SECRET`; e2e tests are in `tests/e2e/`.
 
 ## Code style
 
