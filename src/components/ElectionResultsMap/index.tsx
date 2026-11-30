@@ -815,12 +815,15 @@ export function ElectionResultsMap({ data, geoJsonUrl }: ElectionResultsMapProps
             ref={mapRef}
             attributionControl={false}
           >
-            <NativeGeoJSON
-              data={geoJson}
-              style={styleFeature}
-              onEachFeature={onEachFeature}
-              refreshKey={refreshKey}
-            />
+            {/* GeoJSON loads after mount; the layer only rebuilds on refreshKey, so wait for data */}
+            {geoJson && (
+              <NativeGeoJSON
+                data={geoJson}
+                style={styleFeature}
+                onEachFeature={onEachFeature}
+                refreshKey={refreshKey}
+              />
+            )}
 
             {popupPos && selectedSeat && (
               <Popup position={popupPos} closeButton={false} maxWidth={300}>
