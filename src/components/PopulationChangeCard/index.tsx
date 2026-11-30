@@ -47,7 +47,7 @@ const PopulationChangeItem: React.FC<PopulationChangeItemProps> = ({
           </Badge>
         </div>
         <p className="text-xs text-muted-foreground mb-3">
-          {difference.toLocaleString()} {title.toLowerCase()} voters
+          {difference.toLocaleString('en-IN')} {title.toLowerCase()} voters
         </p>
 
         {/* 2025 vs 2019 comparison */}
@@ -56,7 +56,7 @@ const PopulationChangeItem: React.FC<PopulationChangeItemProps> = ({
           <div className="flex-1">
             <p className="text-xs font-bold text-red-600 mb-1">2025</p>
             <p className="text-lg font-bold">{formatNumber(currentCount)}</p>
-            <p className="text-xs text-muted-foreground">{currentCount.toLocaleString()}</p>
+            <p className="text-xs text-muted-foreground">{currentCount.toLocaleString('en-IN')}</p>
           </div>
 
           {/* Divider */}
@@ -66,7 +66,7 @@ const PopulationChangeItem: React.FC<PopulationChangeItemProps> = ({
           <div className="flex-1">
             <p className="text-xs font-bold text-muted-foreground mb-1">2019</p>
             <p className="text-lg font-bold text-muted-foreground">{formatNumber(previousCount)}</p>
-            <p className="text-xs text-muted-foreground">{previousCount.toLocaleString()}</p>
+            <p className="text-xs text-muted-foreground">{previousCount.toLocaleString('en-IN')}</p>
           </div>
         </div>
       </CardContent>

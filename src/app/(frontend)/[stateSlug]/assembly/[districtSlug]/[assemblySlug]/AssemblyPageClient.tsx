@@ -294,7 +294,7 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
                     </p>
                     <p className="text-xl font-bold">{formatNumber(data.voters.male)}</p>
                     <p className="text-xs text-muted-foreground">
-                      {data.voters.male.toLocaleString()}
+                      {data.voters.male.toLocaleString('en-IN')}
                     </p>
                   </div>
                 </div>
@@ -310,7 +310,7 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
                     </p>
                     <p className="text-xl font-bold">{formatNumber(data.voters.female)}</p>
                     <p className="text-xs text-muted-foreground">
-                      {data.voters.female.toLocaleString()}
+                      {data.voters.female.toLocaleString('en-IN')}
                     </p>
                   </div>
                 </div>
@@ -339,7 +339,7 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
                     </p>
                     <p className="text-xl font-bold">{formatNumber(data.voters.total)}</p>
                     <p className="text-xs text-muted-foreground">
-                      {data.voters.total.toLocaleString()}
+                      {data.voters.total.toLocaleString('en-IN')}
                     </p>
                   </div>
                 </div>
@@ -473,7 +473,7 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
                             (e: { name: string }) => e.name === name,
                           )
                           return [
-                            `${Number(value ?? 0).toLocaleString()} votes (${entry?.pct ?? 0}%)`,
+                            `${Number(value ?? 0).toLocaleString('en-IN')} votes (${entry?.pct ?? 0}%)`,
                             name ?? '',
                           ] as [string, string]
                         }}
@@ -709,7 +709,7 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
                         <span className="text-sm">{item.name}</span>
                         {item.workers && (
                           <span className="text-xs text-muted-foreground">
-                            ~{item.workers.toLocaleString()} workers
+                            ~{item.workers.toLocaleString('en-IN')} workers
                           </span>
                         )}
                       </div>
