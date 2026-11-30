@@ -156,3 +156,16 @@ The frontend follows a **BBC News-inspired design language**: clarity, minimalis
 - No colorful icon backgrounds (use gray)
 - No large border-radius (keep minimal)
 - No neumorphic or glassmorphism effects
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- Use the graph only when it helps: broad questions about architecture, dependencies, or how parts of the app connect. For simple lookups (finding a function or file, a small known change), search and read files directly; no graph query is needed.
+- When using the graph, run `graphify query "<question>"` for a scoped subgraph, `graphify path "<A>" "<B>"` for relationships, `graphify explain "<concept>"` for focused concepts, or `graphify section "<heading>"` to print the text under a Markdown heading. Check important findings against the source, since the graph can be out of date.
+- Graph reminders from hooks are suggestions; the rules above decide whether to use the graph.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
