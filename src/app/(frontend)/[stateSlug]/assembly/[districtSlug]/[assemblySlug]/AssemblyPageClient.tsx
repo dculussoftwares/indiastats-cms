@@ -543,7 +543,7 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
       )}
 
       {/* Most Winning Parties since ADMK formed */}
-      {data.electionHistory.length > 0 && (
+      {state.code === 'TN' && data.electionHistory.length > 0 && (
         <section className="mb-8">
           <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
             {cleanAssemblyName}: Most Winning Parties since ADMK formed

@@ -129,7 +129,12 @@ export function VoteTransferChart({ electionHistory }: VoteTransferChartProps) {
   const recent = sorted[0]
   const prev = sorted[1]
 
-  const baseline = Math.max(recent.totalVoters, prev.totalVoters, 1)
+  // Some assemblies (e.g. UP) have no electors data; fall back to votes polled so blocks scale sensibly
+  const baseline = Math.max(
+    recent.totalVoters || recent.votesPolled || 0,
+    prev.totalVoters || prev.votesPolled || 0,
+    1,
+  )
   const usableH = SVG_H - MARGIN_Y * 2
 
   const leftNodes = buildAlluvialNodes(prev, baseline, usableH, getPartyColor)
