@@ -30,9 +30,8 @@ export async function GET(request: Request) {
             })
 
             for (const district of districts.docs) {
-                const doc = district as any
-                if (doc.districtId && doc.slug) {
-                    mappings[doc.districtId] = doc.slug
+                if (district.districtId && district.slug) {
+                    mappings[district.districtId] = district.slug
                 }
             }
         } else {
@@ -44,9 +43,8 @@ export async function GET(request: Request) {
             })
 
             for (const assembly of assemblies.docs) {
-                const doc = assembly as any
-                if (doc.assemblyId && doc.slug) {
-                    mappings[doc.assemblyId] = doc.slug
+                if (assembly.assemblyId && assembly.slug) {
+                    mappings[assembly.assemblyId] = assembly.slug
                 }
             }
         }

@@ -18,9 +18,15 @@ const OLD_DISTRICT_NO_STATE_PATTERN = /^\/district\/((?:up-)?dt\d+)(\/.*)?$/
 // Cache for ID to slug mappings
 let districtIdToSlug: Map<string, string> | null = null
 let assemblyIdToSlug: Map<string, string> | null = null
+// After a failed load, wait before retrying instead of caching empty maps forever
+const RETRY_AFTER_FAILURE_MS = 60_000
+let lastFailedLoadAt = 0
 
 async function loadSlugMappings() {
   if (districtIdToSlug && assemblyIdToSlug) {
+    return
+  }
+  if (Date.now() - lastFailedLoadAt < RETRY_AFTER_FAILURE_MS) {
     return
   }
 
@@ -31,23 +37,19 @@ async function loadSlugMappings() {
       fetch(`${baseUrl}/api/slug-mappings?type=assemblies`, { cache: 'force-cache' }),
     ])
 
-    if (districtRes.ok) {
-      const data = await districtRes.json()
-      districtIdToSlug = new Map(Object.entries(data.mappings || {}))
-    } else {
-      districtIdToSlug = new Map()
+    // Keep whichever map loaded so one failing request doesn't disable the other's redirects
+    if (!districtIdToSlug && districtRes.ok) {
+      districtIdToSlug = new Map(Object.entries((await districtRes.json()).mappings || {}))
     }
-
-    if (assemblyRes.ok) {
-      const data = await assemblyRes.json()
-      assemblyIdToSlug = new Map(Object.entries(data.mappings || {}))
-    } else {
-      assemblyIdToSlug = new Map()
+    if (!assemblyIdToSlug && assemblyRes.ok) {
+      assemblyIdToSlug = new Map(Object.entries((await assemblyRes.json()).mappings || {}))
+    }
+    if (!districtRes.ok || !assemblyRes.ok) {
+      throw new Error(`slug-mappings responded ${districtRes.status}/${assemblyRes.status}`)
     }
   } catch (error) {
     console.error('Failed to load slug mappings:', error)
-    districtIdToSlug = new Map()
-    assemblyIdToSlug = new Map()
+    lastFailedLoadAt = Date.now()
   }
 }
 

@@ -710,7 +710,7 @@ export function HomePageClient({ stats, states }: HomePageClientProps) {
           <div className="prose prose-lg dark:prose-invert max-w-none space-y-6 text-muted-foreground">
             <p>
               IndiaStats.org is a free, open-source election data platform that brings together
-              constituency-level electoral records from across India's state assembly elections. Our
+              constituency-level electoral records from across India&apos;s state assembly elections. Our
               mission is to make political data transparent, searchable, and accessible to every
               citizen — journalists, researchers, students, and curious voters alike.
             </p>
@@ -745,17 +745,17 @@ export function HomePageClient({ stats, states }: HomePageClientProps) {
             </div>
 
             <p>
-              India's state assembly elections tell the story of its democracy — caste arithmetic,
+              India&apos;s state assembly elections tell the story of its democracy — caste arithmetic,
               alliance shifts, anti-incumbency waves, and emergence of new political forces.
               IndiaStats.org lets you trace these stories ward by ward, district by district,
-              election by election — across Tamil Nadu's Dravidian politics and Uttar Pradesh's
+              election by election — across Tamil Nadu&apos;s Dravidian politics and Uttar Pradesh&apos;s
               BJP-SP-BSP triangle, with more states coming soon.
             </p>
 
             <p>
               Beyond vote counts, the platform provides caste-demographic overlays, SC/ST reserved
               constituency flags, alliance breakdowns by electoral zone, and 2026 assembly election
-              predictions from independent analysts. Whether you're verifying a statistic for an
+              predictions from independent analysts. Whether you&apos;re verifying a statistic for an
               article, building a research model, or simply trying to understand why a particular
               constituency swings the way it does — IndiaStats.org has the data you need.
             </p>

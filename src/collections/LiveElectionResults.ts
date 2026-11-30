@@ -10,7 +10,8 @@ import type { CollectionConfig } from 'payload'
  * `status`, and `parties[]` via direct SQL.
  *
  * To add a new election:
- *   1. Run the seed script with the new year:  pnpm exec tsx scripts/seed-live-election-results.mts --year=2031
+ *   1. Create one row per assembly for the new year (Payload admin or an authenticated
+ *      POST /api/live-election-results). eci-push only updates existing rows.
  *   2. On counting day run:  pnpm eci:push --year=2031
  */
 export const LiveElectionResults: CollectionConfig = {

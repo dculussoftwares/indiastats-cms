@@ -171,13 +171,23 @@ export async function computeElectionAnalysis(
       collection: 'election-history',
       where: { stateCode: { equals: stateCode }, electionYear: { equals: year } },
       limit: 60000,
+      pagination: false,
     }),
     payload.find({
       collection: 'assemblies',
       where: { stateCode: { equals: stateCode } },
       limit: 500,
+      pagination: false,
+      depth: 0,
+      select: { assemblyId: true, slug: true, districtId: true, districtName: true, voters: true },
     }),
-    payload.find({ collection: 'districts', limit: 100 }),
+    payload.find({
+      collection: 'districts',
+      limit: 100,
+      pagination: false,
+      depth: 0,
+      select: { districtId: true, slug: true },
+    }),
   ])
 
   const allDocs: any[] = currentRaw.docs
@@ -475,6 +485,7 @@ export async function computeElectionAnalysis(
     collection: 'election-history',
     where: { stateCode: { equals: stateCode }, electionYear: { equals: prevYear } },
     limit: 60000,
+    pagination: false,
   })
 
   // Prev turnout
@@ -595,6 +606,7 @@ export async function computeElectionAnalysis(
         collection: 'election-history',
         where: { stateCode: { equals: stateCode }, electionYear: { equals: wy } },
         limit: 60000,
+        pagination: false,
       })
       wyDocs = wyRaw.docs as any[]
     }

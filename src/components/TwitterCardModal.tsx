@@ -322,8 +322,8 @@ export function TwitterCardModal({
           files: [file],
         })
         return
-      } catch (err) {
-        console.log('Web Share API failed, falling back to Twitter intent:', err)
+      } catch {
+        // Web Share unavailable or cancelled; fall back to the X intent below
       }
     }
 

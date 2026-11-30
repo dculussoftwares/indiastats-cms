@@ -109,7 +109,7 @@ export const AssemblySearch: React.FC<AssemblySearchProps> = ({
     const storedAssemblyId = window.localStorage.getItem(LOCAL_STORAGE_ASSEMBLY_KEY)
     const storedDistrictId = window.localStorage.getItem(LOCAL_STORAGE_DISTRICT_KEY)
 
-    let initialAssembly = storedAssemblyId
+    const initialAssembly = storedAssemblyId
       ? assemblies.find((a) => a.assemblyId === storedAssemblyId)
       : undefined
 

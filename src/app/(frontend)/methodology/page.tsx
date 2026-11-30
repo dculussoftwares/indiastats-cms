@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 import { ClipboardCheck, Database, RefreshCw, ShieldCheck } from 'lucide-react'
 import { tamilNaduConfig } from '@/config/states'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -81,9 +82,9 @@ export default function MethodologyPage() {
             New data is checked against the source ECI document before publishing. Figures that
             cannot be traced to an official record are not published. When a reader reports a
             possible error via{' '}
-            <a href="/contact" className="text-red-600 hover:underline">
+            <Link href="/contact" className="text-red-600 hover:underline">
               our contact page
-            </a>
+            </Link>
             , we re-verify against the original source and correct confirmed errors, typically
             within 48 hours.
           </p>
@@ -91,9 +92,9 @@ export default function MethodologyPage() {
             Some contextual writing — constituency and district summary paragraphs, and select blog
             articles — is drafted with AI assistance from our own verified structured data, then
             checked against that dataset before publishing. See our{' '}
-            <a href="/about" className="text-red-600 hover:underline">
+            <Link href="/about" className="text-red-600 hover:underline">
               About page
-            </a>{' '}
+            </Link>{' '}
             for the full editorial and AI content policy.
           </p>
         </section>
@@ -143,13 +144,13 @@ export default function MethodologyPage() {
       <div className="mt-12 border-t border-border pt-8 text-center">
         <p className="text-muted-foreground text-sm">
           Read more about our mission and data sources on the{' '}
-          <a href="/about" className="text-red-600 hover:underline">
+          <Link href="/about" className="text-red-600 hover:underline">
             About page
-          </a>
+          </Link>
           , or{' '}
-          <a href="/contact" className="text-red-600 hover:underline">
+          <Link href="/contact" className="text-red-600 hover:underline">
             contact us
-          </a>{' '}
+          </Link>{' '}
           to report an issue.
         </p>
       </div>

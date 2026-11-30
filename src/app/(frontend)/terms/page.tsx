@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const baseUrl = getServerSideURL()
@@ -30,7 +31,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">1. Acceptance of Terms</h2>
           <p>
-            By accessing or using IndiaStats.org ("the Platform," "we," "our," or "us"), you agree
+            By accessing or using IndiaStats.org (&quot;the Platform,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;), you agree
             to be bound by these Terms of Service. If you do not agree to these terms, please do not
             use the Platform. These terms apply to all visitors, users, and others who access or use
             IndiaStats.org.
@@ -106,7 +107,7 @@ export default function TermsPage() {
           </p>
           <ul className="list-disc pl-6 space-y-2 mt-4">
             <li>
-              <strong>No warranty of accuracy:</strong> The data is provided "as is." We make no
+              <strong>No warranty of accuracy:</strong> The data is provided &quot;as is.&quot; We make no
               warranty, express or implied, that the information is complete, accurate, or current
               at any given time.
             </li>
@@ -220,9 +221,9 @@ export default function TermsPage() {
               contact@indiastats.org
             </a>{' '}
             or visit our{' '}
-            <a href="/contact" className="text-red-600 hover:underline">
+            <Link href="/contact" className="text-red-600 hover:underline">
               Contact page
-            </a>
+            </Link>
             .
           </p>
         </section>
@@ -231,17 +232,17 @@ export default function TermsPage() {
       {/* Bottom links */}
       <div className="mt-12 border-t border-border pt-8 text-center">
         <p className="text-muted-foreground text-sm">
-          <a href="/privacy-policy" className="text-red-600 hover:underline">
+          <Link href="/privacy-policy" className="text-red-600 hover:underline">
             Privacy Policy
-          </a>
+          </Link>
           {' · '}
-          <a href="/about" className="text-red-600 hover:underline">
+          <Link href="/about" className="text-red-600 hover:underline">
             About Us
-          </a>
+          </Link>
           {' · '}
-          <a href="/contact" className="text-red-600 hover:underline">
+          <Link href="/contact" className="text-red-600 hover:underline">
             Contact
-          </a>
+          </Link>
         </p>
       </div>
     </div>

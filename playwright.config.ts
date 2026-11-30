@@ -49,6 +49,6 @@ export default defineConfig({
   webServer: process.env.BASE_URL && !process.env.BASE_URL.includes('localhost') ? undefined : {
     command: 'pnpm dev',
     reuseExistingServer: true,
-    url: 'http://localhost:3000',
+    url: process.env.BASE_URL || 'http://localhost:3000',
   },
 })

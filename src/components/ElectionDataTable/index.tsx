@@ -156,6 +156,8 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
   // Store initial year list separately (never gets overwritten after first load)
   const [initialYears, setInitialYears] = useState<number[]>([])
   const [loading, setLoading] = useState(true)
+  const [exporting, setExporting] = useState(false)
+  const [exportError, setExportError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   // Filter state — initialised from URL search params
@@ -443,7 +445,7 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
   })
 
   // Handle export
-  const handleExport = () => {
+  const handleExport = async () => {
     // Track export action
     const pageContext = getPageContext()
     trackClicked({
@@ -453,7 +455,25 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
       button_label: 'Export',
     })
 
-    const flatData = flattenElectionDataForExcel(filteredData)
+    // Table rows carry only the top 3 candidates; fetch the full list for the workbook
+    setExporting(true)
+    setExportError(null)
+    let exportRows: AssemblyElectionData[]
+    try {
+      const params = new URLSearchParams({ stateCode, district: selectedDistrict, full: 'true' })
+      if (selectedYear !== 'all') params.set('year', selectedYear)
+      if (selectedParty !== 'all') params.set('party', selectedParty)
+      const response = await fetch(`/api/election-data-table?${params.toString()}`)
+      if (!response.ok) throw new Error('Failed to fetch export data')
+      exportRows = ((await response.json()) as ElectionDataTableResponse).data
+    } catch {
+      setExporting(false)
+      setExportError('Export failed. Please try again.')
+      return
+    }
+    setExporting(false)
+
+    const flatData = flattenElectionDataForExcel(exportRows)
     const yearLabel = selectedYear === 'all' ? 'AllYears' : selectedYear
     const districtLabel = selectedDistrict === 'all' ? '' : `_${selectedDistrict}`
     exportToExcel(flatData, {
@@ -584,7 +604,7 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
           <Button
             onClick={handleExport}
             className="gap-2 w-full sm:w-auto"
-            disabled={selectedDistrict === 'all'}
+            disabled={selectedDistrict === 'all' || exporting}
             title={
               selectedDistrict === 'all'
                 ? 'Please select a specific district to export'
@@ -594,6 +614,7 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
             <Download className="w-4 h-4" />
             Export to Excel
           </Button>
+          {exportError && <p className="text-xs text-red-600">{exportError}</p>}
           {selectedDistrict === 'all' && (
             <div className="flex flex-col items-center sm:items-end gap-0.5 text-center sm:text-right">
               <span className="text-xs text-muted-foreground">

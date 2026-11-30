@@ -1103,7 +1103,7 @@ function DistrictDominanceCard({
 
           <p className="text-[10px] text-muted-foreground mt-3">
             Each dot = one assembly constituency. Hover for name + margin. Districts sorted by
-            dominance (top party's seat share). Bar shows dominance %, dots show actual seats.
+            dominance (top party&apos;s seat share). Bar shows dominance %, dots show actual seats.
           </p>
         </CardContent>
       </Card>
@@ -1627,9 +1627,8 @@ function SecondPlaceCard({
   stateSlug: string
 }) {
   const { secondPlaces, partyVoteShares } = data
-  if (!secondPlaces || secondPlaces.length === 0) return null
-
   const [selected, setSelected] = React.useState<string | null>(null)
+  if (!secondPlaces || secondPlaces.length === 0) return null
 
   const top6 = partyVoteShares
     .slice(0, 6)
@@ -1798,9 +1797,8 @@ function ThirdPlaceCard({
   stateSlug: string
 }) {
   const { thirdPlaces, partyVoteShares } = data
-  if (!thirdPlaces || thirdPlaces.length === 0) return null
-
   const [selected, setSelected] = React.useState<string | null>(null)
+  if (!thirdPlaces || thirdPlaces.length === 0) return null
 
   // Top 6 parties by vote share with 3rd place data attached
   const top6 = partyVoteShares
@@ -1987,9 +1985,8 @@ function LostDepositsCard({
   stateSlug: string
 }) {
   const { lostDeposits, partyVoteShares } = data
-  if (!lostDeposits || lostDeposits.length === 0) return null
-
   const [selected, setSelected] = React.useState<string | null>(null)
+  if (!lostDeposits || lostDeposits.length === 0) return null
 
   // Top 6 parties by vote share, sorted by lostPct descending, with seats attached
   const top6 = partyVoteShares

@@ -2,6 +2,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { NextRequest, NextResponse } from 'next/server'
 import { getStateByCode, stateCodeToSlug } from '@/config/states'
+import { SHORT_CACHE_HEADERS } from '@/utilities/apiCache'
 
 interface SearchResult {
   id: string
@@ -33,11 +34,13 @@ export async function GET(request: NextRequest) {
     const districtsResult = await payload.find({
       collection: 'districts',
       limit: 100,
+      pagination: false,
+      depth: 0,
       select: { districtId: true, slug: true },
     })
 
     const districtIdToSlug = new Map<string, string>()
-    districtsResult.docs.forEach((d: any) => {
+    districtsResult.docs.forEach((d) => {
       if (d.districtId && d.slug) {
         districtIdToSlug.set(d.districtId, d.slug)
       }
@@ -146,7 +149,7 @@ export async function GET(request: NextRequest) {
       posts,
     }
 
-    return NextResponse.json(results)
+    return NextResponse.json(results, { headers: SHORT_CACHE_HEADERS })
   } catch (error) {
     console.error('Search error:', error)
     return NextResponse.json(

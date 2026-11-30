@@ -61,3 +61,9 @@ graphify-out/*
 !graphify-out/GRAPH_REPORT.md
 !graphify-out/.graphify_labels.json
 !graphify-out/manifest.json
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Local credential files (keep outside the repo, e.g. ~/.config/indiastats/)
+credentials*.txt
