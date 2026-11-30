@@ -350,33 +350,40 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
     [],
   )
 
-  // Fetch initial years list once on mount
+  // Without a year in the URL we default to the latest year once the year list arrives, so hold
+  // off fetching table data until then instead of downloading every year first
+  const [yearResolved, setYearResolved] = useState(hasYearInURL)
+
+  // Fetch years list once on mount and apply the latest-year default (only on first load, so a
+  // later "All Years" choice is respected)
   useEffect(() => {
     async function fetchInitialYears() {
       try {
-        // Fetch without year filter to get all available years
-        const response = await fetch(`/api/election-data-table?stateCode=${encodeURIComponent(stateCode)}`)
+        const response = await fetch(
+          `/api/election-data-table?stateCode=${encodeURIComponent(stateCode)}&yearsOnly=true`,
+        )
         if (response.ok) {
-          const result: ElectionDataTableResponse = await response.json()
-          setInitialYears(result.filters.years)
+          const result: { years: number[] } = await response.json()
+          setInitialYears(result.years)
+          if (!hasYearInURL && result.years.length > 0) {
+            const latestYear = String(result.years[0])
+            setSelectedYear(latestYear)
+            updateURL({ year: latestYear })
+          }
         }
       } catch {
-        // Silently fail, years will be empty
+        // Years stay empty; the table falls back to all years
+      } finally {
+        setYearResolved(true)
       }
     }
     fetchInitialYears()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  useEffect(() => {
-    if (!hasYearInURL && selectedYear === 'all' && initialYears.length > 0) {
-      const latestYear = String(initialYears[0])
-      setSelectedYear(latestYear)
-      updateURL({ year: latestYear })
-    }
-  }, [hasYearInURL, initialYears, selectedYear, updateURL])
 
   // Fetch data when year filter changes
   useEffect(() => {
+    if (!yearResolved) return
     async function fetchData() {
       setLoading(true)
       setError(null)
@@ -404,7 +411,8 @@ export function ElectionDataTable({ stateCode }: { stateCode: string }) {
       }
     }
     fetchData()
-  }, [selectedYear])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedYear, yearResolved])
 
   // Filter data based on district and party selections
   const filteredData = useMemo(() => {
