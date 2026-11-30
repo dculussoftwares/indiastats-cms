@@ -37,16 +37,16 @@ async function loadSlugMappings() {
       fetch(`${baseUrl}/api/slug-mappings?type=assemblies`, { cache: 'force-cache' }),
     ])
 
+    // Keep whichever map loaded so one failing request doesn't disable the other's redirects
+    if (!districtIdToSlug && districtRes.ok) {
+      districtIdToSlug = new Map(Object.entries((await districtRes.json()).mappings || {}))
+    }
+    if (!assemblyIdToSlug && assemblyRes.ok) {
+      assemblyIdToSlug = new Map(Object.entries((await assemblyRes.json()).mappings || {}))
+    }
     if (!districtRes.ok || !assemblyRes.ok) {
       throw new Error(`slug-mappings responded ${districtRes.status}/${assemblyRes.status}`)
     }
-
-    const [districtData, assemblyData] = await Promise.all([
-      districtRes.json(),
-      assemblyRes.json(),
-    ])
-    districtIdToSlug = new Map(Object.entries(districtData.mappings || {}))
-    assemblyIdToSlug = new Map(Object.entries(assemblyData.mappings || {}))
   } catch (error) {
     console.error('Failed to load slug mappings:', error)
     lastFailedLoadAt = Date.now()

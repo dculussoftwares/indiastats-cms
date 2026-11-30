@@ -48,6 +48,8 @@ export async function GET(request: NextRequest) {
         const districtParam = searchParams.get('district')
         const partyParam = searchParams.get('party')
         const assemblyIdParam = searchParams.get('assemblyId')
+        // Excel export needs every candidate; the table itself only renders the top 3
+        const full = searchParams.get('full') === 'true'
         const stateCode = searchParams.get('stateCode') || ''
 
         let year: number | null = null
@@ -64,6 +66,7 @@ export async function GET(request: NextRequest) {
             districtParam,
             partyParam,
             assemblyIdParam,
+            full ? null : MAX_CANDIDATES_PER_ROW,
         )
 
         return NextResponse.json(response, { headers: PUBLIC_CACHE_HEADERS })
@@ -82,6 +85,7 @@ async function buildElectionDataTable(
     districtParam: string | null,
     partyParam: string | null,
     assemblyIdParam: string | null,
+    maxCandidates: number | null,
 ): Promise<ElectionDataTableResponse> {
     const payload = await getPayload({ config })
 
@@ -258,8 +262,8 @@ async function buildElectionDataTable(
             totalElectors,
             totalVotes,
             pollPercent,
-            // The table only renders the top 3; trimming keeps the response under the 2MB data-cache limit
-            candidates: candidates.slice(0, MAX_CANDIDATES_PER_ROW),
+            // Trimming keeps the table response under the 2MB data-cache limit
+            candidates: maxCandidates === null ? candidates : candidates.slice(0, maxCandidates),
             margin,
             marginPercent,
         })

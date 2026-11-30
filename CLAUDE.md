@@ -111,6 +111,8 @@ GET /api/booths?where[assemblyId][equals]=ac001
 
 For counting day (e.g., 2026 election):
 
+`eci:push` only **updates** existing `live-election-results` rows (it skips constituencies with no row for the year). Before counting day, create one row per assembly for the new year — via the Payload admin or an authenticated `POST /api/live-election-results`. The old seed script for this was removed.
+
 ```bash
 # On counting day: scrape ECI website (bypasses Akamai WAF via Playwright) + push to DB
 pnpm eci:push                   # defaults to current year

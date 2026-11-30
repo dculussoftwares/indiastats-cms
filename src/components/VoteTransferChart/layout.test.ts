@@ -1,6 +1,12 @@
 import { describe, expect, test } from 'vitest'
 
-import { buildVoteTransferLayout, makeGetColor, truncateLabel, type ElectionYear } from './layout'
+import {
+  SVG_H,
+  buildVoteTransferLayout,
+  makeGetColor,
+  truncateLabel,
+  type ElectionYear,
+} from './layout'
 
 const unknownColor = () => '#607d8b'
 const getColor = makeGetColor(unknownColor)
@@ -114,6 +120,20 @@ describe('buildVoteTransferLayout', () => {
     ])
     expect(right.find((n) => n.kind === 'nota')?.votes).toBe(120)
     expect(right.find((n) => n.kind === 'others')?.votes).toBe(30)
+  })
+  test('keeps every block inside the chart height', () => {
+    const e = (year: number) =>
+      election(year, [
+        ['A', 500],
+        ['B', 250],
+        ['C', 100],
+        ['D', 80],
+        ['NOTA', 20],
+      ])
+    const layout = buildVoteTransferLayout([e(2017), e(2022)], getColor)!
+    for (const n of [...layout.leftNodes, ...layout.rightNodes]) {
+      expect(n.y + n.h).toBeLessThanOrEqual(SVG_H)
+    }
   })
 })
 

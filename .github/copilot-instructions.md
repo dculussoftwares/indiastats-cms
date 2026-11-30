@@ -55,7 +55,8 @@ Single test: `pnpm exec vitest run --config ./vitest.config.mts path/to/file.tes
 | `NEXT_PUBLIC_SERVER_URL` | Yes | No trailing slash |
 | `CRON_SECRET` | Yes | Cron job auth |
 | `PREVIEW_SECRET` | Yes | Live preview auth |
-| `AZURE_STORAGE_CONNECTION_STRING` | Prod only | Media storage |
+| `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`, `R2_PUBLIC_URL` | Prod only | Cloudflare R2 media storage |
+| `AZURE_STORAGE_CONNECTION_STRING` | Optional | Legacy media fallback (used only when `R2_BUCKET` is unset) |
 | `NEXT_PUBLIC_POSTHOG_KEY` | Optional | Analytics |
 | `NEXT_PUBLIC_GA_ID` | Optional | Google Analytics 4 |
 

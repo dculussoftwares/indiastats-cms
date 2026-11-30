@@ -102,13 +102,14 @@ function pickCandidates(election: ElectionYear, otherTopParties: Set<string>): C
   return picked
 }
 
-function buildNodes(
+type NodeItem = Omit<AlluvialNode, 'y' | 'h'>
+
+function buildItems(
   election: ElectionYear,
   picked: Candidate[],
   side: 'l' | 'r',
-  baseline: number,
   getColor: (party: string) => string,
-): AlluvialNode[] {
+): NodeItem[] {
   const notaVotes = election.candidates
     .filter((c) => isNota(c.party))
     .reduce((s, c) => s + c.votes, 0)
@@ -116,7 +117,7 @@ function buildNodes(
   const othersVotes = Math.max(0, (election.votesPolled || 0) - pickedSum - notaVotes)
   const nonVoters = Math.max(0, (election.totalVoters || 0) - (election.votesPolled || 0))
 
-  const items: Omit<AlluvialNode, 'y' | 'h'>[] = [
+  return [
     ...picked.map((c, i) => ({
       key: `${side}-${i}-${c.party}`,
       party: c.party,
@@ -158,8 +159,9 @@ function buildNodes(
         ]
       : []),
   ]
+}
 
-  const usableH = SVG_H - MARGIN_Y * 2
+function positionItems(items: NodeItem[], baseline: number, usableH: number): AlluvialNode[] {
   let y = MARGIN_Y
   return items.map((item) => {
     const h = Math.max((item.votes / baseline) * usableH, 1)
@@ -215,20 +217,14 @@ export function buildVoteTransferLayout(
         .map((c) => c.party),
     )
 
-  const leftNodes = buildNodes(
-    prev,
-    pickCandidates(prev, topParties(recent)),
-    'l',
-    baseline,
-    getColor,
-  )
-  const rightNodes = buildNodes(
-    recent,
-    pickCandidates(recent, topParties(prev)),
-    'r',
-    baseline,
-    getColor,
-  )
+  const leftItems = buildItems(prev, pickCandidates(prev, topParties(recent)), 'l', getColor)
+  const rightItems = buildItems(recent, pickCandidates(recent, topParties(prev)), 'r', getColor)
+
+  // Both columns share one scale; reserve room for the gaps of the taller column
+  const maxBlocks = Math.max(leftItems.length, rightItems.length)
+  const usableH = SVG_H - MARGIN_Y * 2 - BLOCK_GAP * Math.max(maxBlocks - 1, 0)
+  const leftNodes = positionItems(leftItems, baseline, usableH)
+  const rightNodes = positionItems(rightItems, baseline, usableH)
 
   // Pair same-party blocks in vote order (a party can appear twice, e.g. a split faction)
   const leftGroups = groupPartyNodes(leftNodes)
