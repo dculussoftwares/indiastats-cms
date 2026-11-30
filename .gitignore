@@ -49,3 +49,8 @@ scripts/up-election-pipeline/
 # Search Console export data (local only)
 search-console/
 
+
+# AdSense importer: local record of dates already sent
+.adsense-sent.json
+.env.adsense
+client_secret*.json

@@ -1,0 +1,64 @@
+# Daily AdSense -> OpenPanel import (scripts/adsense-to-openpanel.mts).
+#
+# The schedule does nothing until the repo variable ADSENSE_IMPORT_ENABLED is "true".
+# Also needed: variable ADSENSE_IMPORT_START_DATE (YYYY-MM-DD, first day the schedule may send) and
+# the secrets listed in the "Import" step.
+# Manual runs only preview unless "send" is ticked. Sent dates are kept on the
+# adsense-import-state branch; do not delete that branch.
+name: "AdSense Import"
+
+on:
+  schedule:
+    - cron: '30 4 * * *' # 10:00 India time
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Day to import (YYYY-MM-DD). Empty = catch up on unsent days'
+        required: false
+        type: string
+      send:
+        description: 'Send to OpenPanel (unticked = preview only)'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # only to keep the sent record on the state branch
+
+concurrency:
+  group: adsense-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: Import AdSense stats
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.ADSENSE_IMPORT_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # The script has no dependencies and Node 24 runs TypeScript directly, so nothing is installed.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Import
+        env:
+          ADSENSE_ACCOUNT: ${{ secrets.ADSENSE_ACCOUNT }}
+          ADSENSE_OAUTH_CLIENT_ID: ${{ secrets.ADSENSE_OAUTH_CLIENT_ID }}
+          ADSENSE_OAUTH_CLIENT_SECRET: ${{ secrets.ADSENSE_OAUTH_CLIENT_SECRET }}
+          ADSENSE_OAUTH_REFRESH_TOKEN: ${{ secrets.ADSENSE_OAUTH_REFRESH_TOKEN }}
+          OPENPANEL_SERVER_CLIENT_ID: ${{ secrets.OPENPANEL_SERVER_CLIENT_ID }}
+          OPENPANEL_SERVER_CLIENT_SECRET: ${{ secrets.OPENPANEL_SERVER_CLIENT_SECRET }}
+          ADSENSE_IMPORT_START_DATE: ${{ vars.ADSENSE_IMPORT_START_DATE }}
+          ADSENSE_STATE_BRANCH: adsense-import-state
+          GITHUB_TOKEN: ${{ github.token }}
+          INPUT_DATE: ${{ inputs.date }}
+          # Scheduled runs send; manual runs send only when ticked.
+          SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_DATE" ]; then args=("--date=$INPUT_DATE"); else args=(--catch-up); fi
+          if [ "$SEND" = true ]; then args+=(--send); fi
+          node scripts/adsense-to-openpanel.mts "${args[@]}"
