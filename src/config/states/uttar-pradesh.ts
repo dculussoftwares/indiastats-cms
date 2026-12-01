@@ -62,6 +62,8 @@ export const uttarPradeshConfig: StateConfig = {
     2012, 2017, 2022,
   ],
 
+  voterComparisonYears: { current: 2022, previous: 2017 },
+
   historyStartYear: 1951,
 
   partyNameMap: {

@@ -114,8 +114,10 @@ function buildItems(
     .filter((c) => isNota(c.party))
     .reduce((s, c) => s + c.votes, 0)
   const pickedSum = picked.reduce((s, c) => s + c.votes, 0)
-  const othersVotes = Math.max(0, (election.votesPolled || 0) - pickedSum - notaVotes)
-  const nonVoters = Math.max(0, (election.totalVoters || 0) - (election.votesPolled || 0))
+  // without votes polled, "others" and "non-voters" cannot be known, so neither is drawn
+  const polled = election.votesPolled || 0
+  const othersVotes = Math.max(0, polled - pickedSum - notaVotes)
+  const nonVoters = polled > 0 ? Math.max(0, (election.totalVoters || 0) - polled) : 0
 
   return [
     ...picked.map((c, i) => ({

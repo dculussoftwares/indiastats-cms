@@ -186,16 +186,16 @@
     "semantic_hash": "f29e3d6c9c9e1fb8b9d875d6b011069b"
   },
   "package.json": {
-    "mtime": 1796026968.0607843,
-    "seen": 1796027329.820956,
-    "ast_hash": "6287d3d2dd6f57606517c466b86b7078",
-    "semantic_hash": "6287d3d2dd6f57606517c466b86b7078"
+    "mtime": 1796033538.4385264,
+    "seen": 1796145296.0224068,
+    "ast_hash": "f8fc86583383af422ee59222bdb96aa2",
+    "semantic_hash": ""
   },
   "playwright.config.ts": {
-    "mtime": 1784834925.2025216,
-    "seen": 1796027329.820956,
-    "ast_hash": "e7ce984537a04bf51c0b2624ed5ff36f",
-    "semantic_hash": "e7ce984537a04bf51c0b2624ed5ff36f"
+    "mtime": 1796037155.936222,
+    "seen": 1796145296.022408,
+    "ast_hash": "27ad158d9e072395617e6a384c4958f5",
+    "semantic_hash": ""
   },
   "postcss.config.js": {
     "mtime": 1784834925.2032986,
@@ -474,10 +474,10 @@
     "semantic_hash": "81ca93f58e1d499ea6dbe9b72ec3d65f"
   },
   "src/analytics/__tests__/validation.test.ts": {
-    "mtime": 1784834925.2348244,
-    "seen": 1796027329.820976,
-    "ast_hash": "aef2c4d012cbd4877b57473c3bfdcd44",
-    "semantic_hash": "aef2c4d012cbd4877b57473c3bfdcd44"
+    "mtime": 1796033519.276279,
+    "seen": 1796145296.022987,
+    "ast_hash": "fa6ba7306da8a69ce0855a36b8a00c24",
+    "semantic_hash": ""
   },
   "src/analytics/constants.ts": {
     "mtime": 1784834925.2349374,
@@ -534,10 +534,10 @@
     "semantic_hash": "3a3b527141c52c5a5875450309a0bdf6"
   },
   "src/app/(frontend)/(home)/HomePageClient.tsx": {
-    "mtime": 1796009427.006476,
-    "seen": 1796027329.82098,
-    "ast_hash": "5cb00272bbf7ad55f1151f2107d32297",
-    "semantic_hash": "5cb00272bbf7ad55f1151f2107d32297"
+    "mtime": 1796033588.830654,
+    "seen": 1796145296.0231109,
+    "ast_hash": "0387f0684946aa7e519009f05df6f9db",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/(home)/page.tsx": {
     "mtime": 1796009427.0063434,
@@ -588,10 +588,10 @@
     "semantic_hash": "c3a6fee2a634d47dcfde24f8229b88a8"
   },
   "src/app/(frontend)/[stateSlug]/assembly/[districtSlug]/[assemblySlug]/AssemblyPageClient.tsx": {
-    "mtime": 1784834925.237457,
-    "seen": 1796027329.8209841,
-    "ast_hash": "b98ef25de33c876c873eb1481e43154d",
-    "semantic_hash": "b98ef25de33c876c873eb1481e43154d"
+    "mtime": 1796145098.490716,
+    "seen": 1796145296.0232441,
+    "ast_hash": "5622176bd4a34ddf0b9702cd155e75fe",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/assembly/[districtSlug]/[assemblySlug]/booths/BoothsPageClient.tsx": {
     "mtime": 1784834925.237628,
@@ -618,10 +618,10 @@
     "semantic_hash": "7e47630e475315c267af5b4db9400662"
   },
   "src/app/(frontend)/[stateSlug]/assembly/[districtSlug]/[assemblySlug]/page.tsx": {
-    "mtime": 1789960711.5953662,
-    "seen": 1796027329.820986,
-    "ast_hash": "6908432195a16c3ef8d099d61bc097c9",
-    "semantic_hash": "6908432195a16c3ef8d099d61bc097c9"
+    "mtime": 1796145098.4911776,
+    "seen": 1796145296.0233312,
+    "ast_hash": "a2b3abec53509125c8d2d0bd1f56fae8",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/caste-demographics/CasteDemographicsClient.tsx": {
     "mtime": 1784834925.2383468,
@@ -636,10 +636,10 @@
     "semantic_hash": "b0d99a8ca8e0eda67a78434de949b381"
   },
   "src/app/(frontend)/[stateSlug]/dashboard/DashboardClient.tsx": {
-    "mtime": 1784834925.2385516,
-    "seen": 1796027329.820987,
-    "ast_hash": "1abf988add223a9ed7631b5ac5bb4acd",
-    "semantic_hash": "1abf988add223a9ed7631b5ac5bb4acd"
+    "mtime": 1796033620.581148,
+    "seen": 1796145296.023364,
+    "ast_hash": "26d1d28a53448ca651e99b05f9cfeae0",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/dashboard/page.tsx": {
     "mtime": 1784834925.2386475,
@@ -648,22 +648,22 @@
     "semantic_hash": "303a20604c7071718e5be74c95c53d8e"
   },
   "src/app/(frontend)/[stateSlug]/district/[districtSlug]/DistrictPageClient.tsx": {
-    "mtime": 1784834925.2389522,
-    "seen": 1796027329.820988,
-    "ast_hash": "2b1988cc59610e295e0cc5e0f6097315",
-    "semantic_hash": "2b1988cc59610e295e0cc5e0f6097315"
+    "mtime": 1796145126.528073,
+    "seen": 1796145296.023381,
+    "ast_hash": "8d2892cd81faf8ce1a6931740c90c863",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/district/[districtSlug]/page.tsx": {
-    "mtime": 1789960711.5997646,
-    "seen": 1796027329.820988,
-    "ast_hash": "0b86bb2bebdf5a22f3f5f963cbce9395",
-    "semantic_hash": "0b86bb2bebdf5a22f3f5f963cbce9395"
+    "mtime": 1796145126.5284016,
+    "seen": 1796145296.023382,
+    "ast_hash": "3613bb55020cd0d0288901fc56481b00",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-analysis/[year]/ElectionAnalysisClient.tsx": {
-    "mtime": 1787067950.909682,
-    "seen": 1796027329.820988,
-    "ast_hash": "1c3e458079ddffe8629ff5b6e28a4c74",
-    "semantic_hash": "1c3e458079ddffe8629ff5b6e28a4c74"
+    "mtime": 1796053815.67068,
+    "seen": 1796145296.023382,
+    "ast_hash": "938af9cbb01f191c12c869cca0749bc7",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-analysis/[year]/page.tsx": {
     "mtime": 1789960711.600455,
@@ -732,16 +732,16 @@
     "semantic_hash": "2c3f93f0c6a2835c74c9b83f4155fb21"
   },
   "src/app/(frontend)/about/page.tsx": {
-    "mtime": 1787030915.715383,
-    "seen": 1796027329.820993,
-    "ast_hash": "77ed6e1f24aed9fd5ccfe57574f8cfb0",
-    "semantic_hash": "77ed6e1f24aed9fd5ccfe57574f8cfb0"
+    "mtime": 1796033601.676521,
+    "seen": 1796145296.0235689,
+    "ast_hash": "96c9ac1dcc42418f25355591db59b2cd",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/contact/page.tsx": {
-    "mtime": 1784834925.2407868,
-    "seen": 1796027329.8209941,
-    "ast_hash": "e2764dcf93a0f851f666ed11dae4319a",
-    "semantic_hash": "e2764dcf93a0f851f666ed11dae4319a"
+    "mtime": 1796033601.6769698,
+    "seen": 1796145296.0235698,
+    "ast_hash": "f48947e5bf1c670f23aab99ee4bbf4df",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/election-data/page.tsx": {
     "mtime": 1784834925.2408776,
@@ -762,10 +762,10 @@
     "semantic_hash": "086025f1ce712e8434368b2aa2f0f385"
   },
   "src/app/(frontend)/methodology/page.tsx": {
-    "mtime": 1787030986.5795593,
-    "seen": 1796027329.820995,
-    "ast_hash": "3d402ca5e116f31faad20fcbe075cfbf",
-    "semantic_hash": "3d402ca5e116f31faad20fcbe075cfbf"
+    "mtime": 1796033601.6776059,
+    "seen": 1796145296.023615,
+    "ast_hash": "e9cb242a43a7b1f34968b1b1c5d6f48b",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/next/exit-preview/route.ts": {
     "mtime": 1784834925.2413034,
@@ -894,10 +894,10 @@
     "semantic_hash": "395441d69f0180cee29f8a31574c9e4d"
   },
   "src/app/(frontend)/terms/page.tsx": {
-    "mtime": 1784834925.2433593,
-    "seen": 1796027329.821004,
-    "ast_hash": "9d3b828f8c40b46da86147b06a8b0fd5",
-    "semantic_hash": "9d3b828f8c40b46da86147b06a8b0fd5"
+    "mtime": 1796033601.6778307,
+    "seen": 1796145296.023947,
+    "ast_hash": "ae0edb5ae6d23d081f3657fc51e932de",
+    "semantic_hash": ""
   },
   "src/app/(payload)/admin/[[...segments]]/not-found.tsx": {
     "mtime": 1784834925.2435753,
@@ -948,10 +948,10 @@
     "semantic_hash": "e50671c434f221e37b0a21e0e3f7e350"
   },
   "src/app/(x-card)/x-card/[assemblyId]/XCardPreview.tsx": {
-    "mtime": 1784834925.2447793,
-    "seen": 1796027329.821008,
-    "ast_hash": "2255dbd911f968a01a2dc76a2662f1a9",
-    "semantic_hash": "2255dbd911f968a01a2dc76a2662f1a9"
+    "mtime": 1796053815.6736367,
+    "seen": 1796145296.024074,
+    "ast_hash": "7bf7e08f35010ad9e18b81c42909f135",
+    "semantic_hash": ""
   },
   "src/app/(x-card)/x-card/[assemblyId]/page.tsx": {
     "mtime": 1784834925.244889,
@@ -960,70 +960,70 @@
     "semantic_hash": "7c6a40e1a7d25b798495d6e18a9fd8ac"
   },
   "src/app/api/alliances/route.ts": {
-    "mtime": 1784834925.24503,
-    "seen": 1796027329.821009,
-    "ast_hash": "0d0301d6fae881bbaa549a7329185a97",
-    "semantic_hash": "0d0301d6fae881bbaa549a7329185a97"
+    "mtime": 1796033519.2768142,
+    "seen": 1796145296.0241039,
+    "ast_hash": "b91d6d6b6c3d8134a560266af824c02a",
+    "semantic_hash": ""
   },
   "src/app/api/assembly-info/[assemblyId]/route.ts": {
-    "mtime": 1784834925.245159,
-    "seen": 1796027329.821009,
-    "ast_hash": "d64ef6f38fbe0e50d15507a32c9c922a",
-    "semantic_hash": "d64ef6f38fbe0e50d15507a32c9c922a"
+    "mtime": 1796033519.2769883,
+    "seen": 1796145296.024105,
+    "ast_hash": "72710fa81ac20bad1d69719ea5ad96ec",
+    "semantic_hash": ""
   },
   "src/app/api/booths/[boothId]/route.ts": {
-    "mtime": 1784834925.2452846,
-    "seen": 1796027329.8210099,
-    "ast_hash": "2f944dbc1fd0a6b2f36741ba7e2bffb4",
-    "semantic_hash": "2f944dbc1fd0a6b2f36741ba7e2bffb4"
+    "mtime": 1796033519.2771554,
+    "seen": 1796145296.024105,
+    "ast_hash": "c0c6b1beb28733487a7d9addd45645e6",
+    "semantic_hash": ""
   },
   "src/app/api/booths/route.ts": {
-    "mtime": 1784834925.2453613,
-    "seen": 1796027329.8210099,
-    "ast_hash": "98676ea6175fde3f3706bf62a906ba18",
-    "semantic_hash": "98676ea6175fde3f3706bf62a906ba18"
+    "mtime": 1796032589.5981667,
+    "seen": 1796145296.024106,
+    "ast_hash": "14b2e220053d3e94ce0c8ecc40cd19da",
+    "semantic_hash": ""
   },
   "src/app/api/caste-data/route.ts": {
-    "mtime": 1784834925.2454522,
-    "seen": 1796027329.8210099,
-    "ast_hash": "69aef087efb3d6f28a435ac56e82e7e0",
-    "semantic_hash": "69aef087efb3d6f28a435ac56e82e7e0"
+    "mtime": 1796032589.5986109,
+    "seen": 1796145296.024106,
+    "ast_hash": "5ef8c03215d1f8121899cc1bf61bf447",
+    "semantic_hash": ""
   },
   "src/app/api/election-analysis/route.ts": {
-    "mtime": 1784834925.2455513,
-    "seen": 1796027329.8210108,
-    "ast_hash": "85ea0e51803b7b41614538296fd017fb",
-    "semantic_hash": "85ea0e51803b7b41614538296fd017fb"
+    "mtime": 1796032589.598961,
+    "seen": 1796145296.024107,
+    "ast_hash": "22fdaa2bb74f49e4afd4b9e1905f06de",
+    "semantic_hash": ""
   },
   "src/app/api/election-data-table/route.ts": {
-    "mtime": 1784834925.245656,
-    "seen": 1796027329.8210108,
-    "ast_hash": "38457a1089951e125ce01f2b662aa35a",
-    "semantic_hash": "38457a1089951e125ce01f2b662aa35a"
+    "mtime": 1796145083.1900475,
+    "seen": 1796145296.024107,
+    "ast_hash": "81398f6fe29b13fd0f602fbd775d3bf3",
+    "semantic_hash": ""
   },
   "src/app/api/election-insights/route.ts": {
-    "mtime": 1784834925.2457721,
-    "seen": 1796027329.821012,
-    "ast_hash": "97c4def136dbe9aa1bdbff24b4249fd8",
-    "semantic_hash": "97c4def136dbe9aa1bdbff24b4249fd8"
+    "mtime": 1796033519.277567,
+    "seen": 1796145296.024108,
+    "ast_hash": "6df5b4ee1b5c186dd57e991a6d23851a",
+    "semantic_hash": ""
   },
   "src/app/api/election-predictions/route.ts": {
-    "mtime": 1784834925.2458649,
-    "seen": 1796027329.821012,
-    "ast_hash": "b50884dfdcddb5cd0f7dabd9c0eb9108",
-    "semantic_hash": "b50884dfdcddb5cd0f7dabd9c0eb9108"
+    "mtime": 1796032589.5998483,
+    "seen": 1796145296.024108,
+    "ast_hash": "32182030b84fa8bf62ecb213ac752390",
+    "semantic_hash": ""
   },
   "src/app/api/election-results/route.ts": {
-    "mtime": 1784834925.24598,
-    "seen": 1796027329.821012,
-    "ast_hash": "db5bf5723980f9af611a252e9ecbc90f",
-    "semantic_hash": "db5bf5723980f9af611a252e9ecbc90f"
+    "mtime": 1796033519.2777505,
+    "seen": 1796145296.0241091,
+    "ast_hash": "ea5928b934e765dd89068819992a58c4",
+    "semantic_hash": ""
   },
   "src/app/api/map-stats/route.ts": {
-    "mtime": 1784834925.246088,
-    "seen": 1796027329.821013,
-    "ast_hash": "5dd4533383dc1adf0470cb5b09762ff1",
-    "semantic_hash": "5dd4533383dc1adf0470cb5b09762ff1"
+    "mtime": 1796033519.2779415,
+    "seen": 1796145296.0241091,
+    "ast_hash": "928616195118387f8d81047b15459bc6",
+    "semantic_hash": ""
   },
   "src/app/api/og/[assemblyId]/route.tsx": {
     "mtime": 1784834925.2462363,
@@ -1050,16 +1050,16 @@
     "semantic_hash": "d1acab321e29f693fafe7e7d0ba1103a"
   },
   "src/app/api/search/route.ts": {
-    "mtime": 1784834925.2467825,
-    "seen": 1796027329.8210151,
-    "ast_hash": "0a4d144933c4c132a10fdf930441d1b4",
-    "semantic_hash": "0a4d144933c4c132a10fdf930441d1b4"
+    "mtime": 1796033519.2781243,
+    "seen": 1796145296.0241868,
+    "ast_hash": "81ce3d397617826e58d7b0b6e9848349",
+    "semantic_hash": ""
   },
   "src/app/api/slug-mappings/route.ts": {
-    "mtime": 1789960673.0087297,
-    "seen": 1796027329.821016,
-    "ast_hash": "97911b4f969d035ce9f6a00c71daa0da",
-    "semantic_hash": "97911b4f969d035ce9f6a00c71daa0da"
+    "mtime": 1796033519.2784104,
+    "seen": 1796145296.0241868,
+    "ast_hash": "b903058719b3a6e4b356f854ece244d7",
+    "semantic_hash": ""
   },
   "src/blocks/ArchiveBlock/Component.tsx": {
     "mtime": 1784834925.2470076,
@@ -1308,10 +1308,10 @@
     "semantic_hash": "a9d849d39b317dd0aaed4de298d13d94"
   },
   "src/collections/LiveElectionResults.ts": {
-    "mtime": 1784834925.250079,
-    "seen": 1796027329.821033,
-    "ast_hash": "22659793d8e051e59fa654bc3daaa99d",
-    "semantic_hash": "22659793d8e051e59fa654bc3daaa99d"
+    "mtime": 1796037155.9370282,
+    "seen": 1796145296.024757,
+    "ast_hash": "7ff8b4ce840bbda306eec92257d3a646",
+    "semantic_hash": ""
   },
   "src/collections/Media.ts": {
     "mtime": 1784834925.250135,
@@ -1392,10 +1392,10 @@
     "semantic_hash": "05e36acf1226e86f9e6e649cff66ea9b"
   },
   "src/components/AssemblyMap/index.tsx": {
-    "mtime": 1784834925.251486,
-    "seen": 1796027329.8210392,
-    "ast_hash": "7454c988337c496e3ad4ab6b729c6d54",
-    "semantic_hash": "7454c988337c496e3ad4ab6b729c6d54"
+    "mtime": 1796053815.679735,
+    "seen": 1796145296.024936,
+    "ast_hash": "c718fe8accf5f4e7d0ffe4fa19d8fee6",
+    "semantic_hash": ""
   },
   "src/components/AssemblyMap/leaflet-style-import.ts": {
     "mtime": 1784834925.2515585,
@@ -1410,10 +1410,10 @@
     "semantic_hash": "ad9cfc63d51452023efc1495ee1c1bfd"
   },
   "src/components/AssemblySearch/index.tsx": {
-    "mtime": 1784834925.2521067,
-    "seen": 1796027329.8210402,
-    "ast_hash": "01ce7577dab412ddf52ee95068c06e67",
-    "semantic_hash": "01ce7577dab412ddf52ee95068c06e67"
+    "mtime": 1796033588.8526068,
+    "seen": 1796145296.024968,
+    "ast_hash": "fccac4e6d40ef1677e15a6111c097506",
+    "semantic_hash": ""
   },
   "src/components/AssemblyWinningHistories/index.tsx": {
     "mtime": 1787030164.863422,
@@ -1524,10 +1524,10 @@
     "semantic_hash": "f0f46d9a2a923b100ad622be798ac3a8"
   },
   "src/components/ElectionDataTable/index.tsx": {
-    "mtime": 1784834925.25475,
-    "seen": 1796027329.821047,
-    "ast_hash": "1bf6b05bcdf21851d44be2b8961b5ecb",
-    "semantic_hash": "1bf6b05bcdf21851d44be2b8961b5ecb"
+    "mtime": 1796053815.680075,
+    "seen": 1796145296.0252218,
+    "ast_hash": "aff8adfe63ecb5b63bf89bb31bbd8d84",
+    "semantic_hash": ""
   },
   "src/components/ElectionInsightsPanel/index.tsx": {
     "mtime": 1784834925.254908,
@@ -1536,16 +1536,16 @@
     "semantic_hash": "72c32a2ae53dfd90ed44b0fc6ee6a0b6"
   },
   "src/components/ElectionPredictionMap/index.tsx": {
-    "mtime": 1784834925.2551172,
-    "seen": 1796027329.821048,
-    "ast_hash": "2b9092132b0e232945a327ed71449c1c",
-    "semantic_hash": "2b9092132b0e232945a327ed71449c1c"
+    "mtime": 1796053815.6810846,
+    "seen": 1796145296.025237,
+    "ast_hash": "40b3156298eb23ef47a5d410852df01a",
+    "semantic_hash": ""
   },
   "src/components/ElectionResultsMap/index.tsx": {
-    "mtime": 1784834925.2552652,
-    "seen": 1796027329.821049,
-    "ast_hash": "de0a2785807f681faba86ffe0d455beb",
-    "semantic_hash": "de0a2785807f681faba86ffe0d455beb"
+    "mtime": 1796053815.6820607,
+    "seen": 1796145296.025237,
+    "ast_hash": "eb05bca976aaa1ab890ac7b1005b2e99",
+    "semantic_hash": ""
   },
   "src/components/GenderChart/index.tsx": {
     "mtime": 1784834925.2553737,
@@ -1596,10 +1596,10 @@
     "semantic_hash": "1d55da60313384802531b1ddc0788643"
   },
   "src/components/MarginScatterPlot/index.tsx": {
-    "mtime": 1784834925.256203,
-    "seen": 1796027329.8210518,
-    "ast_hash": "e81ff09beab60509560d14ad31d7370f",
-    "semantic_hash": "e81ff09beab60509560d14ad31d7370f"
+    "mtime": 1796033588.831599,
+    "seen": 1796145296.0253499,
+    "ast_hash": "8f3df327825c381ee54a84a3e9f2df62",
+    "semantic_hash": ""
   },
   "src/components/Media/ImageMedia/index.tsx": {
     "mtime": 1784834925.2563334,
@@ -1656,10 +1656,10 @@
     "semantic_hash": "0b537959fc0194ede2beb960a5a15900"
   },
   "src/components/PastWinningHistories/index.tsx": {
-    "mtime": 1784834925.2571452,
-    "seen": 1796027329.821056,
-    "ast_hash": "b82a668ff336e3d248d8d1c5e0755b14",
-    "semantic_hash": "b82a668ff336e3d248d8d1c5e0755b14"
+    "mtime": 1796145098.490326,
+    "seen": 1796145296.025478,
+    "ast_hash": "7f293e257660afdf05ba50b77f034152",
+    "semantic_hash": ""
   },
   "src/components/PayloadRedirects/index.tsx": {
     "mtime": 1784834925.2572546,
@@ -1668,10 +1668,10 @@
     "semantic_hash": "9d2a0b8a5607a764826437d8d841a6fe"
   },
   "src/components/PopulationChangeCard/index.tsx": {
-    "mtime": 1784834925.257356,
-    "seen": 1796027329.821057,
-    "ast_hash": "a5d5582145c8936cc54ba6192d330339",
-    "semantic_hash": "a5d5582145c8936cc54ba6192d330339"
+    "mtime": 1796145098.4915593,
+    "seen": 1796145296.025492,
+    "ast_hash": "b39d1ddff705551870e7ddf49a9ec4c0",
+    "semantic_hash": ""
   },
   "src/components/RichText/index.tsx": {
     "mtime": 1784834925.2574477,
@@ -1680,22 +1680,16 @@
     "semantic_hash": "57387cf25bbc376167e6ae46c2189336"
   },
   "src/components/SeatFlipSankey/index.tsx": {
-    "mtime": 1787068055.9047337,
-    "seen": 1796027329.821058,
-    "ast_hash": "7ae7e0e6bbadf84875de63baa621f56b",
-    "semantic_hash": "7ae7e0e6bbadf84875de63baa621f56b"
+    "mtime": 1796145251.4133713,
+    "seen": 1796145296.0255082,
+    "ast_hash": "5e7bf7343b548c94b97c311f8820997a",
+    "semantic_hash": ""
   },
   "src/components/StatCard/index.tsx": {
     "mtime": 1784834925.257683,
     "seen": 1796027329.821058,
     "ast_hash": "e8deb2777510ec513568247e83366a4a",
     "semantic_hash": "e8deb2777510ec513568247e83366a4a"
-  },
-  "src/components/TwitterCardModal.tsx": {
-    "mtime": 1784834925.2577856,
-    "seen": 1796027329.821059,
-    "ast_hash": "52884e34a844cd9e50dc27c918a21d3f",
-    "semantic_hash": "52884e34a844cd9e50dc27c918a21d3f"
   },
   "src/components/ViewOnMapCard/index.tsx": {
     "mtime": 1784834925.2581103,
@@ -1704,10 +1698,10 @@
     "semantic_hash": "0ee06a6c01d6b4a35be23889ada0a035"
   },
   "src/components/VoteTransferChart/index.tsx": {
-    "mtime": 1784834925.258276,
-    "seen": 1796027329.821059,
-    "ast_hash": "3db26f4e70b763bcf61dae862064f52a",
-    "semantic_hash": "3db26f4e70b763bcf61dae862064f52a"
+    "mtime": 1796145103.666711,
+    "seen": 1796145296.025538,
+    "ast_hash": "c59d8cf9f9a836930d4f5b39b209f61d",
+    "semantic_hash": ""
   },
   "src/components/VotesSharesChart/index.tsx": {
     "mtime": 1784834925.2584267,
@@ -1824,22 +1818,22 @@
     "semantic_hash": "7c9f3598ef9db9e7e0fa46e6f78af3ea"
   },
   "src/config/states/tamil-nadu.ts": {
-    "mtime": 1787030164.847719,
-    "seen": 1796027329.821067,
-    "ast_hash": "d028e4bc41b0616150674d2ae0e7ecd0",
-    "semantic_hash": "d028e4bc41b0616150674d2ae0e7ecd0"
+    "mtime": 1796145098.492077,
+    "seen": 1796145296.025801,
+    "ast_hash": "a5d311eca1e2d0b326062ae399bc4cc1",
+    "semantic_hash": ""
   },
   "src/config/states/types.ts": {
-    "mtime": 1784834925.2601168,
-    "seen": 1796027329.821068,
-    "ast_hash": "a0e3cd970310de42021b1c739e16dd91",
-    "semantic_hash": "a0e3cd970310de42021b1c739e16dd91"
+    "mtime": 1796145098.491908,
+    "seen": 1796145296.025802,
+    "ast_hash": "0a4a835580fd55f9acd92d31a3920569",
+    "semantic_hash": ""
   },
   "src/config/states/uttar-pradesh.ts": {
-    "mtime": 1787067739.3933997,
-    "seen": 1796027329.821068,
-    "ast_hash": "39a5a530152f37f01c8cac6bd6c2cf4e",
-    "semantic_hash": "39a5a530152f37f01c8cac6bd6c2cf4e"
+    "mtime": 1796145098.492311,
+    "seen": 1796145296.025802,
+    "ast_hash": "eb1778df4e870b4427436e4ab00be1ff",
+    "semantic_hash": ""
   },
   "src/cssVariables.js": {
     "mtime": 1784834925.2602322,
@@ -2010,10 +2004,10 @@
     "semantic_hash": "9ca481459d01f8947d1e75122e63db65"
   },
   "src/lib/electionAnalysis.ts": {
-    "mtime": 1784834925.263824,
-    "seen": 1796027329.82108,
-    "ast_hash": "f5fe703c51fa42d4336d9ad0fc184afd",
-    "semantic_hash": "f5fe703c51fa42d4336d9ad0fc184afd"
+    "mtime": 1796145083.1943078,
+    "seen": 1796145296.0261729,
+    "ast_hash": "5de46b3d73c44d3e4d2ed3aabb4c44eb",
+    "semantic_hash": ""
   },
   "src/lib/electionPredictions.ts": {
     "mtime": 1784834925.2639234,
@@ -2052,10 +2046,10 @@
     "semantic_hash": "e908daec88fdaabcf624ad31c049fec6"
   },
   "src/middleware.ts": {
-    "mtime": 1789964187.479729,
-    "seen": 1796027329.821087,
-    "ast_hash": "d0d38862b1642ec3d96a2330d60d9245",
-    "semantic_hash": "d0d38862b1642ec3d96a2330d60d9245"
+    "mtime": 1796037155.9385629,
+    "seen": 1796145296.026248,
+    "ast_hash": "1f68767601960e175167884a35c4dfda",
+    "semantic_hash": ""
   },
   "src/payload-types.ts": {
     "mtime": 1787055754.6218626,
@@ -2352,10 +2346,10 @@
     "semantic_hash": "23c5463101fea66cfb80ddb6f82fb9b6"
   },
   "vitest.config.mts": {
-    "mtime": 1784834925.2694712,
-    "seen": 1796027329.821107,
-    "ast_hash": "fe8b46365d7d096a319fb2ddaad664af",
-    "semantic_hash": "fe8b46365d7d096a319fb2ddaad664af"
+    "mtime": 1796033519.2815933,
+    "seen": 1796145296.0268748,
+    "ast_hash": "112632627460003b4cf54b00c53f8685",
+    "semantic_hash": ""
   },
   "vitest.setup.ts": {
     "mtime": 1784834925.2695758,
@@ -2364,88 +2358,28 @@
     "semantic_hash": "6b227b4ad3c2fbe14dc08935c8912622"
   },
   ".github/copilot-instructions.md": {
-    "mtime": 1784834925.1823328,
-    "seen": 1796027329.8211079,
-    "ast_hash": "ae918b56a6dcc6cb73403d5558e86709",
-    "semantic_hash": "ae918b56a6dcc6cb73403d5558e86709"
+    "mtime": 1796037155.9336696,
+    "seen": 1796145296.026887,
+    "ast_hash": "6e00a68b7024031e5ad9f48f3862962d",
+    "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1784834925.1835074,
-    "seen": 1796027329.8211079,
-    "ast_hash": "04d62ade605195100fce6c015b168c8b",
-    "semantic_hash": "04d62ade605195100fce6c015b168c8b"
-  },
-  "ANALYTICS_EVENTS.md": {
-    "mtime": 1784834925.183583,
-    "seen": 1796027329.821109,
-    "ast_hash": "9aadeb370b80f02400efb0fa0f2b11df",
-    "semantic_hash": "9aadeb370b80f02400efb0fa0f2b11df"
-  },
-  "BEFORE_AFTER_COMPARISON.md": {
-    "mtime": 1784834925.1836596,
-    "seen": 1796027329.821109,
-    "ast_hash": "6d769fa5c9cbd0b070c76dd832843d9a",
-    "semantic_hash": "6d769fa5c9cbd0b070c76dd832843d9a"
+    "mtime": 1796033650.2313561,
+    "seen": 1796145296.026887,
+    "ast_hash": "a948ad0237eff9bab75e83609d41edcd",
+    "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795880063.5819707,
-    "seen": 1796027329.82111,
-    "ast_hash": "8cb7f6d20ff53210db3c3e5f07e69a6b",
-    "semantic_hash": "8cb7f6d20ff53210db3c3e5f07e69a6b"
-  },
-  "ELECTION_PREDICTIONS_IMPLEMENTATION.md": {
-    "mtime": 1784834925.1838953,
-    "seen": 1796027329.82111,
-    "ast_hash": "f2160e9a620b370f3fc02e55553842c7",
-    "semantic_hash": "f2160e9a620b370f3fc02e55553842c7"
-  },
-  "ELECTION_PREDICTION_PAGE.md": {
-    "mtime": 1784834925.1839855,
-    "seen": 1796027329.82111,
-    "ast_hash": "29e2e771cac4c3c846709ed08ae6dfa9",
-    "semantic_hash": "29e2e771cac4c3c846709ed08ae6dfa9"
-  },
-  "IMPLEMENTATION_COMPLETE.md": {
-    "mtime": 1784834925.1841512,
-    "seen": 1796027329.821111,
-    "ast_hash": "cc1262ee5d354d567da42650fa962483",
-    "semantic_hash": "cc1262ee5d354d567da42650fa962483"
-  },
-  "MULTI_STATE_FIX_SUMMARY.md": {
-    "mtime": 1784834925.1842296,
-    "seen": 1796027329.821111,
-    "ast_hash": "46cff04d6e69df95c62d048169ddab45",
-    "semantic_hash": "46cff04d6e69df95c62d048169ddab45"
-  },
-  "MULTI_STATE_ISSUES_ANALYSIS.md": {
-    "mtime": 1784834925.1843128,
-    "seen": 1796027329.8211122,
-    "ast_hash": "996077c03fd442094bd58bd688ba495c",
-    "semantic_hash": "996077c03fd442094bd58bd688ba495c"
+    "mtime": 1796037155.9358103,
+    "seen": 1796145296.026888,
+    "ast_hash": "d8ddf5cf3eded174ffda2862169d5e4f",
+    "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1784834925.184374,
-    "seen": 1796027329.8211122,
-    "ast_hash": "0407fed1a3b033ac74fd8a525055a634",
-    "semantic_hash": "0407fed1a3b033ac74fd8a525055a634"
-  },
-  "UP_DATA_AVAILABILITY.md": {
-    "mtime": 1784834925.1844478,
-    "seen": 1796027329.8211122,
-    "ast_hash": "59b5886a04674050b457e1d6267811ef",
-    "semantic_hash": "59b5886a04674050b457e1d6267811ef"
-  },
-  "VERIFICATION_REPORT.md": {
-    "mtime": 1784834925.1845276,
-    "seen": 1796027329.821113,
-    "ast_hash": "d243da5d1a99d1e7cd1cc367454e6598",
-    "semantic_hash": "d243da5d1a99d1e7cd1cc367454e6598"
-  },
-  "X_SEQUENTIAL_TEMPLATES.md": {
-    "mtime": 1784834925.1846135,
-    "seen": 1796027329.821113,
-    "ast_hash": "f6baac7f5f05d8d0e489366bb4efa9ac",
-    "semantic_hash": "f6baac7f5f05d8d0e489366bb4efa9ac"
+    "mtime": 1796031983.6407871,
+    "seen": 1796145296.0268888,
+    "ast_hash": "ab94951c83974e8d686a9e222aca2f26",
+    "semantic_hash": ""
   },
   "automation/constituency_wiki_flow/plan-constituencyWikiFlow.prompt.md": {
     "mtime": 1784834925.1848216,
@@ -2458,12 +2392,6 @@
     "seen": 1796027329.821114,
     "ast_hash": "5e6f5202ffd472851adbb8f7cbb9a8ea",
     "semantic_hash": "5e6f5202ffd472851adbb8f7cbb9a8ea"
-  },
-  "docs/ADDING_NEW_STATE copy.md": {
-    "mtime": 1784834925.199854,
-    "seen": 1796027329.821114,
-    "ast_hash": "3dc27886e89e17cb629d09da0da6eb97",
-    "semantic_hash": "3dc27886e89e17cb629d09da0da6eb97"
   },
   "docs/ADDING_NEW_STATE.md": {
     "mtime": 1784834925.2000816,
@@ -2548,5 +2476,737 @@
     "seen": 1796027329.82112,
     "ast_hash": "8e145f830a82cd6866bcb12f1bb4a096",
     "semantic_hash": "8e145f830a82cd6866bcb12f1bb4a096"
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1796033634.5629902,
+    "seen": 1796145296.022007,
+    "ast_hash": "fa813188e438a4f3e2fe4067a4e71c86",
+    "semantic_hash": ""
+  },
+  "data-scraper/eci_up/check_form20.py": {
+    "mtime": 1796144250.592923,
+    "seen": 1796145296.022316,
+    "ast_hash": "517241ddf044d58f290287371c69256d",
+    "semantic_hash": ""
+  },
+  "data-scraper/eci_up/extract_2002.py": {
+    "mtime": 1796143009.3077357,
+    "seen": 1796145296.0223172,
+    "ast_hash": "4f7fc638ad7de7ed877cd4f1ef1c519b",
+    "semantic_hash": ""
+  },
+  "data-scraper/eci_up/extract_2007.py": {
+    "mtime": 1796144883.1866667,
+    "seen": 1796145296.0223181,
+    "ast_hash": "febbd94ee058087fcea8157cdd56f732",
+    "semantic_hash": ""
+  },
+  "data-scraper/eci_up/extract_2012.py": {
+    "mtime": 1796140442.5193174,
+    "seen": 1796145296.0223181,
+    "ast_hash": "8c436f769e1ca8b5e89ddc1c0ba40217",
+    "semantic_hash": ""
+  },
+  "data-scraper/eci_up/extract_2017.py": {
+    "mtime": 1796142499.0600176,
+    "seen": 1796145296.022319,
+    "ast_hash": "7e066632153f534cdaaf3e6744514201",
+    "semantic_hash": ""
+  },
+  "data-scraper/eci_up/extract_2022.py": {
+    "mtime": 1796141621.2518637,
+    "seen": 1796145296.022319,
+    "ast_hash": "9fde6e64cb22d488874a846cbe66c002",
+    "semantic_hash": ""
+  },
+  "scripts/load-up-test-db.mts": {
+    "mtime": 1796144956.5695267,
+    "seen": 1796145296.022681,
+    "ast_hash": "06ad2ac8d507dcf77ce756ca0f144d61",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/ClosestMarginByPartyCard.tsx": {
+    "mtime": 1796053815.6709237,
+    "seen": 1796145296.0233831,
+    "ast_hash": "d4c42256267df5eafbb86419e1e12703",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/ContestIntensityCard.tsx": {
+    "mtime": 1796053815.6710699,
+    "seen": 1796145296.0233831,
+    "ast_hash": "670291fa10b376df969adeafc8781b8d",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/DistrictDominanceCard.tsx": {
+    "mtime": 1796053815.671178,
+    "seen": 1796145296.023384,
+    "ast_hash": "81fe7d331d2b8f52ec469765b972deaf",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/LostDepositsCard.tsx": {
+    "mtime": 1796053815.6715057,
+    "seen": 1796145296.023385,
+    "ast_hash": "367eaac164ca4d8d1c2396a0cdd5e861",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/PluralityWinnersCard.tsx": {
+    "mtime": 1796053815.6716993,
+    "seen": 1796145296.023385,
+    "ast_hash": "af326b46bc70c1417adb0480b487beca",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/RunnerUpCard.tsx": {
+    "mtime": 1796053815.6719515,
+    "seen": 1796145296.023386,
+    "ast_hash": "f0ef8fb2afa384d04d079ddf2e92de68",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/SecondPlaceCard.tsx": {
+    "mtime": 1796053815.6723776,
+    "seen": 1796145296.023386,
+    "ast_hash": "369eee6334e96f63718d62cd7e1b4a54",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/ThirdPlaceCard.tsx": {
+    "mtime": 1796053815.672605,
+    "seen": 1796145296.023387,
+    "ast_hash": "0f790b8d12197770e2b17d59ba73424b",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/VerdictHero.tsx": {
+    "mtime": 1796145083.1944995,
+    "seen": 1796145296.023387,
+    "ast_hash": "5aaed12718dbd714e9f2344dd28bf5e4",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/VoteToSeatChart.tsx": {
+    "mtime": 1796053815.6729298,
+    "seen": 1796145296.023388,
+    "ast_hash": "60ea741d4ee20955ca188200c4819363",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/shared.tsx": {
+    "mtime": 1796053815.6731067,
+    "seen": 1796145296.023388,
+    "ast_hash": "2407e1fa175118e0ecb3fcbe78ad0504",
+    "semantic_hash": ""
+  },
+  "src/app/(frontend)/globals.css": {
+    "mtime": 1796009427.005847,
+    "seen": 1796145296.023586,
+    "ast_hash": "bd484302d3866f232319681dd708d312",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/card-kit.tsx": {
+    "mtime": 1796053815.673849,
+    "seen": 1796145296.024075,
+    "ast_hash": "6de4c0ba78f63a78c78a93a71ee8b090",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Analytics.tsx": {
+    "mtime": 1796053815.6741612,
+    "seen": 1796145296.024093,
+    "ast_hash": "82b56f8bafdfcca61aecf79cc012375e",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/BoldClassic.tsx": {
+    "mtime": 1796053815.6744196,
+    "seen": 1796145296.0240939,
+    "ast_hash": "ab34b96eb7694edaa2db0695f50cfb78",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/BreakingNews.tsx": {
+    "mtime": 1796053815.6747837,
+    "seen": 1796145296.0240939,
+    "ast_hash": "949c197747f322fadebaed398b545c6a",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Championship.tsx": {
+    "mtime": 1796053815.6750522,
+    "seen": 1796145296.024095,
+    "ast_hash": "384626afd8addb248bc6a75095d98d95",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Comparison.tsx": {
+    "mtime": 1796053815.67522,
+    "seen": 1796145296.024095,
+    "ast_hash": "d73419b38438d1e6624ef0b0bf2ec8d6",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/DashboardGrid.tsx": {
+    "mtime": 1796053815.6755705,
+    "seen": 1796145296.024096,
+    "ast_hash": "c36a1b2730141605f3ec0e6d35b03d5f",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/DidYouKnow.tsx": {
+    "mtime": 1796053815.6757224,
+    "seen": 1796145296.024097,
+    "ast_hash": "3613d15bebfe2a93a525b93d5a6c9ffa",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/ElectionMap.tsx": {
+    "mtime": 1796053815.6758878,
+    "seen": 1796145296.024097,
+    "ast_hash": "f7d266f97b501a5146cb00abdc262584",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/FightNight.tsx": {
+    "mtime": 1796053815.676063,
+    "seen": 1796145296.0240982,
+    "ast_hash": "65e02574a48935b86cc72c08b08fd3ac",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/FullDark.tsx": {
+    "mtime": 1796053815.676191,
+    "seen": 1796145296.0240982,
+    "ast_hash": "3be3a140117560414cb8254a9b757881",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Horizon.tsx": {
+    "mtime": 1796053815.6763473,
+    "seen": 1796145296.024099,
+    "ast_hash": "58ff4d8f155191bfc8fcc0aef857acae",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/NeonPulse.tsx": {
+    "mtime": 1796053815.6765423,
+    "seen": 1796145296.024099,
+    "ast_hash": "79e9e25b78b0d501d9eb6ca4229f31f9",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Newspaper.tsx": {
+    "mtime": 1796053815.676837,
+    "seen": 1796145296.024099,
+    "ast_hash": "696540662bf29b3bc416701ca2c924ae",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/PowerRanking.tsx": {
+    "mtime": 1796053815.6770167,
+    "seen": 1796145296.0241,
+    "ast_hash": "ace4369f86340feb886611fd62ec0b99",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/RedBanner.tsx": {
+    "mtime": 1796053815.6772509,
+    "seen": 1796145296.0241,
+    "ast_hash": "0d3a602457dd123cc13015bbbd3209be",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Scoreboard.tsx": {
+    "mtime": 1796053815.6775312,
+    "seen": 1796145296.024101,
+    "ast_hash": "9604fe0ae6128b72b566de2bababaf8c",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Spotlight.tsx": {
+    "mtime": 1796053815.6777658,
+    "seen": 1796145296.024101,
+    "ast_hash": "fde7e7467fb08cd2c72f0463743f4c62",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/SteelFrame.tsx": {
+    "mtime": 1796053815.6780517,
+    "seen": 1796145296.024102,
+    "ast_hash": "b8020476568b251bac2c046dc363e126",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Timeline.tsx": {
+    "mtime": 1796053815.6782207,
+    "seen": 1796145296.024102,
+    "ast_hash": "52da85f59951a168a565e847e4021c7c",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Tricolor.tsx": {
+    "mtime": 1796053815.6784222,
+    "seen": 1796145296.024103,
+    "ast_hash": "34818a6f81ff7a7dd3ae93d39d3b25d6",
+    "semantic_hash": ""
+  },
+  "src/app/(x-card)/x-card/[assemblyId]/templates/Verdict.tsx": {
+    "mtime": 1796053815.6787245,
+    "seen": 1796145296.024103,
+    "ast_hash": "3b31b3eb84749c7fa7a74e0f11bc5bcc",
+    "semantic_hash": ""
+  },
+  "src/components/TwitterCardModal/QuickViewContent.tsx": {
+    "mtime": 1796053815.6833198,
+    "seen": 1796145296.025523,
+    "ast_hash": "5408ce848a566314516683f24ec7d57e",
+    "semantic_hash": ""
+  },
+  "src/components/TwitterCardModal/index.tsx": {
+    "mtime": 1796053815.6836421,
+    "seen": 1796145296.025523,
+    "ast_hash": "856754be18cb2469f1d59c6955a07f41",
+    "semantic_hash": ""
+  },
+  "src/components/VoteTransferChart/layout.test.ts": {
+    "mtime": 1796037155.9378657,
+    "seen": 1796145296.025538,
+    "ast_hash": "35be36ff665e5191589f21787d1a6275",
+    "semantic_hash": ""
+  },
+  "src/components/VoteTransferChart/layout.ts": {
+    "mtime": 1796145098.490508,
+    "seen": 1796145296.0255392,
+    "ast_hash": "409afb4617b8259d7a1ae486496945f6",
+    "semantic_hash": ""
+  },
+  "src/components/maps/shared.tsx": {
+    "mtime": 1796053815.6840088,
+    "seen": 1796145296.0255702,
+    "ast_hash": "aaabb7ebb11e3ba8a05c1e617fdacddd",
+    "semantic_hash": ""
+  },
+  "src/lib/turnout.ts": {
+    "mtime": 1796145083.1454983,
+    "seen": 1796145296.026247,
+    "ast_hash": "3a9139be62fd71c07d46ab335f4f7de3",
+    "semantic_hash": ""
+  },
+  "src/utilities/apiCache.ts": {
+    "mtime": 1796037155.938933,
+    "seen": 1796145296.026526,
+    "ast_hash": "25667e2a10ea7fb6cc984e171e4da7e6",
+    "semantic_hash": ""
+  },
+  "src/utilities/assemblyVoters.test.ts": {
+    "mtime": 1796033519.3191943,
+    "seen": 1796145296.026527,
+    "ast_hash": "43b301f681091321535990a2bdc9dad9",
+    "semantic_hash": ""
+  },
+  "src/utilities/assemblyVoters.ts": {
+    "mtime": 1796033519.319488,
+    "seen": 1796145296.026527,
+    "ast_hash": "f278c9deafaa2baf1e6b33843ab9266f",
+    "semantic_hash": ""
+  },
+  "docs/ANALYTICS_EVENTS.md": {
+    "mtime": 1784834925.183583,
+    "seen": 1796145296.026927,
+    "ast_hash": "9aadeb370b80f02400efb0fa0f2b11df",
+    "semantic_hash": ""
+  },
+  "docs/archive/BEFORE_AFTER_COMPARISON.md": {
+    "mtime": 1784834925.1836596,
+    "seen": 1796145296.0269399,
+    "ast_hash": "6d769fa5c9cbd0b070c76dd832843d9a",
+    "semantic_hash": ""
+  },
+  "docs/archive/ELECTION_PREDICTIONS_IMPLEMENTATION.md": {
+    "mtime": 1784834925.1838953,
+    "seen": 1796145296.0269399,
+    "ast_hash": "f2160e9a620b370f3fc02e55553842c7",
+    "semantic_hash": ""
+  },
+  "docs/archive/ELECTION_PREDICTION_PAGE.md": {
+    "mtime": 1784834925.1839855,
+    "seen": 1796145296.0269408,
+    "ast_hash": "29e2e771cac4c3c846709ed08ae6dfa9",
+    "semantic_hash": ""
+  },
+  "docs/archive/IMPLEMENTATION_COMPLETE.md": {
+    "mtime": 1784834925.1841512,
+    "seen": 1796145296.0269408,
+    "ast_hash": "cc1262ee5d354d567da42650fa962483",
+    "semantic_hash": ""
+  },
+  "docs/archive/MULTI_STATE_FIX_SUMMARY.md": {
+    "mtime": 1784834925.1842296,
+    "seen": 1796145296.026942,
+    "ast_hash": "46cff04d6e69df95c62d048169ddab45",
+    "semantic_hash": ""
+  },
+  "docs/archive/MULTI_STATE_ISSUES_ANALYSIS.md": {
+    "mtime": 1784834925.1843128,
+    "seen": 1796145296.026942,
+    "ast_hash": "996077c03fd442094bd58bd688ba495c",
+    "semantic_hash": ""
+  },
+  "docs/archive/UP_DATA_AVAILABILITY.md": {
+    "mtime": 1784834925.1844478,
+    "seen": 1796145296.026943,
+    "ast_hash": "59b5886a04674050b457e1d6267811ef",
+    "semantic_hash": ""
+  },
+  "docs/archive/VERIFICATION_REPORT.md": {
+    "mtime": 1784834925.1845276,
+    "seen": 1796145296.026943,
+    "ast_hash": "d243da5d1a99d1e7cd1cc367454e6598",
+    "semantic_hash": ""
+  },
+  "docs/archive/X_SEQUENTIAL_TEMPLATES.md": {
+    "mtime": 1784834925.1846135,
+    "seen": 1796145296.026944,
+    "ast_hash": "f6baac7f5f05d8d0e489366bb4efa9ac",
+    "semantic_hash": ""
+  },
+  "up/2002/2002.pdf": {
+    "mtime": 1796142814.27309,
+    "seen": 1796145296.027096,
+    "ast_hash": "ba88ba9b58ac87e6bb3a2fa6593ad8d6",
+    "semantic_hash": ""
+  },
+  "up/2017/Constituency Data Summry.pdf": {
+    "mtime": 1796142418.607895,
+    "seen": 1796145296.027096,
+    "ast_hash": "5261809820913197e5d61d24dd9e0f83",
+    "semantic_hash": ""
+  },
+  "public/favicon.svg": {
+    "mtime": 1784834925.2094676,
+    "seen": 1796145296.027097,
+    "ast_hash": "26d5a7d3d0cfcc3abf34b54710c66574",
+    "semantic_hash": ""
+  },
+  "public/icon.png": {
+    "mtime": 1787030129.7311244,
+    "seen": 1796145296.027097,
+    "ast_hash": "6f3ea6d18452f4c2e04548793b07c6e1",
+    "semantic_hash": ""
+  },
+  "public/images/ADK(JL).png": {
+    "mtime": 1784834925.217351,
+    "seen": 1796145296.0270982,
+    "ast_hash": "ac49c046e3e6b8ebd801e8cd309c4749",
+    "semantic_hash": ""
+  },
+  "public/images/ADK(JR).png": {
+    "mtime": 1784834925.217417,
+    "seen": 1796145296.0270982,
+    "ast_hash": "ac49c046e3e6b8ebd801e8cd309c4749",
+    "semantic_hash": ""
+  },
+  "public/images/ADMK.png": {
+    "mtime": 1784834925.2175162,
+    "seen": 1796145296.027099,
+    "ast_hash": "ac49c046e3e6b8ebd801e8cd309c4749",
+    "semantic_hash": ""
+  },
+  "public/images/AIADMK.png": {
+    "mtime": 1784834925.2187061,
+    "seen": 1796145296.027099,
+    "ast_hash": "ac49c046e3e6b8ebd801e8cd309c4749",
+    "semantic_hash": ""
+  },
+  "public/images/AIFB.png": {
+    "mtime": 1784834925.2188458,
+    "seen": 1796145296.0270998,
+    "ast_hash": "2dba27381fc8611c6c2ca86e18e9ac37",
+    "semantic_hash": ""
+  },
+  "public/images/AMMK.png": {
+    "mtime": 1784834925.2189305,
+    "seen": 1796145296.0270998,
+    "ast_hash": "1c4d0fee9eba14a5f3adf9a98d076ec9",
+    "semantic_hash": ""
+  },
+  "public/images/BJP.png": {
+    "mtime": 1784834925.2192647,
+    "seen": 1796145296.0270998,
+    "ast_hash": "f1b43aed641e4f4122d1ba1de859e22c",
+    "semantic_hash": ""
+  },
+  "public/images/BSP.png": {
+    "mtime": 1784834925.21936,
+    "seen": 1796145296.027101,
+    "ast_hash": "8cb03aebf3399c29cc1b2ee26d0c9d78",
+    "semantic_hash": ""
+  },
+  "public/images/CPI(L).png": {
+    "mtime": 1784834925.2194388,
+    "seen": 1796145296.027101,
+    "ast_hash": "d8faab1a3c9004df1458709bdbd2141c",
+    "semantic_hash": ""
+  },
+  "public/images/CPI(M).png": {
+    "mtime": 1784834925.2196045,
+    "seen": 1796145296.027102,
+    "ast_hash": "e495a9115a9194fe704ce17c49d046b4",
+    "semantic_hash": ""
+  },
+  "public/images/CPI(ML)(L).png": {
+    "mtime": 1784834925.2196865,
+    "seen": 1796145296.027102,
+    "ast_hash": "d8faab1a3c9004df1458709bdbd2141c",
+    "semantic_hash": ""
+  },
+  "public/images/CPI.png": {
+    "mtime": 1784834925.2201726,
+    "seen": 1796145296.027103,
+    "ast_hash": "d8faab1a3c9004df1458709bdbd2141c",
+    "semantic_hash": ""
+  },
+  "public/images/CPIM.png": {
+    "mtime": 1784834925.2202578,
+    "seen": 1796145296.027103,
+    "ast_hash": "e495a9115a9194fe704ce17c49d046b4",
+    "semantic_hash": ""
+  },
+  "public/images/CPM.png": {
+    "mtime": 1784834925.2203395,
+    "seen": 1796145296.027104,
+    "ast_hash": "e495a9115a9194fe704ce17c49d046b4",
+    "semantic_hash": ""
+  },
+  "public/images/DMDK.png": {
+    "mtime": 1784834925.2204816,
+    "seen": 1796145296.027104,
+    "ast_hash": "f20b97cfddaa12fd949097e81164f7f3",
+    "semantic_hash": ""
+  },
+  "public/images/DMK.png": {
+    "mtime": 1784834925.2206001,
+    "seen": 1796145296.027105,
+    "ast_hash": "65699c1a97b3b17e268d34004e357df9",
+    "semantic_hash": ""
+  },
+  "public/images/EPS-2.jpg": {
+    "mtime": 1784834925.2207804,
+    "seen": 1796145296.027105,
+    "ast_hash": "400ecdaae742365a38b7862d81045144",
+    "semantic_hash": ""
+  },
+  "public/images/EPS.webp": {
+    "mtime": 1787030151.3990564,
+    "seen": 1796145296.027106,
+    "ast_hash": "ed6c5e07e70896469a499b12406dbc67",
+    "semantic_hash": ""
+  },
+  "public/images/FBL.png": {
+    "mtime": 1784834925.2209916,
+    "seen": 1796145296.027106,
+    "ast_hash": "2dba27381fc8611c6c2ca86e18e9ac37",
+    "semantic_hash": ""
+  },
+  "public/images/INC.png": {
+    "mtime": 1784834925.2212718,
+    "seen": 1796145296.027106,
+    "ast_hash": "1d9af33f98846b36c03ad9e2f99c34b4",
+    "semantic_hash": ""
+  },
+  "public/images/IND.png": {
+    "mtime": 1784834925.221376,
+    "seen": 1796145296.027107,
+    "ast_hash": "4146bd2de46ef616212b01f66aada7ce",
+    "semantic_hash": ""
+  },
+  "public/images/IUML.png": {
+    "mtime": 1784834925.2214403,
+    "seen": 1796145296.027107,
+    "ast_hash": "c61718c18061c60944abf6797b43a24b",
+    "semantic_hash": ""
+  },
+  "public/images/Independent.png": {
+    "mtime": 1784834925.2215276,
+    "seen": 1796145296.0271082,
+    "ast_hash": "4146bd2de46ef616212b01f66aada7ce",
+    "semantic_hash": ""
+  },
+  "public/images/JNP.png": {
+    "mtime": 1784834925.2216804,
+    "seen": 1796145296.0271082,
+    "ast_hash": "18a965deb15f4477efbce5d819467817",
+    "semantic_hash": ""
+  },
+  "public/images/JVC.png": {
+    "mtime": 1784834925.221853,
+    "seen": 1796145296.0271091,
+    "ast_hash": "12a81a275875a8777ee8447d58ae8d21",
+    "semantic_hash": ""
+  },
+  "public/images/MDMK.png": {
+    "mtime": 1784834925.221935,
+    "seen": 1796145296.0271091,
+    "ast_hash": "f60802a5bf59e44fc2cacb58c153fa8b",
+    "semantic_hash": ""
+  },
+  "public/images/MMK.png": {
+    "mtime": 1784834925.222028,
+    "seen": 1796145296.0271099,
+    "ast_hash": "8551d621d1f20d8696d7c41b9d55b214",
+    "semantic_hash": ""
+  },
+  "public/images/MNM.png": {
+    "mtime": 1784834925.2221355,
+    "seen": 1796145296.0271099,
+    "ast_hash": "8fe5e5d89ef998f7ce577d81089d8609",
+    "semantic_hash": ""
+  },
+  "public/images/NOTA.png": {
+    "mtime": 1784834925.222205,
+    "seen": 1796145296.0271099,
+    "ast_hash": "e8773979a43e6ae7bfd964d6b6cebe1c",
+    "semantic_hash": ""
+  },
+  "public/images/NTK.png": {
+    "mtime": 1784834925.2222712,
+    "seen": 1796145296.0271108,
+    "ast_hash": "d2669c30cffbecdc4bc2960d3799a914",
+    "semantic_hash": ""
+  },
+  "public/images/OTH.png": {
+    "mtime": 1784834925.222361,
+    "seen": 1796145296.0271108,
+    "ast_hash": "4146bd2de46ef616212b01f66aada7ce",
+    "semantic_hash": ""
+  },
+  "public/images/PMK.png": {
+    "mtime": 1784834925.222555,
+    "seen": 1796145296.027112,
+    "ast_hash": "824406cad3fdf08f0928585755828f3c",
+    "semantic_hash": ""
+  },
+  "public/images/PMK.webp": {
+    "mtime": 1787030151.3913572,
+    "seen": 1796145296.027112,
+    "ast_hash": "ddfcb1866eaf4d97ef1e758cc218fdfe",
+    "semantic_hash": ""
+  },
+  "public/images/PT.jpg": {
+    "mtime": 1784834925.2226229,
+    "seen": 1796145296.027113,
+    "ast_hash": "1dee1be5930ef138ece3f1182ffd6360",
+    "semantic_hash": ""
+  },
+  "public/images/PT.png": {
+    "mtime": 1784834925.222686,
+    "seen": 1796145296.027113,
+    "ast_hash": "c594a3de26c4289681d7d930784d4e96",
+    "semantic_hash": ""
+  },
+  "public/images/SWA.png": {
+    "mtime": 1784834925.2227805,
+    "seen": 1796145296.027113,
+    "ast_hash": "0d47dac00179d5bf2dcaf747f4443b3e",
+    "semantic_hash": ""
+  },
+  "public/images/Stalin.png": {
+    "mtime": 1784834925.2231388,
+    "seen": 1796145296.027114,
+    "ast_hash": "dc994163b7c9d7a9e597f17957309af8",
+    "semantic_hash": ""
+  },
+  "public/images/TMC(M).png": {
+    "mtime": 1784834925.2233446,
+    "seen": 1796145296.027114,
+    "ast_hash": "8831b325e3da83390198d7d551c5ab74",
+    "semantic_hash": ""
+  },
+  "public/images/TMC.png": {
+    "mtime": 1784834925.223591,
+    "seen": 1796145296.027115,
+    "ast_hash": "c1709315090a3c77a55173f1aaeae383",
+    "semantic_hash": ""
+  },
+  "public/images/TVK.png": {
+    "mtime": 1784834925.224599,
+    "seen": 1796145296.027115,
+    "ast_hash": "f99643763efe0618932efd38519dfe8a",
+    "semantic_hash": ""
+  },
+  "public/images/TVK2.png": {
+    "mtime": 1784834925.2254236,
+    "seen": 1796145296.027116,
+    "ast_hash": "af0ca3868bb4076cac85ac6e84d350d4",
+    "semantic_hash": ""
+  },
+  "public/images/VCK.png": {
+    "mtime": 1784834925.2255375,
+    "seen": 1796145296.027116,
+    "ast_hash": "3160efba08143316af04fad79b4fe21c",
+    "semantic_hash": ""
+  },
+  "public/images/VIJAY.png": {
+    "mtime": 1784834925.2264812,
+    "seen": 1796145296.027117,
+    "ast_hash": "cb2eb132673f9158c7806f9238a4a584",
+    "semantic_hash": ""
+  },
+  "public/images/karkae.webp": {
+    "mtime": 1787030151.3975823,
+    "seen": 1796145296.027117,
+    "ast_hash": "70c1437bd6ea2824be0ccf92c386ddf3",
+    "semantic_hash": ""
+  },
+  "public/images/modi.png": {
+    "mtime": 1784834925.2270048,
+    "seen": 1796145296.027118,
+    "ast_hash": "3cf13a90a19be953ccbaafaf2ddfd1e7",
+    "semantic_hash": ""
+  },
+  "public/images/spick.png": {
+    "mtime": 1784834925.2271118,
+    "seen": 1796145296.027118,
+    "ast_hash": "c3d6df2790695648c1affafbef0d5d97",
+    "semantic_hash": ""
+  },
+  "public/images/up/akhilesh.png": {
+    "mtime": 1784834925.2276473,
+    "seen": 1796145296.027118,
+    "ast_hash": "02d48cca364b89ab218b0e5d479da315",
+    "semantic_hash": ""
+  },
+  "public/images/up/jayant.png": {
+    "mtime": 1784834925.2284977,
+    "seen": 1796145296.0271192,
+    "ast_hash": "fbdb77348c54c3fa70d02b04b9cda3df",
+    "semantic_hash": ""
+  },
+  "public/images/up/mayawati.png": {
+    "mtime": 1784834925.229772,
+    "seen": 1796145296.0271192,
+    "ast_hash": "dfc91a3aca32987a90fe55cd99963fbe",
+    "semantic_hash": ""
+  },
+  "public/images/up/yogi.png": {
+    "mtime": 1784834925.2299733,
+    "seen": 1796145296.02712,
+    "ast_hash": "cf8744224702c32db5d0f763ddd1bf3f",
+    "semantic_hash": ""
+  },
+  "public/indiastats-logo-1024.png": {
+    "mtime": 1784834925.23063,
+    "seen": 1796145296.02712,
+    "ast_hash": "5328ffa89842b1987da5782427b4b138",
+    "semantic_hash": ""
+  },
+  "public/website-template-OG.webp": {
+    "mtime": 1784834925.2310333,
+    "seen": 1796145296.02712,
+    "ast_hash": "85656cf6da1be09765dcfc7d435f85ff",
+    "semantic_hash": ""
+  },
+  "src/endpoints/seed/image-hero1.webp": {
+    "mtime": 1784834925.2613857,
+    "seen": 1796145296.0271208,
+    "ast_hash": "b17ab05ebec7949ce177421a3bee824e",
+    "semantic_hash": ""
+  },
+  "src/endpoints/seed/image-post1.webp": {
+    "mtime": 1784834925.2615583,
+    "seen": 1796145296.0271208,
+    "ast_hash": "e3a06a4e3eed4318b66c8475a86bcf30",
+    "semantic_hash": ""
+  },
+  "src/endpoints/seed/image-post2.webp": {
+    "mtime": 1784834925.2617369,
+    "seen": 1796145296.027122,
+    "ast_hash": "5b69d0b2b5fea8245d2971b81d27fcfa",
+    "semantic_hash": ""
+  },
+  "src/endpoints/seed/image-post3.webp": {
+    "mtime": 1784834925.261871,
+    "seen": 1796145296.027122,
+    "ast_hash": "d00bd66340446ffef936b424b4936906",
+    "semantic_hash": ""
+  },
+  "pnpm-lock.yaml": {
+    "mtime": 1796033519.2748616,
+    "seen": 1796145296.027123,
+    "ast_hash": "a3fe6bab0306c68f7dd757594289efbb",
+    "semantic_hash": ""
   }
 }

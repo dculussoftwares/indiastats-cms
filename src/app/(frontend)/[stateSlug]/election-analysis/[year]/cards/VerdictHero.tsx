@@ -125,7 +125,9 @@ export function VerdictHero({ data }: { data: ElectionAnalysisResponse }) {
             </div>
             <p className="text-3xl font-bold">{summary.turnoutPct}%</p>
             <p className="text-xs text-muted-foreground mt-1">
-              {fmtM(summary.votesPolled)} of {fmtM(summary.totalElectors)} voted
+              {fmtM(summary.votesPolled)} of {fmtM(summary.turnoutElectors)} voted
+              {summary.turnoutSeats < summary.totalSeats &&
+                ` (${summary.turnoutSeats} of ${summary.totalSeats} seats with data)`}
             </p>
             {summary.turnoutDelta != null && (
               <p

@@ -1,4 +1,7 @@
 import { getPayload } from 'payload'
+import { getStateByCode } from '@/config/states'
+import { knownCount, seatElectors } from '@/lib/turnout'
+import { isNota } from '@/components/VoteTransferChart/layout'
 import config from '@payload-config'
 
 // ─── Types (re-exported for use across the app) ───────────────────────────────
@@ -120,7 +123,10 @@ export interface ElectionAnalysisResponse {
   stateCode: string
   summary: {
     totalElectors: number
+    /** Votes polled and electors of the seats where both are known (turnoutSeats of them). */
     votesPolled: number
+    turnoutElectors: number
+    turnoutSeats: number
     turnoutPct: number
     prevTurnoutPct: number | null
     turnoutDelta: number | null
@@ -156,8 +162,6 @@ function groupBy<T>(arr: T[], key: (item: T) => string): Record<string, T[]> {
   return out
 }
 
-const ELECTION_YEARS = [1977, 1980, 1984, 1989, 1991, 1996, 2001, 2006, 2011, 2016, 2021, 2026]
-
 // ─── Core computation (callable from server components AND API routes) ────────
 
 export async function computeElectionAnalysis(
@@ -165,6 +169,7 @@ export async function computeElectionAnalysis(
   stateCode: string,
 ): Promise<ElectionAnalysisResponse> {
   const payload = await getPayload({ config })
+  const stateYears = getStateByCode(stateCode)?.electionYears ?? []
 
   const [currentRaw, assembliesRaw, districtsRaw] = await Promise.all([
     payload.find({
@@ -218,6 +223,8 @@ export async function computeElectionAnalysis(
   const constituencies: ConstituencyResult[] = []
   let totalElectors = 0
   let totalVotesPolled = 0
+  let turnoutElectors = 0
+  let turnoutSeats = 0
   // Deposit-loss tracking: votes ≤ 1/6 of valid votes polled → deposit forfeited
   const depositLossMap: Record<
     string,
@@ -255,21 +262,35 @@ export async function computeElectionAnalysis(
     if (!winner) continue
 
     const margin = runner ? (winner.candidateVotes ?? 0) - (runner.candidateVotes ?? 0) : 0
-    const polled: number =
-      winner.votesPolled ?? sorted.reduce((s, r) => s + (r.candidateVotes ?? 0), 0)
+    const knownPolled = knownCount(winner.votesPolled)
+    // base for vote percentages: votes polled, or the votes counted when that is unknown
+    const polled: number = knownPolled ?? sorted.reduce((s, r) => s + (r.candidateVotes ?? 0), 0)
+    // NOTA is not a candidate: it cannot lose a deposit or take a place
+    const contestants = sorted.filter((r) => !isNota(r.candidateParty ?? ''))
     const assemblyInfo = assemblyLookup[assemblyId]
     const districtId = assemblyInfo?.districtId ?? ''
     const districtSlug = districtLookup[districtId]?.slug ?? districtId
-    const electors: number = assemblyInfo?.voters?.total ?? winner.totalVoters ?? 0
+    const electors: number =
+      seatElectors({
+        recorded: winner.totalVoters,
+        current: assemblyInfo?.voters?.total,
+        year,
+        stateCode,
+      }) ?? 0
     const marginPct = polled > 0 ? Math.round((margin / polled) * 1000) / 10 : 0
-    const turnoutPct = electors > 0 ? Math.round((polled / electors) * 1000) / 10 : 0
+    const turnoutPct =
+      electors > 0 && knownPolled ? Math.round((knownPolled / electors) * 1000) / 10 : 0
 
     totalElectors += electors
-    totalVotesPolled += polled
+    if (electors > 0 && knownPolled) {
+      totalVotesPolled += knownPolled
+      turnoutElectors += electors
+      turnoutSeats += 1
+    }
 
     // Deposit-loss: candidate votes ≤ 1/6 of valid votes polled → deposit forfeited
-    const depositThreshold = polled / 6
-    for (const candidate of sorted) {
+    const depositThreshold = contestants.reduce((s, r) => s + (r.candidateVotes ?? 0), 0) / 6
+    for (const candidate of contestants) {
       const p = (candidate.candidateParty ?? 'IND') as string
       if (!depositLossMap[p]) depositLossMap[p] = { lost: 0, total: 0, lostAssemblies: [] }
       depositLossMap[p].total++
@@ -290,8 +311,8 @@ export async function computeElectionAnalysis(
     }
 
     // 2nd place tracking
-    const second = sorted[1]
-    for (const candidate of sorted) {
+    const second = contestants[1]
+    for (const candidate of contestants) {
       const p = (candidate.candidateParty ?? 'IND') as string
       if (!secondPlaceMap[p]) secondPlaceMap[p] = { count: 0, total: 0, assemblies: [] }
       secondPlaceMap[p].total++
@@ -312,8 +333,8 @@ export async function computeElectionAnalysis(
     }
 
     // 3rd place tracking
-    const third = sorted[2]
-    for (const candidate of sorted) {
+    const third = contestants[2]
+    for (const candidate of contestants) {
       const p = (candidate.candidateParty ?? 'IND') as string
       if (!thirdPlaceMap[p]) thirdPlaceMap[p] = { count: 0, total: 0, assemblies: [] }
       thirdPlaceMap[p].total++
@@ -356,14 +377,14 @@ export async function computeElectionAnalysis(
       totalElectors: electors,
       votesPolled: polled,
       turnoutPct,
-      numCandidates: sorted.length,
+      numCandidates: contestants.length,
     })
   }
 
   const overallTurnoutPct =
-    totalElectors > 0 ? Math.round((totalVotesPolled / totalElectors) * 1000) / 10 : 0
+    turnoutElectors > 0 ? Math.round((totalVotesPolled / turnoutElectors) * 1000) / 10 : 0
 
-  const prevYear = ELECTION_YEARS[ELECTION_YEARS.indexOf(year) - 1] ?? null
+  const prevYear = stateYears.filter((y) => y < year).sort((a, b) => b - a)[0] ?? null
 
   // Fallback response builder (no prevYear comparison)
   function buildLostDeposits(): LostDeposit[] {
@@ -454,6 +475,8 @@ export async function computeElectionAnalysis(
       summary: {
         totalElectors,
         votesPolled: totalVotesPolled,
+        turnoutElectors,
+        turnoutSeats,
         turnoutPct: overallTurnoutPct,
         prevTurnoutPct: null,
         turnoutDelta: null,
@@ -488,6 +511,8 @@ export async function computeElectionAnalysis(
     pagination: false,
   })
 
+  if (!prevRaw.docs.length) return buildFallback()
+
   // Prev turnout
   let prevElectors = 0
   let prevPolled = 0
@@ -498,11 +523,17 @@ export async function computeElectionAnalysis(
     )
     const first = sorted[0]
     const assemblyInfo = assemblyLookup[aId]
-    const el: number = assemblyInfo?.voters?.total ?? first?.totalVoters ?? 0
-    const pol: number =
-      first?.votesPolled ?? (recs as any[]).reduce((s, r) => s + (r.candidateVotes ?? 0), 0)
-    prevElectors += el
-    prevPolled += pol
+    const el = seatElectors({
+      recorded: first?.totalVoters,
+      current: assemblyInfo?.voters?.total,
+      year: prevYear,
+      stateCode,
+    })
+    const pol = knownCount(first?.votesPolled)
+    if (el && pol) {
+      prevElectors += el
+      prevPolled += pol
+    }
   }
   const prevTurnoutPct =
     prevElectors > 0 ? Math.round((prevPolled / prevElectors) * 1000) / 10 : null
@@ -593,7 +624,7 @@ export async function computeElectionAnalysis(
     .sort((a, b) => b.votes - a.votes)
 
   // Wave timeline (2011 onwards)
-  const waveYears = ELECTION_YEARS.filter((y) => y >= 2011 && y <= year)
+  const waveYears = stateYears.filter((y) => y >= 2011 && y <= year)
   const waveTimeline: WaveDataPoint[] = []
   for (const wy of waveYears) {
     let wyDocs: any[]
@@ -688,6 +719,8 @@ export async function computeElectionAnalysis(
     summary: {
       totalElectors,
       votesPolled: totalVotesPolled,
+      turnoutElectors,
+      turnoutSeats,
       turnoutPct: overallTurnoutPct,
       prevTurnoutPct,
       turnoutDelta:

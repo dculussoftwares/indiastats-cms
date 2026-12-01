@@ -40,6 +40,9 @@ export interface StateConfig {
     // Election configuration
     electionYears: number[]
 
+    // Years of the two elector counts on assembly records (voters / lastElectionVoters)
+    voterComparisonYears: { current: number; previous: number }
+
     // History configuration - replaces >= 1977 hardcoded filter
     historyStartYear: number
 

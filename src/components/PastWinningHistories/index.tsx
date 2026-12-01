@@ -130,17 +130,11 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
                   election.candidates.length >= 2
                     ? election.winnerVotes - election.candidates[1].votes
                     : 0
-                // Fallback: calculate votesPolled from candidate votes if missing
-                const calculatedVotesPolled = election.candidates.reduce(
-                  (sum, c) => sum + c.votes,
-                  0,
-                )
-                const effectiveVotesPolled =
-                  election.votesPolled > 0 ? election.votesPolled : calculatedVotesPolled
+                // unknown votes polled stays unknown: the candidate list here is only the top few
                 const marginPercent =
-                  effectiveVotesPolled > 0
-                    ? ((margin / effectiveVotesPolled) * 100).toFixed(1)
-                    : '0'
+                  election.votesPolled > 0
+                    ? ((margin / election.votesPolled) * 100).toFixed(1)
+                    : null
 
                 return (
                   <div
@@ -220,7 +214,7 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
                         borderColor: partyColor,
                       }}
                     >
-                      +{marginPercent}%
+                      {marginPercent === null ? 'n/a' : `+${marginPercent}%`}
                     </Badge>
 
                     {/* Expand indicator - always visible when selected */}
@@ -250,14 +244,6 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
                 .filter((e) => e.year === expandedYear)
                 .map((election) => {
                   const partyColor = getPartyColor(election.winnerParty)
-                  // Fallback: calculate votesPolled from candidate votes if missing
-                  const calculatedVotesPolled = election.candidates.reduce(
-                    (sum, c) => sum + c.votes,
-                    0,
-                  )
-                  const effectiveVotesPolled =
-                    election.votesPolled > 0 ? election.votesPolled : calculatedVotesPolled
-
                   return (
                     <div key={election.year} className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       {/* Year and Stats */}
@@ -267,7 +253,9 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
                         </p>
                         <div className="text-center">
                           <p className="text-sm text-muted-foreground">
-                            {formatNumber(effectiveVotesPolled)} votes polled
+                            {election.votesPolled > 0
+                              ? `${formatNumber(election.votesPolled)} votes polled`
+                              : 'Votes polled not available'}
                           </p>
                           {election.totalVoters > 0 && (
                             <p className="text-xs text-muted-foreground">

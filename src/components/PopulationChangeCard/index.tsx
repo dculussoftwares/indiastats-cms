@@ -10,6 +10,7 @@ interface PopulationChangeItemProps {
   currentCount: number
   previousCount: number
   icon: React.ReactNode
+  years: { current: number; previous: number }
 }
 
 const PopulationChangeItem: React.FC<PopulationChangeItemProps> = ({
@@ -17,6 +18,7 @@ const PopulationChangeItem: React.FC<PopulationChangeItemProps> = ({
   currentCount,
   previousCount,
   icon,
+  years,
 }) => {
   const difference = currentCount - previousCount
   const percentChange =
@@ -50,11 +52,11 @@ const PopulationChangeItem: React.FC<PopulationChangeItemProps> = ({
           {difference.toLocaleString('en-IN')} {title.toLowerCase()} voters
         </p>
 
-        {/* 2025 vs 2019 comparison */}
+        {/* current vs previous comparison */}
         <div className="flex items-stretch gap-4 pt-3 border-t">
-          {/* 2025 */}
+          {/* current */}
           <div className="flex-1">
-            <p className="text-xs font-bold text-red-600 mb-1">2025</p>
+            <p className="text-xs font-bold text-red-600 mb-1">{years.current}</p>
             <p className="text-lg font-bold">{formatNumber(currentCount)}</p>
             <p className="text-xs text-muted-foreground">{currentCount.toLocaleString('en-IN')}</p>
           </div>
@@ -62,9 +64,9 @@ const PopulationChangeItem: React.FC<PopulationChangeItemProps> = ({
           {/* Divider */}
           <div className="w-px bg-border" />
 
-          {/* 2019 */}
+          {/* previous */}
           <div className="flex-1">
-            <p className="text-xs font-bold text-muted-foreground mb-1">2019</p>
+            <p className="text-xs font-bold text-muted-foreground mb-1">{years.previous}</p>
             <p className="text-lg font-bold text-muted-foreground">{formatNumber(previousCount)}</p>
             <p className="text-xs text-muted-foreground">{previousCount.toLocaleString('en-IN')}</p>
           </div>
@@ -87,33 +89,39 @@ interface PopulationChangeCardProps {
     trans: number
     total: number
   }
+  years: { current: number; previous: number }
 }
 
 export const PopulationChangeCard: React.FC<PopulationChangeCardProps> = ({
   voters,
   lastElectionVoters,
+  years,
 }) => {
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <PopulationChangeItem
+        years={years}
         title="Male"
         currentCount={voters.male}
         previousCount={lastElectionVoters.male}
         icon={<User className="h-5 w-5" />}
       />
       <PopulationChangeItem
+        years={years}
         title="Female"
         currentCount={voters.female}
         previousCount={lastElectionVoters.female}
         icon={<UserCircle2 className="h-5 w-5" />}
       />
       <PopulationChangeItem
+        years={years}
         title="Transgender"
         currentCount={voters.trans}
         previousCount={lastElectionVoters.trans}
         icon={<Users className="h-5 w-5" />}
       />
       <PopulationChangeItem
+        years={years}
         title="Total"
         currentCount={voters.total}
         previousCount={lastElectionVoters.total}

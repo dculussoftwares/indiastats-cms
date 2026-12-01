@@ -63,6 +63,8 @@ export const tamilNaduConfig: StateConfig = {
 
   electionYears: [1972, 1977, 1980, 1984, 1989, 1991, 1996, 2001, 2006, 2011, 2016, 2021, 2026],
 
+  voterComparisonYears: { current: 2025, previous: 2019 },
+
   historyStartYear: 1977,
 
   partyNameMap: {

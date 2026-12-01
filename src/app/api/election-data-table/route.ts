@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { knownCount, seatElectors } from '@/lib/turnout'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
@@ -220,8 +221,15 @@ async function buildElectionDataTable(
         const sortedRecords = [...records].sort((a, b) => (b.candidateVotes || 0) - (a.candidateVotes || 0))
 
         // Get total electors and votes polled
-        const totalElectors = assemblyInfo?.totalElectors || firstRecord.totalVoters || null
-        const totalVotes = firstRecord.votesPolled || sortedRecords.reduce((sum, r) => sum + (r.candidateVotes || 0), 0)
+        const totalElectors = seatElectors({
+            recorded: firstRecord.totalVoters,
+            current: assemblyInfo?.totalElectors,
+            year: electionYear,
+            stateCode: stateCode || 'TN',
+        })
+        const totalVotes = knownCount(firstRecord.votesPolled)
+        // base for the margin percentage: votes polled, or the votes counted when that is unknown
+        const shareBase = totalVotes ?? sortedRecords.reduce((sum, r) => sum + (r.candidateVotes || 0), 0)
 
         // Calculate poll percent
         let pollPercent: number | null = null
@@ -251,8 +259,8 @@ async function buildElectionDataTable(
         let marginPercent: number | null = null
         if (candidates.length >= 2) {
             margin = candidates[0].votes - candidates[1].votes
-            if (totalVotes && totalVotes > 0) {
-                marginPercent = Math.round((margin / totalVotes) * 1000) / 10
+            if (shareBase > 0) {
+                marginPercent = Math.round((margin / shareBase) * 1000) / 10
             }
         }
 
