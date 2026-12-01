@@ -43,12 +43,20 @@ def norm(name):
 def winner_listed_as(entry, seat, candidate):
     """A winners-list entry is "<seat name> [(SC)] <winner name>": require exactly that."""
     reservation = "" if seat["reservation"] == "GEN" else seat["reservation"]
-    listed, name = norm(entry), norm(candidate)
-    if not listed.endswith(name):
-        return False
-    # the list may spell the seat one letter differently ("Gaziabad"); any more is a mismatch,
-    # so a longer name such as "Ram Kumar" cannot pass for "Kumar"
-    return within_one_edit(listed[: -len(name)], norm(seat["ac_name"]) + reservation)
+    expected, name = norm(seat["ac_name"]) + reservation, norm(candidate)
+    if norm(entry) == expected + name:
+        return True
+    # The list may spell the seat one letter differently ("Gaziabad"). Allow that only when the
+    # candidate's name starts on a word boundary and the words before it are as many as the
+    # seat's, so an extra word or initial ("R Kumar") can never pass as part of the seat.
+    words = entry.split()
+    seat_words = len(seat["ac_name"].split()) + (1 if reservation else 0)
+    return any(
+        norm(" ".join(words[i:])) == name
+        and i == seat_words
+        and within_one_edit(norm(" ".join(words[:i])), expected)
+        for i in range(1, len(words))
+    )
 
 
 def within_one_edit(a, b):

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { knownCount, seatElectors, turnoutUsable } from '@/lib/turnout'
+import { isNota } from '@/components/VoteTransferChart/layout'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
@@ -238,7 +239,10 @@ async function buildElectionDataTable(
         }
 
         // Create candidates array with rank
-        const candidates: CandidateData[] = sortedRecords.map((record, index) => {
+        // NOTA is listed after every real candidate, so it can never take a place or set the margin
+        const contestants = sortedRecords.filter((r) => !isNota(r.candidateParty ?? ''))
+        const listed = [...contestants, ...sortedRecords.filter((r) => isNota(r.candidateParty ?? ''))]
+        const candidates: CandidateData[] = listed.map((record, index) => {
             const party = record.candidateParty || 'IND'
             allParties.add(party)
             return {
@@ -257,7 +261,7 @@ async function buildElectionDataTable(
         // Calculate margin (winner - runner-up)
         let margin: number | null = null
         let marginPercent: number | null = null
-        if (candidates.length >= 2) {
+        if (contestants.length >= 2) {
             margin = candidates[0].votes - candidates[1].votes
             if (shareBase > 0) {
                 marginPercent = Math.round((margin / shareBase) * 1000) / 10

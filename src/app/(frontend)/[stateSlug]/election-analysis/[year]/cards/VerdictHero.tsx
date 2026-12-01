@@ -128,7 +128,7 @@ export function VerdictHero({ data }: { data: ElectionAnalysisResponse }) {
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               {summary.turnoutPct === null
-                ? 'No seat has both electors and votes polled'
+                ? 'No seat has usable turnout data'
                 : `${fmtM(summary.votesPolled)} of ${fmtM(summary.turnoutElectors)} voted`}
               {summary.turnoutPct !== null &&
                 summary.turnoutSeats < summary.totalSeats &&
