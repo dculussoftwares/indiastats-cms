@@ -21,7 +21,7 @@ from pathlib import Path
 import pdfplumber
 
 from extract_2007 import parse_winners
-from extract_2012 import norm, split_reservation
+from extract_2012 import norm, split_reservation, winner_listed_as
 
 YEAR = 2002
 SEATS = 403
@@ -136,7 +136,23 @@ def main(pdf_path, out_dir):
 
     for no, s in sorted(seats.items()):
         c, m, w, f = by_seat.get(no, []), summaries.get(no), winners.get(no), s["footer"]
-        if not f or not m or any(v is None for v in m.values()) or len(c) < 2 or not w:
+        if not w:
+            check(False, no, "no_winners_list_entry")
+        if not m or any(v is None for v in m.values()) or len(c) < 2:
+            check(False, no, "cannot_cross_check")
+            continue
+        # these need no seat footer, so they run even where the candidate list is cut short
+        for label, (text, votes), r in (("winner", m["winner"], c[0]), ("runner_up", m["runner"], c[1])):
+            check(votes == r["total_votes"] and text.startswith(r["party"] + " "), no, f"{label}_party_votes",
+                  f"summary '{text}' {votes}, detail {r['party']} {r['total_votes']}")
+            check(norm(text[len(r["party"]):]) == norm(r["candidate_name"]), no, f"{label}_name",
+                  f"detail '{r['candidate_name']}' summary '{text}'")
+        check(m["margin"] == c[0]["total_votes"] - c[1]["total_votes"], no, "margin")
+        if w:
+            check(w["party"] == c[0]["party"], no, "winners_list_party", f"{w['party']} vs {c[0]['party']}")
+            check(winner_listed_as(w["text"], s, c[0]["candidate_name"]), no, "winners_list_name",
+                  f"detail '{c[0]['candidate_name']}' list '{w['text']}'")
+        if not f:
             check(False, no, "cannot_cross_check")
             continue
         total = sum(r["total_votes"] for r in c)
@@ -171,15 +187,6 @@ def main(pdf_path, out_dir):
         check(norm(s["ac_name"]) == norm(m["summary_name"]), no, "seat_name",
               f"detail '{s['ac_name']}' summary '{m['summary_name']}'")
         check(s["reservation"] == m["summary_reservation"], no, "reservation")
-        for label, (text, votes), r in (("winner", m["winner"], c[0]), ("runner_up", m["runner"], c[1])):
-            check(votes == r["total_votes"] and text.startswith(r["party"] + " "), no, f"{label}_party_votes",
-                  f"summary '{text}' {votes}, detail {r['party']} {r['total_votes']}")
-            check(norm(text[len(r["party"]):]) == norm(r["candidate_name"]), no, f"{label}_name",
-                  f"detail '{r['candidate_name']}' summary '{text}'")
-        check(m["margin"] == c[0]["total_votes"] - c[1]["total_votes"], no, "margin")
-        check(w["party"] == c[0]["party"], no, "winners_list_party", f"{w['party']} vs {c[0]['party']}")
-        check(norm(c[0]["candidate_name"]) in norm(w["text"]), no, "winners_list_name",
-              f"detail '{c[0]['candidate_name']}' list '{w['text']}'")
 
     printed = {int(m[1]): int(m[2]) for _, t in detail_pages
                if (m := re.search(r"rptDetailedResults - Page (\d+) of (\d+)", t))}
@@ -217,7 +224,9 @@ def main(pdf_path, out_dir):
     # a seat with no closing line means the report stops partway through its candidate list
     incomplete = {no for no, s in seats.items() if not s["footer"]}
     for no in incomplete:
-        notes[no] = (f"detailed results incomplete: {len(by_seat[no])} of {summaries[no]['contested']} "
+        expected_count = summaries.get(no, {}).get("contested")
+        notes[no] = (f"detailed results incomplete: {len(by_seat.get(no, []))} of "
+                     f"{expected_count if expected_count is not None else 'an unknown number of'} "
                      "candidates present in this PDF")
 
     def status(no):
@@ -253,11 +262,14 @@ def main(pdf_path, out_dir):
         print(f"  statewide {key:16} {got:>11} report {want:>11} {'OK' if got == want else 'DIFF'}")
     print("issues by check:", dict(Counter(code for _, code, _ in issues)))
     print("seats needing review:", sorted(s for s in flagged if s), "| notes:", sorted(notes))
-    gap_c = sum(summaries[n]["contested"] - len(by_seat[n]) for n in (SEATS,))
-    gap_v = summaries[SEATS]["valid_votes"] - sum(r["total_votes"] for r in by_seat[SEATS])
-    print(f"seat {SEATS} shortfall: {gap_c} candidates, {gap_v} votes")
-    v = summaries.values()
-    print("sum rejected", sum(x["rejected"] for x in v), "sum not retrieved", sum(x["not_retrieved"] for x in v))
+    last, listed = summaries.get(SEATS, {}), by_seat.get(SEATS, [])
+    if last.get("contested") is not None and last.get("valid_votes") is not None:
+        print(f"seat {SEATS} shortfall: {last['contested'] - len(listed)} candidates, "
+              f"{last['valid_votes'] - sum(r['total_votes'] for r in listed)} votes")
+    for key in ("rejected", "not_retrieved"):
+        values = [x[key] for x in summaries.values()]
+        known = [x for x in values if x is not None]
+        print(f"sum {key}", sum(known), "" if len(known) == len(values) else f"(partial: {len(values) - len(known)} unknown)")
     print("winners by party:", Counter(r["party"] for r in rows if r["rank"] == 1).most_common())
 
 

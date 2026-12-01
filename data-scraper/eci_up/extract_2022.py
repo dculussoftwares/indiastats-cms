@@ -52,7 +52,7 @@ def sheet_rows(path, index=0):
 
 def seat_rows(rows):
     """Rows whose first cell is an AC number."""
-    return {int(r[0]): r for r in rows if isinstance(r[0], float) and r[1] != ""}
+    return {integer(r[0]): r for r in rows if isinstance(r[0], float) and r[1] != ""}
 
 
 def main(in_dir, out_dir):
@@ -95,7 +95,7 @@ def main(in_dir, out_dir):
     contested, pending = {}, None
     for r in sheet_rows(files[13]):
         if isinstance(r[0], float):
-            pending = int(r[0])
+            pending = integer(r[0])
         elif r[0] == "ALL":
             pending = None
         elif pending and "Total" in r[:3]:
@@ -212,6 +212,13 @@ def main(in_dir, out_dir):
             votes_polled=voted, rejected_postal=rejected_postal, rejected_evm=rejected_evm,
             nota_votes=nota_12, valid_votes=valid, contested=contested[no]))
 
+    # the results file needs a record for every seat: report what is missing and stop
+    unchecked = sorted(set(seat_info) - {c["ac_no"] for c in constituencies})
+    if unchecked:
+        for a, b, c in sorted(issues, key=lambda x: (x[0], x[1])):
+            print(a, b, c)
+        sys.exit(f"stopping, nothing written: seats {unchecked} are missing from one of the workbooks")
+
     # a party code must always map to the same full party name
     for code, names in party_names.items():
         check(len(names) == 1, 0, "party_code_ambiguous", f"{code}: {names}")
@@ -310,13 +317,14 @@ def main(in_dir, out_dir):
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
     seats = {c["ac_no"]: c for c in constituencies}
+    detail_sha = sha(files[10])  # hashed once, not once per candidate row
     base = dict(state_code="UP", election_year=YEAR)
     write(f"results_{YEAR}.csv",
           ["state_code", "election_year", "ac_no", "ac_name", "reservation", "rank", "candidate_name", "sex", "age",
            "category", "party", "symbol", "general_votes", "postal_votes", "total_votes", "vote_pct", "is_nota",
            "report_position", "check_status", "source_file", "source_row", "source_sha256"],
           [{**base, **r, "ac_name": seats[r["ac_no"]]["ac_name"], "reservation": seats[r["ac_no"]]["reservation"],
-            "check_status": status(r["ac_no"]), "source_file": files[10].name, "source_sha256": sha(files[10])}
+            "check_status": status(r["ac_no"]), "source_file": files[10].name, "source_sha256": detail_sha}
            for r in results])
     write(f"constituencies_{YEAR}.csv",
           ["state_code", "election_year", "ac_no", "ac_name", "reservation", "electors_male", "electors_female",

@@ -38,6 +38,9 @@ def candidate_rows(path, minimum):
     book = CalamineWorkbook.from_path(str(path))
     for sheet in book.sheet_names:
         rows = book.get_sheet_by_name(sheet).to_python(skip_empty_area=False)[:3000]
+        # columns the sheet's own headings call "votes secured" (plus a NOTA column)
+        headed = {k for row in rows[:14] for k, c in enumerate(row)
+                  if isinstance(c, str) and re.search(r"secu|\bNOTA\b", c, re.I)}
         sums, booths = {}, 0
         for row in rows:
             values = {k: number(c) for k, c in enumerate(row) if number(c) is not None}
@@ -45,20 +48,38 @@ def candidate_rows(path, minimum):
                 continue
             label = " ".join(str(c) for c in row if isinstance(c, str))
             if re.search(r"total|योग", label, re.I):
-                yield "total row", sheet, values
+                yield "total row", sheet, values, headed
                 continue
             if re.search(r"postal|ballot paper|डाक", label, re.I):
                 continue
             ordered = [values[k] for k in sorted(values)]
             if sum(b - a == 1 for a, b in zip(ordered, ordered[1:])) > len(ordered) * 0.7:
                 continue  # the column-numbering header row
-            yield "single row", sheet, values
+            yield "single row", sheet, values, headed
             if re.search(r"[A-Za-zऀ-ॿ,]", label) or (len(row) > 1 and number(row[1]) is not None):
                 booths += 1
                 for k, v in values.items():
                     sums[k] = sums.get(k, 0) + v
         if booths > 100:
-            yield "sum of polling-station rows", sheet, sums
+            yield "sum of polling-station rows", sheet, sums, headed
+
+
+def candidate_blocks(columns, count, headed):
+    """
+    Candidate votes sit in equally spaced columns (side by side, or every third one beside a
+    serial number and party). Yield each such block that could hold this seat's candidates, so
+    that an unrelated figure elsewhere in the row can never count as a match.
+    """
+    if not columns:
+        return
+    by_heading = {k: v for k, v in columns.items() if k in headed}
+    if count - 1 <= len(by_heading) <= count + 1:  # also covers tables split side by side
+        yield by_heading
+    for step in (1, 2, 3):
+        for start in sorted(columns):
+            block = {k: columns[k] for k in range(start, start + step * count, step) if k in columns}
+            if len(block) >= count - 1:  # one column (NOTA) may be absent from the block
+                yield block
 
 
 def match(columns, candidates, key):
@@ -79,10 +100,13 @@ def add_columns(path, values):
         extra = values(row)
         row.update(extra)
         fields += [k for k in extra if k not in fields]
-    with open(path, "w", newline="", encoding="utf-8") as f:
+    # write beside the original and swap it in only once complete
+    temporary = path.with_name(path.name + ".tmp")
+    with open(temporary, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
+    temporary.replace(path)
 
 
 def main(root, out_dir):
@@ -109,8 +133,15 @@ def main(root, out_dir):
                     candidate_flags[(year, seat, index)] = ("no_file", "", "")
                 seat_report.append({**record, "outcome": "no_file"})
                 continue
-            options = [(len(match(v, candidates, key)), method != "single row", key == "general", key, method, v)
-                       for method, _, v in candidate_rows(path, len(candidates)) for key in ("general", "total")]
+            options = [(len(match(block, candidates, key)), method != "single row", key == "general", key, method, block)
+                       for method, _, v, headed in candidate_rows(path, len(candidates))
+                       for block in candidate_blocks(v, len(candidates), headed) for key in ("general", "total")]
+            if not options:  # no row we can read: say so and carry on with the other seats
+                seat_flags[(year, seat)] = "unrecognised_layout"
+                for index in range(len(candidates)):
+                    candidate_flags[(year, seat, index)] = ("not_verified", "", "")
+                seat_report.append({**record, "outcome": "unrecognised_layout"})
+                continue
             count, _, _, key, method, values = max(options, key=lambda o: o[:3])
             found = match(values, candidates, key)
 

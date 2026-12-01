@@ -30,7 +30,7 @@ export function VerdictHero({ data }: { data: ElectionAnalysisResponse }) {
         <h1 className="text-3xl font-bold tracking-tight">{data.year} Election Analysis</h1>
         <p className="text-muted-foreground text-sm mt-1">
           {summary.totalSeats} constituencies · {fmtM(summary.totalElectors)} electors ·{' '}
-          {summary.turnoutPct}% turnout
+          {summary.turnoutPct === null ? 'turnout not available' : `${summary.turnoutPct}% turnout`}
           {summary.turnoutDelta != null && (
             <span
               className={`ml-2 font-bold ${summary.turnoutDelta >= 0 ? 'text-emerald-600' : 'text-red-500'}`}
@@ -123,10 +123,15 @@ export function VerdictHero({ data }: { data: ElectionAnalysisResponse }) {
               </p>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </div>
-            <p className="text-3xl font-bold">{summary.turnoutPct}%</p>
+            <p className="text-3xl font-bold">
+              {summary.turnoutPct === null ? 'n/a' : `${summary.turnoutPct}%`}
+            </p>
             <p className="text-xs text-muted-foreground mt-1">
-              {fmtM(summary.votesPolled)} of {fmtM(summary.turnoutElectors)} voted
-              {summary.turnoutSeats < summary.totalSeats &&
+              {summary.turnoutPct === null
+                ? 'No seat has both electors and votes polled'
+                : `${fmtM(summary.votesPolled)} of ${fmtM(summary.turnoutElectors)} voted`}
+              {summary.turnoutPct !== null &&
+                summary.turnoutSeats < summary.totalSeats &&
                 ` (${summary.turnoutSeats} of ${summary.totalSeats} seats with data)`}
             </p>
             {summary.turnoutDelta != null && (

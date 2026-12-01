@@ -40,6 +40,24 @@ def norm(name):
     return re.sub(r"[^A-Z]", "", name.upper())
 
 
+def winner_listed_as(entry, seat, candidate):
+    """A winners-list entry is "<seat name> [(SC)] <winner name>": require exactly that."""
+    reservation = "" if seat["reservation"] == "GEN" else seat["reservation"]
+    listed, name = norm(entry), norm(candidate)
+    if not listed.endswith(name):
+        return False
+    # the list may spell the seat one letter differently ("Gaziabad"); any more is a mismatch,
+    # so a longer name such as "Ram Kumar" cannot pass for "Kumar"
+    return within_one_edit(listed[: -len(name)], norm(seat["ac_name"]) + reservation)
+
+
+def within_one_edit(a, b):
+    if abs(len(a) - len(b)) > 1:
+        return False
+    i = next((k for k, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    return a[i + 1:] == b[i + 1:] or a[i:] == b[i + 1:] or a[i + 1:] == b[i:]
+
+
 def split_reservation(name):
     m = re.search(r"\((SC|ST)\)\s*$", name)
     return (name[: m.start()].strip(), m.group(1)) if m else (name.strip(), "GEN")
@@ -123,9 +141,12 @@ def parse_winners(pages):
     out, last = {}, None
     for _, text in pages:
         for line in (x.strip() for x in text.split("\n")):
+            if line.upper().startswith("PARTY WISE SUMMARY"):
+                return out
             if m := re.match(r"^(\d+)\s+(.+?)\s+([MFO])\s+(.+)$", line):
                 last = out[int(m[1])] = dict(party=m[4], text=m[2])
-            elif re.match(r"^(Election Commission|LIST OF|CONSTITUENCY|Page \d)", line, re.I):
+            elif re.match(r"^(Election Commission|LIST OF|CONSTITUENCY|PARTY WISE SUMMARY|PARTY NAME|Page \d)",
+                          line, re.I):
                 last = None
             elif last is not None:
                 last["text"] += " " + line  # wrapped winner name
@@ -172,7 +193,9 @@ def main(pdf_path, out_dir):
         check(sums == s["turnout"], no, "turnout_line", f"candidates {sums} report {s['turnout']}")
         dupes = [k for k, v in Counter((r["candidate_name"], r["party"], r["age"]) for r in c).items() if v > 1]
         check(not dupes, no, "possible_duplicate_candidate", str(dupes))
-        if not m or any(v is None for v in m.values()) or not c or not w:
+        if not w:
+            check(False, no, "no_winners_list_entry")
+        if not m or any(v is None for v in m.values()) or not c:
             check(False, no, "cannot_cross_check")
             continue
         # In some seats the summary page subtracts proxy votes from the voter and valid totals,
@@ -189,7 +212,8 @@ def main(pdf_path, out_dir):
         valid = m["valid_votes"]
         check(len(c) == m["contested"], no, "candidate_count", f"{len(c)} vs {m['contested']}")
         check(sums[2] == valid, no, "valid_votes", f"{sums[2]} vs {valid}")
-        for r in c:
+        check(valid > 0, no, "no_valid_votes", str(valid))
+        for r in c if valid > 0 else []:
             check(abs(100 * r["total_votes"] / valid - float(r["vote_pct"])) <= 0.0051, no, "vote_pct", r["candidate_name"])
         check(s["electors"] == m["electors_total"], no, "electors_mismatch", f"{s['electors']} vs {m['electors_total']}")
         check(m["electors_male"] + m["electors_female"] + m["electors_other"] == m["electors_total"], no, "electors_sum")
@@ -197,14 +221,16 @@ def main(pdf_path, out_dir):
         check(m["votes_polled"] - m["rejected_postal"] - m["not_retrieved"] == valid, no, "polled_minus_rejected",
               f"{m['votes_polled']} - {m['rejected_postal']} - {m['not_retrieved']} != {valid}")
         check(m["votes_polled"] <= m["electors_total"], no, "polled_over_electors")
-        for label, ref, r in (("winner", m["winner"], c[0]), ("runner_up", m["runner"], c[1])):
+        for label, ref, r in zip(("winner", "runner_up"), (m["winner"], m["runner"]), c):
             party, name, votes = ref
             check((party, int(votes)) == (r["party"], r["total_votes"]), no, f"{label}_party_votes", str(ref))
             check(norm(name) == norm(r["candidate_name"]), no, f"{label}_name", f"detail '{r['candidate_name']}' summary '{name}'")
-        check(m["margin"] == c[0]["total_votes"] - c[1]["total_votes"], no, "margin")
-        check(w["party"] == c[0]["party"], no, "winners_list_party", f"{w['party']} vs {c[0]['party']}")
-        check(norm(c[0]["candidate_name"]) in norm(w["text"]), no, "winners_list_name",
-              f"detail '{c[0]['candidate_name']}' list '{w['text']}'")
+        if len(c) > 1:
+            check(m["margin"] == c[0]["total_votes"] - c[1]["total_votes"], no, "margin")
+        if w:
+            check(w["party"] == c[0]["party"], no, "winners_list_party", f"{w['party']} vs {c[0]['party']}")
+            check(winner_listed_as(w["text"], s, c[0]["candidate_name"]), no, "winners_list_name",
+                  f"detail '{c[0]['candidate_name']}' list '{w['text']}'")
 
     all_votes = tuple(sum(r[k] for r in rows) for k in ("general_votes", "postal_votes", "total_votes"))
     check(grand == all_votes, 0, "grand_total_line", f"candidates {all_votes} report {grand}")

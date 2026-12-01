@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pdfplumber
 
-from extract_2012 import norm, split_reservation
+from extract_2012 import norm, split_reservation, winner_listed_as
 
 YEAR = 2007
 SEATS = 403
@@ -126,7 +126,7 @@ def parse_winners(pages):
         for line in (x.strip() for x in text.split("\n")):
             if m := re.match(r"^(\d+)\s*\.\s*(.+?)\s+([MFO])\s+(\S.*)$", line):
                 last = out[int(m[1])] = dict(party=m[4], text=m[2])
-            elif re.match(r"^(Election Commission|LIST OF|CONSTITUENCY|\d+$)", line, re.I):
+            elif re.match(r"^(Election Commission|LIST OF|CONSTITUENCY|rptList|\d+$)", line, re.I):
                 last = None
             elif last is not None:
                 last["text"] += " " + line
@@ -171,7 +171,9 @@ def main(pdf_path, out_dir):
         check(sums == s["turnout"], no, "seat_total_line", f"candidates {sums} report {s['turnout']}")
         dupes = [k for k, v in Counter((r["candidate_name"], r["party"], r["age"]) for r in c).items() if v > 1]
         check(not dupes, no, "possible_duplicate_candidate", str(dupes))
-        if not m or any(v is None for v in m.values()) or len(c) < 2 or not w:
+        if not w:
+            check(False, no, "no_winners_list_entry")
+        if not m or any(v is None for v in m.values()) or len(c) < 2:
             check(False, no, "cannot_cross_check")
             continue
         check(norm(s["ac_name"]) == norm(m["summary_name"]), no, "seat_name",
@@ -202,9 +204,10 @@ def main(pdf_path, out_dir):
             check(norm(text[len(r["party"]):]) == norm(r["candidate_name"]), no, f"{label}_name",
                   f"detail '{r['candidate_name']}' summary '{text}'")
         check(m["margin"] == c[0]["total_votes"] - c[1]["total_votes"], no, "margin")
-        check(w["party"] == c[0]["party"], no, "winners_list_party", f"{w['party']} vs {c[0]['party']}")
-        check(norm(c[0]["candidate_name"]) in norm(w["text"]), no, "winners_list_name",
-              f"detail '{c[0]['candidate_name']}' list '{w['text']}'")
+        if w:
+            check(w["party"] == c[0]["party"], no, "winners_list_party", f"{w['party']} vs {c[0]['party']}")
+            check(winner_listed_as(w["text"], s, c[0]["candidate_name"]), no, "winners_list_name",
+                  f"detail '{c[0]['candidate_name']}' list '{w['text']}'")
 
     all_votes = tuple(sum(r[k] for r in rows) for k in ("general_votes", "postal_votes", "total_votes"))
     if grand is not None:

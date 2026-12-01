@@ -112,6 +112,11 @@ const assemblies = [...constituencies[2022]!.entries()].map(([no, seat]) => {
   }
 })
 
+// An export that is cut short must not replace good data. These are the checked row counts;
+// 2002 is short of the report by the 9 candidates missing from its PDF (seat 403).
+const EXPECTED_ROWS: Record<number, number> = { 2022: 4845, 2017: 5256, 2012: 6839, 2007: 6086, 2002: 5524 }
+const SEATS = 403
+
 const partial: string[] = []
 const blankedPolled: Record<number, number[]> = {}
 const history = YEARS.flatMap((year) => {
@@ -121,7 +126,14 @@ const history = YEARS.flatMap((year) => {
     // electors / votes polled come from that page, so their shares are right
     if (seat.check_status === 'incomplete_source') partial.push(`${year} seat ${no} (${seat.ac_name}): candidate list incomplete`)
   }
-  return readCsv(`${OUT}/results_${year}.csv`).flatMap((r) => {
+  const results = readCsv(`${OUT}/results_${year}.csv`)
+  const covered = new Set(results.map((r) => Number(r.ac_no))).size
+  if (seats.size !== SEATS || covered !== SEATS || results.length !== EXPECTED_ROWS[year]) {
+    throw new Error(
+      `${year}: incomplete export (${results.length}/${EXPECTED_ROWS[year]} rows, ${covered} seats with results, ${seats.size} seat records)`,
+    )
+  }
+  return results.flatMap((r) => {
     const no = Number(r.ac_no)
     const seat = seats.get(no)!
     // 2007 and 2002 seats under review have disputed voter totals: leave them empty
@@ -152,30 +164,41 @@ async function main() {
   const { uttarPradeshConfig } = await import('../src/config/states/uttar-pradesh')
   const payload = await getPayload({ config })
 
+  // one transaction for all four collections: any failure leaves the previous data in place
+  const transactionID = await payload.db.beginTransaction()
+  if (!transactionID) throw new Error('could not start a database transaction')
+  const req = { transactionID }
+
   const replace = async (collection: 'districts' | 'assemblies' | 'election-history' | 'states', rows: object[]) => {
-    await payload.db.deleteMany({ collection, where: { stateCode: { equals: 'UP' } } })
-    const BATCH = 2 // the app's connection pool allows two connections
-    for (let i = 0; i < rows.length; i += BATCH) {
-      await Promise.all(
-        rows.slice(i, i + BATCH).map((data) => payload.create({ collection, data: data as never, depth: 0 })),
-      )
+    await payload.db.deleteMany({ collection, where: { stateCode: { equals: 'UP' } }, req })
+    for (const [i, data] of rows.entries()) {
+      // one at a time: a transaction has a single connection
+      await payload.create({ collection, data: data as never, depth: 0, req })
       if (i && i % 5000 === 0) console.log(`  ${collection}: ${i}/${rows.length}`)
     }
-    console.log(`${collection}: ${rows.length} rows loaded`)
+    console.log(`${collection}: ${rows.length} rows written`)
   }
 
-  await replace('states', [
-    {
-      stateCode: 'UP',
-      slug: uttarPradeshConfig.slug,
-      name: uttarPradeshConfig.name,
-      partyColors: uttarPradeshConfig.partyColors,
-      mapGeoJson: uttarPradeshConfig.mapGeoJson,
-    },
-  ])
-  await replace('districts', districts)
-  await replace('assemblies', assemblies)
-  await replace('election-history', history)
+  try {
+    await replace('states', [
+      {
+        stateCode: 'UP',
+        slug: uttarPradeshConfig.slug,
+        name: uttarPradeshConfig.name,
+        partyColors: uttarPradeshConfig.partyColors,
+        mapGeoJson: uttarPradeshConfig.mapGeoJson,
+      },
+    ])
+    await replace('districts', districts)
+    await replace('assemblies', assemblies)
+    await replace('election-history', history)
+    await payload.db.commitTransaction(transactionID)
+    console.log('committed')
+  } catch (err) {
+    await payload.db.rollbackTransaction(transactionID)
+    console.error('rolled back: nothing was changed')
+    throw err
+  }
 
   console.log('loaded with an incomplete candidate list:', partial)
   console.log('votes polled left empty (disputed):', blankedPolled)

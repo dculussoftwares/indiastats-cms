@@ -23,10 +23,10 @@ export function PluralityWinnersCard({
 
   // A plurality win = winner got < 50% of valid votes polled
   const pluralitySeats = constituencies.filter(
-    (c) => c.votesPolled > 0 && c.winner.votes / c.votesPolled < 0.5,
+    (c) => c.shareBase > 0 && c.winner.votes / c.shareBase < 0.5,
   )
   const majoritySeats = constituencies.filter(
-    (c) => c.votesPolled > 0 && c.winner.votes / c.votesPolled >= 0.5,
+    (c) => c.shareBase > 0 && c.winner.votes / c.shareBase >= 0.5,
   )
   const total = constituencies.length
   const pluralityCount = pluralitySeats.length
@@ -37,7 +37,7 @@ export function PluralityWinnersCard({
   for (const c of constituencies) {
     const p = c.winner.party
     if (!partyBreakdown[p]) partyBreakdown[p] = { plurality: 0, majority: 0 }
-    if (c.votesPolled > 0 && c.winner.votes / c.votesPolled < 0.5) {
+    if (c.shareBase > 0 && c.winner.votes / c.shareBase < 0.5) {
       partyBreakdown[p].plurality++
     } else {
       partyBreakdown[p].majority++
@@ -57,11 +57,11 @@ export function PluralityWinnersCard({
 
   // Most extreme plurality wins (winner had lowest vote share)
   const extremePlurality = [...pluralitySeats]
-    .sort((a, b) => a.winner.votes / a.votesPolled - b.winner.votes / b.votesPolled)
+    .sort((a, b) => a.winner.votes / a.shareBase - b.winner.votes / b.shareBase)
     .slice(0, 10)
     .map((c) => ({
       ...c,
-      winnerVotePct: Math.round((c.winner.votes / c.votesPolled) * 1000) / 10,
+      winnerVotePct: Math.round((c.winner.votes / c.shareBase) * 1000) / 10,
     }))
 
   return (

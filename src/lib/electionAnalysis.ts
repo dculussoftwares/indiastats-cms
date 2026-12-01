@@ -1,6 +1,6 @@
 import { getPayload } from 'payload'
 import { getStateByCode } from '@/config/states'
-import { knownCount, seatElectors } from '@/lib/turnout'
+import { knownCount, seatElectors, turnoutUsable } from '@/lib/turnout'
 import { isNota } from '@/components/VoteTransferChart/layout'
 import config from '@payload-config'
 
@@ -31,7 +31,7 @@ export interface SeatFlip {
     winner: { name: string; party: string; votes: number }
     margin: number
     marginPct: number
-    turnoutPct: number
+    turnoutPct: number | null
   }[]
 }
 
@@ -46,8 +46,11 @@ export interface ConstituencyResult {
   margin: number
   marginPct: number
   totalElectors: number
-  votesPolled: number
-  turnoutPct: number
+  /** null when the report gives no reliable figure */
+  votesPolled: number | null
+  /** base for vote percentages: votes polled, or the votes counted when that is unknown */
+  shareBase: number
+  turnoutPct: number | null
   numCandidates: number
 }
 
@@ -127,7 +130,8 @@ export interface ElectionAnalysisResponse {
     votesPolled: number
     turnoutElectors: number
     turnoutSeats: number
-    turnoutPct: number
+    /** null when no seat has both electors and votes polled */
+    turnoutPct: number | null
     prevTurnoutPct: number | null
     turnoutDelta: number | null
     totalSeats: number
@@ -257,16 +261,16 @@ export async function computeElectionAnalysis(
 
   for (const [assemblyId, records] of Object.entries(byAssembly)) {
     const sorted = [...records].sort((a, b) => (b.candidateVotes ?? 0) - (a.candidateVotes ?? 0))
-    const winner = sorted[0]
-    const runner = sorted[1]
+    // NOTA is not a candidate: it cannot win, come second, lose a deposit or take a place
+    const contestants = sorted.filter((r) => !isNota(r.candidateParty ?? ''))
+    const winner = contestants[0]
+    const runner = contestants[1]
     if (!winner) continue
 
     const margin = runner ? (winner.candidateVotes ?? 0) - (runner.candidateVotes ?? 0) : 0
     const knownPolled = knownCount(winner.votesPolled)
     // base for vote percentages: votes polled, or the votes counted when that is unknown
     const polled: number = knownPolled ?? sorted.reduce((s, r) => s + (r.candidateVotes ?? 0), 0)
-    // NOTA is not a candidate: it cannot lose a deposit or take a place
-    const contestants = sorted.filter((r) => !isNota(r.candidateParty ?? ''))
     const assemblyInfo = assemblyLookup[assemblyId]
     const districtId = assemblyInfo?.districtId ?? ''
     const districtSlug = districtLookup[districtId]?.slug ?? districtId
@@ -279,11 +283,13 @@ export async function computeElectionAnalysis(
       }) ?? 0
     const marginPct = polled > 0 ? Math.round((margin / polled) * 1000) / 10 : 0
     const turnoutPct =
-      electors > 0 && knownPolled ? Math.round((knownPolled / electors) * 1000) / 10 : 0
+      turnoutUsable(electors, knownPolled)
+        ? Math.round((knownPolled! / electors) * 1000) / 10
+        : null
 
     totalElectors += electors
-    if (electors > 0 && knownPolled) {
-      totalVotesPolled += knownPolled
+    if (turnoutUsable(electors, knownPolled)) {
+      totalVotesPolled += knownPolled!
       turnoutElectors += electors
       turnoutSeats += 1
     }
@@ -375,14 +381,15 @@ export async function computeElectionAnalysis(
       margin,
       marginPct,
       totalElectors: electors,
-      votesPolled: polled,
+      votesPolled: knownPolled,
+      shareBase: polled,
       turnoutPct,
       numCandidates: contestants.length,
     })
   }
 
   const overallTurnoutPct =
-    turnoutElectors > 0 ? Math.round((totalVotesPolled / turnoutElectors) * 1000) / 10 : 0
+    turnoutElectors > 0 ? Math.round((totalVotesPolled / turnoutElectors) * 1000) / 10 : null
 
   const prevYear = stateYears.filter((y) => y < year).sort((a, b) => b - a)[0] ?? null
 
@@ -530,9 +537,9 @@ export async function computeElectionAnalysis(
       stateCode,
     })
     const pol = knownCount(first?.votesPolled)
-    if (el && pol) {
-      prevElectors += el
-      prevPolled += pol
+    if (turnoutUsable(el, pol)) {
+      prevElectors += el!
+      prevPolled += pol!
     }
   }
   const prevTurnoutPct =
@@ -544,7 +551,8 @@ export async function computeElectionAnalysis(
     const sorted = [...(recs as any[])].sort(
       (a, b) => (b.candidateVotes ?? 0) - (a.candidateVotes ?? 0),
     )
-    if (sorted[0]) prevWinners[aId] = sorted[0].candidateParty ?? ''
+    const prevWinner = sorted.find((r) => !isNota(r.candidateParty ?? ''))
+    if (prevWinner) prevWinners[aId] = prevWinner.candidateParty ?? ''
   }
   const flipCount: Record<string, number> = {}
   const flipAssemblies: Record<string, SeatFlip['assemblies']> = {}
@@ -724,7 +732,9 @@ export async function computeElectionAnalysis(
       turnoutPct: overallTurnoutPct,
       prevTurnoutPct,
       turnoutDelta:
-        prevTurnoutPct != null ? Math.round((overallTurnoutPct - prevTurnoutPct) * 10) / 10 : null,
+        prevTurnoutPct != null && overallTurnoutPct != null
+          ? Math.round((overallTurnoutPct - prevTurnoutPct) * 10) / 10
+          : null,
       totalSeats: constituencies.length,
       majorityMark: Math.floor(constituencies.length / 2) + 1,
       closestMargin: closest?.margin ?? 0,

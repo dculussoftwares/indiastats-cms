@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { knownCount, seatElectors } from '@/lib/turnout'
+import { knownCount, seatElectors, turnoutUsable } from '@/lib/turnout'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
@@ -233,8 +233,8 @@ async function buildElectionDataTable(
 
         // Calculate poll percent
         let pollPercent: number | null = null
-        if (totalElectors && totalVotes) {
-            pollPercent = Math.round((totalVotes / totalElectors) * 1000) / 10
+        if (turnoutUsable(totalElectors, totalVotes)) {
+            pollPercent = Math.round((totalVotes! / totalElectors!) * 1000) / 10
         }
 
         // Create candidates array with rank

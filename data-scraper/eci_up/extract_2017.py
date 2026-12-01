@@ -215,6 +215,8 @@ def main(in_dir, out_dir):
         check(not dupes, no, "possible_duplicate_candidate", str(dupes))
 
         first, second = ordered[0], ordered[1]
+        if no not in winners and no in summaries:
+            warnings.append((no, "no_winners_list_entry", "winner not checked against the winners list"))
         if no in winners:
             name, party = winners[no]
             check(party == first["party"], no, "winners_list_party", f"{party} vs {first['party']}")
@@ -367,6 +369,7 @@ def main(in_dir, out_dir):
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
     seats = {c["ac_no"]: c for c in constituencies}
+    detail_sha = sha(files["detail"])  # hashed once, not once per candidate row
     base = dict(state_code="UP", election_year=YEAR)
     write(f"results_{YEAR}.csv",
           ["state_code", "election_year", "ac_no", "ac_name", "reservation", "rank", "candidate_name", "sex", "age",
@@ -374,7 +377,7 @@ def main(in_dir, out_dir):
            "check_status", "source_file", "source_row", "source_sha256"],
           [{**base, **r, "ac_name": seats[r["ac_no"]]["ac_name"], "reservation": seats[r["ac_no"]]["reservation"],
             "check_status": status(r["ac_no"]), "source_file": files["detail"].name,
-            "source_sha256": sha(files["detail"])} for r in results])
+            "source_sha256": detail_sha} for r in results])
     write(f"constituencies_{YEAR}.csv",
           ["state_code", "election_year", "ac_no", "ac_name", "reservation", "reservation_source", "electors_male",
            "electors_female", "electors_other", "electors_total", "voters_evm_male", "voters_evm_female",

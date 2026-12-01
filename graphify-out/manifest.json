@@ -996,9 +996,9 @@
     "semantic_hash": ""
   },
   "src/app/api/election-data-table/route.ts": {
-    "mtime": 1796145083.1900475,
-    "seen": 1796145296.024107,
-    "ast_hash": "81398f6fe29b13fd0f602fbd775d3bf3",
+    "mtime": 1796146651.2025921,
+    "seen": 1796146712.113705,
+    "ast_hash": "848d3a6588aebb5a373f3c33cb606bdb",
     "semantic_hash": ""
   },
   "src/app/api/election-insights/route.ts": {
@@ -1494,10 +1494,10 @@
     "semantic_hash": "3161a58ec98ff346cf30f67ed3c59f17"
   },
   "src/components/ConstituencyLeaderboard/index.tsx": {
-    "mtime": 1787068017.5502799,
-    "seen": 1796027329.821045,
-    "ast_hash": "afc1abfb5f15fd535d220dbdd06d2b2e",
-    "semantic_hash": "afc1abfb5f15fd535d220dbdd06d2b2e"
+    "mtime": 1796146382.8198767,
+    "seen": 1796146712.114867,
+    "ast_hash": "0440f44145efc7d92c968854de4b693e",
+    "semantic_hash": ""
   },
   "src/components/DistrictDetailsCard/index.tsx": {
     "mtime": 1784834925.2541406,
@@ -2004,9 +2004,9 @@
     "semantic_hash": "9ca481459d01f8947d1e75122e63db65"
   },
   "src/lib/electionAnalysis.ts": {
-    "mtime": 1796145083.1943078,
-    "seen": 1796145296.0261729,
-    "ast_hash": "5de46b3d73c44d3e4d2ed3aabb4c44eb",
+    "mtime": 1796146651.2024314,
+    "seen": 1796146712.1160982,
+    "ast_hash": "067c3b0b3630b3481778d738385f996e",
     "semantic_hash": ""
   },
   "src/lib/electionPredictions.ts": {
@@ -2484,45 +2484,45 @@
     "semantic_hash": ""
   },
   "data-scraper/eci_up/check_form20.py": {
-    "mtime": 1796144250.592923,
-    "seen": 1796145296.022316,
-    "ast_hash": "517241ddf044d58f290287371c69256d",
+    "mtime": 1796146489.3838234,
+    "seen": 1796146712.110929,
+    "ast_hash": "9dd6b5c29311a6ff4387effc45b6e87b",
     "semantic_hash": ""
   },
   "data-scraper/eci_up/extract_2002.py": {
-    "mtime": 1796143009.3077357,
-    "seen": 1796145296.0223172,
-    "ast_hash": "4f7fc638ad7de7ed877cd4f1ef1c519b",
+    "mtime": 1796146368.3572826,
+    "seen": 1796146712.11093,
+    "ast_hash": "a4187cd62871748a30af9bf8dac1e6ed",
     "semantic_hash": ""
   },
   "data-scraper/eci_up/extract_2007.py": {
-    "mtime": 1796144883.1866667,
-    "seen": 1796145296.0223181,
-    "ast_hash": "febbd94ee058087fcea8157cdd56f732",
+    "mtime": 1796146489.383573,
+    "seen": 1796146712.110931,
+    "ast_hash": "7224f8226e1358a3d5df7305b17e1765",
     "semantic_hash": ""
   },
   "data-scraper/eci_up/extract_2012.py": {
-    "mtime": 1796140442.5193174,
-    "seen": 1796145296.0223181,
-    "ast_hash": "8c436f769e1ca8b5e89ddc1c0ba40217",
+    "mtime": 1796146489.3834128,
+    "seen": 1796146712.1109319,
+    "ast_hash": "d577c304d447323c16d6a55d1178bece",
     "semantic_hash": ""
   },
   "data-scraper/eci_up/extract_2017.py": {
-    "mtime": 1796142499.0600176,
-    "seen": 1796145296.022319,
-    "ast_hash": "7e066632153f534cdaaf3e6744514201",
+    "mtime": 1796146368.3576436,
+    "seen": 1796146712.1109319,
+    "ast_hash": "1861f75acf87bacdb2bf2d8700860972",
     "semantic_hash": ""
   },
   "data-scraper/eci_up/extract_2022.py": {
-    "mtime": 1796141621.2518637,
-    "seen": 1796145296.022319,
-    "ast_hash": "9fde6e64cb22d488874a846cbe66c002",
+    "mtime": 1796146368.3574555,
+    "seen": 1796146712.110933,
+    "ast_hash": "47e3ed6d01654bed9a63e036f68449f0",
     "semantic_hash": ""
   },
   "scripts/load-up-test-db.mts": {
-    "mtime": 1796144956.5695267,
-    "seen": 1796145296.022681,
-    "ast_hash": "06ad2ac8d507dcf77ce756ca0f144d61",
+    "mtime": 1796146566.0545628,
+    "seen": 1796146712.111391,
+    "ast_hash": "8a553062a6cab242f04edd369347d2d4",
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/ClosestMarginByPartyCard.tsx": {
@@ -2550,9 +2550,9 @@
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/PluralityWinnersCard.tsx": {
-    "mtime": 1796053815.6716993,
-    "seen": 1796145296.023385,
-    "ast_hash": "af326b46bc70c1417adb0480b487beca",
+    "mtime": 1796146322.3541772,
+    "seen": 1796146712.112323,
+    "ast_hash": "952aa861aa984a43218bda31c0911137",
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/RunnerUpCard.tsx": {
@@ -2574,9 +2574,9 @@
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/VerdictHero.tsx": {
-    "mtime": 1796145083.1944995,
-    "seen": 1796145296.023387,
-    "ast_hash": "5aaed12718dbd714e9f2344dd28bf5e4",
+    "mtime": 1796146322.3543525,
+    "seen": 1796146712.112386,
+    "ast_hash": "c153e4153ff1e47b28d996077643f157",
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-analysis/[year]/cards/VoteToSeatChart.tsx": {
@@ -2760,9 +2760,9 @@
     "semantic_hash": ""
   },
   "src/lib/turnout.ts": {
-    "mtime": 1796145083.1454983,
-    "seen": 1796145296.026247,
-    "ast_hash": "3a9139be62fd71c07d46ab335f4f7de3",
+    "mtime": 1796146651.202249,
+    "seen": 1796146712.1161711,
+    "ast_hash": "45205c9e67d9854fea9a8c22aa0def70",
     "semantic_hash": ""
   },
   "src/utilities/apiCache.ts": {
