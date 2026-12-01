@@ -1,4 +1,5 @@
 import { getPayload } from 'payload'
+import { latestElectionYear } from '@/lib/turnout'
 import config from '@payload-config'
 import { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
@@ -94,10 +95,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = `${baseUrl}/${stateSlug}/assembly/${districtSlug}/${assemblySlug}`
 
   return {
-    title: `${cleanName} Assembly Election Result 2026 — Winner, MLA List & Vote Share`,
+    title: `${cleanName} Assembly Election Result ${latestElectionYear(stateCode)} — Winner, MLA List & Vote Share`,
     description:
       assemblyDoc.metaDescription ||
-      `${cleanName} assembly constituency, Tamil Nadu. 2026 election results, candidate vote shares, MLA history since 1977, booth data, and caste demographics.`,
+      `${cleanName} assembly constituency, ${stateName}. ${latestElectionYear(stateCode)} election results, candidate vote shares and election history.`,
     keywords: [
       `${cleanName} assembly`,
       `${cleanName} MLA`,

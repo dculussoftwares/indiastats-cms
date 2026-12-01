@@ -369,11 +369,14 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
         </section>
       )}
 
-      {/* Winning Histories since ADMK formed */}
+      {/* Winning histories */}
       {data.electionHistory.length > 0 && (
         <section className="mb-8">
           <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
-            {cleanAssemblyName}: Winning Histories since ADMK formed
+            {cleanAssemblyName}: Winning Histories{' '}
+            {state.code === 'TN'
+              ? 'since ADMK formed'
+              : `since ${Math.min(...data.electionHistory.map((e) => e.year))}`}
           </h2>
           <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {(showAllWinningHistories
@@ -536,9 +539,13 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
       {data.voters && data.lastElectionVoters && (
         <section className="mb-8">
           <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
-            Population Changes since 2019
+            Population Changes since {state.voterComparisonYears.previous}
           </h2>
-          <PopulationChangeCard voters={data.voters} lastElectionVoters={data.lastElectionVoters} />
+          <PopulationChangeCard
+            voters={data.voters}
+            lastElectionVoters={data.lastElectionVoters}
+            years={state.voterComparisonYears}
+          />
         </section>
       )}
 

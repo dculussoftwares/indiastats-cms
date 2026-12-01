@@ -82,6 +82,8 @@ interface DistrictData {
     trans: number
     total: number
   }
+  /** false when any seat lacks the earlier counts: the district total would be too low */
+  previousVotersComplete: boolean
   lastElectionVoters: {
     male: number
     female: number
@@ -444,12 +446,18 @@ export function DistrictPageClient({ data, stateSlug, stateName }: DistrictPageC
       ) : null}
 
       {/* Population Changes */}
-      <section className="mb-8">
-        <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
-          Population Changes since 2019
-        </h2>
-        <PopulationChangeCard voters={data.voters} lastElectionVoters={data.lastElectionVoters} />
-      </section>
+      {data.previousVotersComplete && (
+        <section className="mb-8">
+          <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
+            Population Changes since {state.voterComparisonYears.previous}
+          </h2>
+          <PopulationChangeCard
+            voters={data.voters}
+            lastElectionVoters={data.lastElectionVoters}
+            years={state.voterComparisonYears}
+          />
+        </section>
+      )}
 
       {/* Gender Chart */}
       <section className="mb-8">

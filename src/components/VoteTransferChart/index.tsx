@@ -22,7 +22,8 @@ interface TooltipState {
   y: number
   party: string
   votes: number
-  pct: number
+  /** null when votes polled is unknown */
+  pct: number | null
   color: string
   year: number
   prevVotes?: number
@@ -62,7 +63,7 @@ function AlluvialColumn({
         const tooltip = {
           party: node.party,
           votes: node.votes,
-          pct: polled > 0 ? (node.votes / polled) * 100 : 0,
+          pct: polled > 0 ? (node.votes / polled) * 100 : null,
           color: node.color,
           year,
         }
@@ -159,7 +160,7 @@ export function VoteTransferChart({ electionHistory }: VoteTransferChartProps) {
     return {
       party: r.party,
       votes: r.rVotes,
-      pct: (r.rVotes / (recent.votesPolled || 1)) * 100,
+      pct: recent.votesPolled > 0 ? (r.rVotes / recent.votesPolled) * 100 : null,
       color: r.color,
       year: recent.year,
       prevVotes: r.lVotes,
@@ -284,7 +285,7 @@ export function VoteTransferChart({ electionHistory }: VoteTransferChartProps) {
                   Votes: {tooltip.votes.toLocaleString()}
                 </text>
                 <text x={ttX + 10} y={ttY + 42} fontSize={9} fill="#374151" className="select-none">
-                  Vote share: {tooltip.pct.toFixed(1)}%
+                  Vote share: {tooltip.pct === null ? 'n/a' : `${tooltip.pct.toFixed(1)}%`}
                 </text>
                 {isRibbonTooltip && tooltip.prevVotes !== undefined && (
                   <>

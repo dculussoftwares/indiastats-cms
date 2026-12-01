@@ -254,9 +254,8 @@ export function SeatFlipSankey({ seatFlips, year, prevYear, stateSlug }: SeatFli
           onMouseEnter={() => setHovered(key)}
           onMouseLeave={() => setHovered(null)}
         >
-          <title>
-            {flip.from} → {flip.to}: {flip.count} seats
-          </title>
+          {/* a single string: React cannot hydrate a <title> made of several text parts */}
+          <title>{`${flip.from} → ${flip.to}: ${flip.count} seats`}</title>
         </path>
       )
     })

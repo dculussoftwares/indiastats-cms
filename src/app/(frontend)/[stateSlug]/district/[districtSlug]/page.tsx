@@ -294,6 +294,9 @@ async function _getDistrictData(stateCode: string, districtSlug: string) {
       trans: totalTrans,
       total: totalVoters,
     },
+    previousVotersComplete: assembliesResult.docs.every(
+      (a: any) => Number(a.lastElectionVoters?.total) > 0,
+    ),
     lastElectionVoters: {
       male: lastMale,
       female: lastFemale,

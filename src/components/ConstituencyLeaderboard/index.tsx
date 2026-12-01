@@ -39,10 +39,17 @@ export function ConstituencyLeaderboard({
         return arr.sort((a, b) => b.margin - a.margin).slice(0, 10)
       case 'closest':
         return arr.sort((a, b) => a.margin - b.margin).slice(0, 10)
+      // seats with unknown turnout are left out of both turnout rankings
       case 'highTurnout':
-        return arr.sort((a, b) => b.turnoutPct - a.turnoutPct).slice(0, 10)
+        return arr
+          .filter((c) => c.turnoutPct !== null)
+          .sort((a, b) => b.turnoutPct! - a.turnoutPct!)
+          .slice(0, 10)
       case 'lowTurnout':
-        return arr.sort((a, b) => a.turnoutPct - b.turnoutPct).slice(0, 10)
+        return arr
+          .filter((c) => c.turnoutPct !== null)
+          .sort((a, b) => a.turnoutPct! - b.turnoutPct!)
+          .slice(0, 10)
       case 'mostCandidates':
         return arr.sort((a, b) => b.numCandidates - a.numCandidates).slice(0, 10)
       default:
