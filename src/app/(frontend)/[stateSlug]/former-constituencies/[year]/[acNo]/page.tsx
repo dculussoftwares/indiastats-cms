@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getStateBySlug } from '@/config/states'
 import { getFormerSeat, INCOMPLETE_SEATS } from '@/lib/formerBoundary'
+import { getCurrentSeatLink } from '@/lib/currentSeatLink'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FormerSeatView } from '@/components/FormerSeat/FormerSeatView'
 
 export const revalidate = 86400
 export const dynamicParams = true
@@ -36,86 +37,49 @@ export default async function FormerSeatPage({ params }: Props) {
   const found = resolve(stateSlug, year, acNo)
   if (!found) notFound()
   const { state, y, no } = found
-  const seat = await getFormerSeat(state.code, y, no)
-  if (!seat) notFound()
-
-  // share of the votes counted for the listed candidates, always available; turnout only if known
-  const base = seat.votesPolled ?? seat.candidates.reduce((sum, c) => sum + c.votes, 0)
-  const shareLabel = seat.votesPolled ? 'Share of votes polled' : 'Share of listed votes'
+  // the requested year is required; a failure loading another year only drops that year
+  const settled = await Promise.allSettled(
+    (state.formerBoundaryYears ?? []).map(async (yr) => ({ year: yr, seat: await getFormerSeat(state.code, yr, no) })),
+  )
+  const results = settled.flatMap((r, i) => {
+    if (r.status === 'fulfilled') return [r.value]
+    const yr = (state.formerBoundaryYears ?? [])[i]
+    if (yr === y) throw r.reason
+    console.error(`former seat ${state.code} ${yr} #${no}: could not load`, r.reason)
+    return []
+  })
+  const years = results.flatMap((r) =>
+    r.seat ? [{ year: r.year, seat: r.seat, incompleteNote: INCOMPLETE_SEATS[`${state.code}-${r.year}-${no}`] }] : [],
+  )
+  // the URL year must itself have data for this seat
+  if (!years.some((r) => r.year === y)) notFound()
+  const seatName = years.find((r) => r.year === y)!.seat.name
+  // optional link: if the lookup fails the results still render without it
+  const currentSeatLink = await getCurrentSeatLink(stateSlug, state.code, no).catch((err) => {
+    console.error(`former seat ${state.code} #${no}: current seat link lookup failed`, err)
+    return null
+  })
 
   return (
-    <div className="container py-6">
-      <Breadcrumbs
-        items={[
-          { name: state.name, url: `/${stateSlug}/dashboard` },
-          { name: `${y} constituencies`, url: `/${stateSlug}/former-constituencies/${y}` },
-          { name: seat.name, url: `/${stateSlug}/former-constituencies/${y}/${no}` },
-        ]}
-      />
-      <h1 className="text-2xl font-bold border-l-4 border-red-600 pl-3 mt-3">
-        {seat.name} ({y}) <span className="text-muted-foreground text-lg">seat no. {no}</span>
-      </h1>
-      <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
-        This is the {seat.name} seat as drawn before the 2008 delimitation. It is not the same area as any constituency of
-        the same number today.{' '}
-        <Link className="text-red-700 hover:underline" href={`/${stateSlug}/former-constituencies/${y}`}>
-          See all {y} seats
-        </Link>
-        .
-      </p>
-
-      {INCOMPLETE_SEATS[`${state.code}-${y}-${no}`] && (
-        <p className="text-sm border border-amber-300 bg-amber-50 text-amber-900 rounded p-3 my-4">
-          {INCOMPLETE_SEATS[`${state.code}-${y}-${no}`]}
-        </p>
-      )}
-
-      <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 text-sm">
-        <div className="border border-border rounded p-3">
-          <dt className="text-xs uppercase tracking-wide text-muted-foreground">Winner</dt>
-          <dd className="font-semibold">{seat.winner ? `${seat.winner.name} (${seat.winner.party})` : '–'}</dd>
-        </div>
-        <div className="border border-border rounded p-3">
-          <dt className="text-xs uppercase tracking-wide text-muted-foreground">Electors</dt>
-          <dd className="font-semibold tabular-nums">{seat.electors ? seat.electors.toLocaleString('en-IN') : 'not available'}</dd>
-        </div>
-        <div className="border border-border rounded p-3">
-          <dt className="text-xs uppercase tracking-wide text-muted-foreground">Votes polled</dt>
-          <dd className="font-semibold tabular-nums">{seat.votesPolled ? seat.votesPolled.toLocaleString('en-IN') : 'not available'}</dd>
-        </div>
-        <div className="border border-border rounded p-3">
-          <dt className="text-xs uppercase tracking-wide text-muted-foreground">Turnout</dt>
-          <dd className="font-semibold tabular-nums">
-            {seat.electors && seat.votesPolled ? `${((seat.votesPolled / seat.electors) * 100).toFixed(1)}%` : 'not available'}
-          </dd>
-        </div>
-      </dl>
-
-      <div className="overflow-x-auto border border-border rounded">
-        <table className="w-full text-sm">
-          <thead className="bg-muted/50 text-xs uppercase tracking-wide text-left">
-            <tr>
-              <th className="p-2 w-10">#</th>
-              <th className="p-2">Candidate</th>
-              <th className="p-2">Party</th>
-              <th className="p-2 text-right">Votes</th>
-              <th className="p-2 text-right">{shareLabel}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {seat.candidates.map((c, i) => (
-              <tr key={`${c.name}-${i}`} className="border-t border-border">
-                <td className="p-2 text-muted-foreground">{i + 1}</td>
-                <td className="p-2">{c.name}</td>
-                <td className="p-2">{c.party}</td>
-                <td className="p-2 text-right tabular-nums">{c.votes.toLocaleString('en-IN')}</td>
-                <td className="p-2 text-right tabular-nums">{base > 0 ? `${((c.votes / base) * 100).toFixed(1)}%` : '–'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <>
+      <div className="container pt-6">
+        <Breadcrumbs
+          items={[
+            { name: state.name, url: `/${stateSlug}/dashboard` },
+            { name: `${y} constituencies`, url: `/${stateSlug}/former-constituencies/${y}` },
+            { name: seatName, url: `/${stateSlug}/former-constituencies/${y}/${no}` },
+          ]}
+        />
       </div>
-      <p className="text-xs text-muted-foreground mt-3">Source: Election Commission of India statistical report.</p>
-    </div>
+      <FormerSeatView
+        stateSlug={stateSlug}
+        stateCode={state.code}
+        stateName={state.name}
+        acNo={no}
+        selectedYear={y}
+        years={years}
+        currentSeatLink={currentSeatLink ?? undefined}
+      />
+    </>
   )
 }

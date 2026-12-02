@@ -1,0 +1,2608 @@
+{
+  "stateCode": "UP",
+  "generatedFrom": "constituencies_2002/2007/2012.csv",
+  "note": "Earlier seats (2002/2007, pre-2008 delimitation) matched to current seats by name only. A same-name seat is NOT the same area; present it as 'earlier seat with the same name'. 2002 and 2007 share one old seat numbering. 'uncertain' entries are not used as matches.",
+  "matches": [
+    {
+      "currentAssemblyId": "up-ac002",
+      "currentNo": 2,
+      "currentName": "Nakur",
+      "formerSeatNo": 397,
+      "formerName": "NAKUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac004",
+      "currentNo": 4,
+      "currentName": "Saharanpur",
+      "formerSeatNo": 402,
+      "formerName": "SAHARANPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac005",
+      "currentNo": 5,
+      "currentName": "Deoband",
+      "formerSeatNo": 400,
+      "formerName": "DEOBAND",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac008",
+      "currentNo": 8,
+      "currentName": "Kairana",
+      "formerSeatNo": 395,
+      "formerName": "KAIRANA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac009",
+      "currentNo": 9,
+      "currentName": "Thana Bhawan",
+      "formerSeatNo": 396,
+      "formerName": "THANA BHAWAN",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac012",
+      "currentNo": 12,
+      "currentName": "Charthawal",
+      "formerSeatNo": 393,
+      "formerName": "CHARTHAWAL",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac014",
+      "currentNo": 14,
+      "currentName": "Muzaffar Nagar",
+      "formerSeatNo": 392,
+      "formerName": "MUZAFFARNAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac015",
+      "currentNo": 15,
+      "currentName": "Khatauli",
+      "formerSeatNo": 389,
+      "formerName": "KHATAULI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac017",
+      "currentNo": 17,
+      "currentName": "Najibabad",
+      "formerSeatNo": 5,
+      "formerName": "NAZIBABAD",
+      "match": "spelling",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN",
+      "reviewed": "2007 winner (Sheesh Ram, BSP)"
+    },
+    {
+      "currentAssemblyId": "up-ac018",
+      "currentNo": 18,
+      "currentName": "Nagina",
+      "formerSeatNo": 4,
+      "formerName": "NAGINA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac020",
+      "currentNo": 20,
+      "currentName": "Dhampur",
+      "formerSeatNo": 2,
+      "formerName": "DHAMPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac022",
+      "currentNo": 22,
+      "currentName": "Bijnor",
+      "formerSeatNo": 6,
+      "formerName": "BIJNOR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac023",
+      "currentNo": 23,
+      "currentName": "Chandpur",
+      "formerSeatNo": 7,
+      "formerName": "CHANDPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac025",
+      "currentNo": 25,
+      "currentName": "Kanth",
+      "formerSeatNo": 8,
+      "formerName": "KANTH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac026",
+      "currentNo": 26,
+      "currentName": "Thakurdwara",
+      "formerSeatNo": 19,
+      "formerName": "THAKURDWARA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac027",
+      "currentNo": 27,
+      "currentName": "Moradabad Rural",
+      "formerSeatNo": 18,
+      "formerName": "MORADABAD RURAL",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac029",
+      "currentNo": 29,
+      "currentName": "Kundarki",
+      "formerSeatNo": 15,
+      "formerName": "KUNDERKI",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners"
+    },
+    {
+      "currentAssemblyId": "up-ac031",
+      "currentNo": 31,
+      "currentName": "Chandausi",
+      "formerSeatNo": 14,
+      "formerName": "CHANDAUSI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac033",
+      "currentNo": 33,
+      "currentName": "Sambhal",
+      "formerSeatNo": 12,
+      "formerName": "SAMBHAL",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac036",
+      "currentNo": 36,
+      "currentName": "Bilaspur",
+      "formerSeatNo": 22,
+      "formerName": "BILASPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac037",
+      "currentNo": 37,
+      "currentName": "Rampur",
+      "formerSeatNo": 21,
+      "formerName": "RAMPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac041",
+      "currentNo": 41,
+      "currentName": "Amroha",
+      "formerSeatNo": 9,
+      "formerName": "AMROHA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac042",
+      "currentNo": 42,
+      "currentName": "Hasanpur",
+      "formerSeatNo": 10,
+      "formerName": "HASANPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac043",
+      "currentNo": 43,
+      "currentName": "Siwalkhas",
+      "formerSeatNo": 383,
+      "formerName": "SIWALKHAS",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac044",
+      "currentNo": 44,
+      "currentName": "Sardhana",
+      "formerSeatNo": 379,
+      "formerName": "SARDHANA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac045",
+      "currentNo": 45,
+      "currentName": "Hastinapur",
+      "formerSeatNo": 378,
+      "formerName": "HASTINAPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac046",
+      "currentNo": 46,
+      "currentName": "Kithore",
+      "formerSeatNo": 377,
+      "formerName": "KITHORE",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac047",
+      "currentNo": 47,
+      "currentName": "Meerut Cantt.",
+      "formerSeatNo": 380,
+      "formerName": "MEERUT CANTONMENT",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac048",
+      "currentNo": 48,
+      "currentName": "Meerut",
+      "formerSeatNo": 381,
+      "formerName": "MEERUT",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac050",
+      "currentNo": 50,
+      "currentName": "Chhaprauli",
+      "formerSeatNo": 387,
+      "formerName": "CHAPRAULI",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac052",
+      "currentNo": 52,
+      "currentName": "Baghpat",
+      "formerSeatNo": 385,
+      "formerName": "BAGHPAT",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac054",
+      "currentNo": 54,
+      "currentName": "Muradnagar",
+      "formerSeatNo": 373,
+      "formerName": "MURADNAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac056",
+      "currentNo": 56,
+      "currentName": "Ghaziabad",
+      "formerSeatNo": 372,
+      "formerName": "GHAZIABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac057",
+      "currentNo": 57,
+      "currentName": "Modi Nagar",
+      "formerSeatNo": 374,
+      "formerName": "MODINAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac059",
+      "currentNo": 59,
+      "currentName": "Hapur",
+      "formerSeatNo": 375,
+      "formerName": "HAPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac060",
+      "currentNo": 60,
+      "currentName": "Garhmukteshwar",
+      "formerSeatNo": 376,
+      "formerName": "GARHMUKTESHWAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac062",
+      "currentNo": 62,
+      "currentName": "Dadri",
+      "formerSeatNo": 371,
+      "formerName": "DADRI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac063",
+      "currentNo": 63,
+      "currentName": "Jewar",
+      "formerSeatNo": 362,
+      "formerName": "JEWAR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac064",
+      "currentNo": 64,
+      "currentName": "Sikandrabad",
+      "formerSeatNo": 370,
+      "formerName": "SIKANDRABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac065",
+      "currentNo": 65,
+      "currentName": "Bulandshahr",
+      "formerSeatNo": 368,
+      "formerName": "BULANDSHAHR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac066",
+      "currentNo": 66,
+      "currentName": "Syana",
+      "formerSeatNo": 366,
+      "formerName": "SIANA",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac067",
+      "currentNo": 67,
+      "currentName": "Anupshahr",
+      "formerSeatNo": 365,
+      "formerName": "ANUPSHAHR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac068",
+      "currentNo": 68,
+      "currentName": "Debai",
+      "formerSeatNo": 364,
+      "formerName": "DEBAI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac069",
+      "currentNo": 69,
+      "currentName": "Shikarpur",
+      "formerSeatNo": 369,
+      "formerName": "SHIKARPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac070",
+      "currentNo": 70,
+      "currentName": "Khurja",
+      "formerSeatNo": 363,
+      "formerName": "KHURJA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac071",
+      "currentNo": 71,
+      "currentName": "Khair",
+      "formerSeatNo": 361,
+      "formerName": "KHAIR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac072",
+      "currentNo": 72,
+      "currentName": "Barauli",
+      "formerSeatNo": 360,
+      "formerName": "BARAULI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac073",
+      "currentNo": 73,
+      "currentName": "Atrauli",
+      "formerSeatNo": 356,
+      "formerName": "ATRAULI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac075",
+      "currentNo": 75,
+      "currentName": "Koil",
+      "formerSeatNo": 358,
+      "formerName": "KOIL",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac076",
+      "currentNo": 76,
+      "currentName": "Aligarh",
+      "formerSeatNo": 357,
+      "formerName": "ALIGARH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac077",
+      "currentNo": 77,
+      "currentName": "Iglas",
+      "formerSeatNo": 359,
+      "formerName": "IGLAS",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac078",
+      "currentNo": 78,
+      "currentName": "Hathras",
+      "formerSeatNo": 352,
+      "formerName": "HATHRAS",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac079",
+      "currentNo": 79,
+      "currentName": "Sadabad",
+      "formerSeatNo": 351,
+      "formerName": "SADABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac080",
+      "currentNo": 80,
+      "currentName": "Sikandra Rao",
+      "formerSeatNo": 354,
+      "formerName": "SIKANDARA RAO",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners"
+    },
+    {
+      "currentAssemblyId": "up-ac081",
+      "currentNo": 81,
+      "currentName": "Chhata",
+      "formerSeatNo": 348,
+      "formerName": "CHHATA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac083",
+      "currentNo": 83,
+      "currentName": "Goverdhan",
+      "formerSeatNo": 346,
+      "formerName": "GOVERDHAN",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac084",
+      "currentNo": 84,
+      "currentName": "Mathura",
+      "formerSeatNo": 347,
+      "formerName": "MATHURA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac086",
+      "currentNo": 86,
+      "currentName": "Etmadpur",
+      "formerSeatNo": 339,
+      "formerName": "ETMADPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac087",
+      "currentNo": 87,
+      "currentName": "Agra Cantt.",
+      "formerSeatNo": 341,
+      "formerName": "AGRA CANTONMENT",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac091",
+      "currentNo": 91,
+      "currentName": "Fatehpur Sikri",
+      "formerSeatNo": 345,
+      "formerName": "FATEHPUR SIKRI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac092",
+      "currentNo": 92,
+      "currentName": "Kheragarh",
+      "formerSeatNo": 344,
+      "formerName": "KHERAGARH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac093",
+      "currentNo": 93,
+      "currentName": "Fatehabad",
+      "formerSeatNo": 337,
+      "formerName": "FATEHABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac094",
+      "currentNo": 94,
+      "currentName": "Bah",
+      "formerSeatNo": 336,
+      "formerName": "BAH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac095",
+      "currentNo": 95,
+      "currentName": "Tundla",
+      "formerSeatNo": 338,
+      "formerName": "TUNDLA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac096",
+      "currentNo": 96,
+      "currentName": "Jasrana",
+      "formerSeatNo": 324,
+      "formerName": "JASRANA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac097",
+      "currentNo": 97,
+      "currentName": "Firozabad",
+      "formerSeatNo": 335,
+      "formerName": "FIROZABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac098",
+      "currentNo": 98,
+      "currentName": "Shikohabad",
+      "formerSeatNo": 323,
+      "formerName": "SHIKOHABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac100",
+      "currentNo": 100,
+      "currentName": "Kasganj",
+      "formerSeatNo": 331,
+      "formerName": "KASGANJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac102",
+      "currentNo": 102,
+      "currentName": "Patiyali",
+      "formerSeatNo": 328,
+      "formerName": "PATIALI",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac103",
+      "currentNo": 103,
+      "currentName": "Aliganj",
+      "formerSeatNo": 327,
+      "formerName": "ALIGANJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac104",
+      "currentNo": 104,
+      "currentName": "Etah",
+      "formerSeatNo": 332,
+      "formerName": "ETAH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac106",
+      "currentNo": 106,
+      "currentName": "Jalesar",
+      "formerSeatNo": 334,
+      "formerName": "JALESAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac107",
+      "currentNo": 107,
+      "currentName": "Mainpuri",
+      "formerSeatNo": 326,
+      "formerName": "MAINPURI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac108",
+      "currentNo": 108,
+      "currentName": "Bhongaon",
+      "formerSeatNo": 320,
+      "formerName": "BHONGAON",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac109",
+      "currentNo": 109,
+      "currentName": "Kishani",
+      "formerSeatNo": 321,
+      "formerName": "KISHNI",
+      "match": "spelling",
+      "reviewed": "2002 winner (Sandhya Katheriya)"
+    },
+    {
+      "currentAssemblyId": "up-ac110",
+      "currentNo": 110,
+      "currentName": "Karhal",
+      "formerSeatNo": 322,
+      "formerName": "KARHAL",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac111",
+      "currentNo": 111,
+      "currentName": "Gunnaur",
+      "formerSeatNo": 25,
+      "formerName": "GUNNAUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac112",
+      "currentNo": 112,
+      "currentName": "Bisauli",
+      "formerSeatNo": 24,
+      "formerName": "BISAULI",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac113",
+      "currentNo": 113,
+      "currentName": "Sahaswan",
+      "formerSeatNo": 26,
+      "formerName": "SAHASWAN",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac114",
+      "currentNo": 114,
+      "currentName": "Bilsi",
+      "formerSeatNo": 27,
+      "formerName": "BILSI",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac117",
+      "currentNo": 117,
+      "currentName": "Dataganj",
+      "formerSeatNo": 31,
+      "formerName": "DATAGANJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac118",
+      "currentNo": 118,
+      "currentName": "Baheri",
+      "formerSeatNo": 40,
+      "formerName": "BAHERI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac120",
+      "currentNo": 120,
+      "currentName": "Bhojipura",
+      "formerSeatNo": 38,
+      "formerName": "BHOJIPURA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac121",
+      "currentNo": 121,
+      "currentName": "Nawabganj",
+      "formerSeatNo": 37,
+      "formerName": "NAWABGANJ",
+      "match": "exact",
+      "reviewed": "2002 and 2007 winners (Bareilly); old 127 is Barabanki and old 258 Allahabad"
+    },
+    {
+      "currentAssemblyId": "up-ac122",
+      "currentNo": 122,
+      "currentName": "Faridpur",
+      "formerSeatNo": 34,
+      "formerName": "FARIDPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac125",
+      "currentNo": 125,
+      "currentName": "Bareilly Cantt.",
+      "formerSeatNo": 35,
+      "formerName": "BAREILLY CANTONMENT",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac126",
+      "currentNo": 126,
+      "currentName": "Aonla",
+      "formerSeatNo": 32,
+      "formerName": "AONLA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac127",
+      "currentNo": 127,
+      "currentName": "Pilibhit",
+      "formerSeatNo": 41,
+      "formerName": "PILIBHIT",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac128",
+      "currentNo": 128,
+      "currentName": "Barkhera",
+      "formerSeatNo": 42,
+      "formerName": "BARKHERA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac129",
+      "currentNo": 129,
+      "currentName": "Puranpur",
+      "formerSeatNo": 44,
+      "formerName": "PURANPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac130",
+      "currentNo": 130,
+      "currentName": "Bisalpur",
+      "formerSeatNo": 43,
+      "formerName": "BISALPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac132",
+      "currentNo": 132,
+      "currentName": "Jalalabad",
+      "formerSeatNo": 48,
+      "formerName": "JALALABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac133",
+      "currentNo": 133,
+      "currentName": "Tilhar",
+      "formerSeatNo": 47,
+      "formerName": "TILHAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac134",
+      "currentNo": 134,
+      "currentName": "Powayan",
+      "formerSeatNo": 45,
+      "formerName": "POWAYAN",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac135",
+      "currentNo": 135,
+      "currentName": "Shahjahanpur",
+      "formerSeatNo": 50,
+      "formerName": "SHAHJAHANPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac136",
+      "currentNo": 136,
+      "currentName": "Dadraul",
+      "formerSeatNo": 49,
+      "formerName": "DADRAUL",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac138",
+      "currentNo": 138,
+      "currentName": "Nighasan",
+      "formerSeatNo": 56,
+      "formerName": "NIGHASAN",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac140",
+      "currentNo": 140,
+      "currentName": "Sri Nagar",
+      "formerSeatNo": 55,
+      "formerName": "SRINAGAR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac142",
+      "currentNo": 142,
+      "currentName": "Lakhimpur",
+      "formerSeatNo": 54,
+      "formerName": "LAKHIMPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac144",
+      "currentNo": 144,
+      "currentName": "Mohammdi",
+      "formerSeatNo": 51,
+      "formerName": "MOHAMDI",
+      "match": "spelling",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac146",
+      "currentNo": 146,
+      "currentName": "Sitapur",
+      "formerSeatNo": 63,
+      "formerName": "SITAPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac147",
+      "currentNo": 147,
+      "currentName": "Hargaon",
+      "formerSeatNo": 64,
+      "formerName": "HARGAON",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac148",
+      "currentNo": 148,
+      "currentName": "Laharpur",
+      "formerSeatNo": 62,
+      "formerName": "LAHARPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac149",
+      "currentNo": 149,
+      "currentName": "Biswan",
+      "formerSeatNo": 59,
+      "formerName": "BISWAN",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac151",
+      "currentNo": 151,
+      "currentName": "Mahmoodabad",
+      "formerSeatNo": 60,
+      "formerName": "MAHMUDABAD",
+      "match": "spelling",
+      "reviewed": "2002 winner (Narendra Singh Verma, BJP)"
+    },
+    {
+      "currentAssemblyId": "up-ac152",
+      "currentNo": 152,
+      "currentName": "Sidhauli",
+      "formerSeatNo": 61,
+      "formerName": "SIDHAULI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac153",
+      "currentNo": 153,
+      "currentName": "Misrikh",
+      "formerSeatNo": 65,
+      "formerName": "MISRIKH",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac156",
+      "currentNo": 156,
+      "currentName": "Hardoi",
+      "formerSeatNo": 70,
+      "formerName": "HARDOI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac161",
+      "currentNo": 161,
+      "currentName": "Sandila",
+      "formerSeatNo": 68,
+      "formerName": "SANDILA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac162",
+      "currentNo": 162,
+      "currentName": "Bangermau",
+      "formerSeatNo": 76,
+      "formerName": "BANGARMAU",
+      "match": "spelling",
+      "reviewed": "2007 winner (Kuldeep Singh Sengar, SP), Unnao"
+    },
+    {
+      "currentAssemblyId": "up-ac163",
+      "currentNo": 163,
+      "currentName": "Safipur",
+      "formerSeatNo": 77,
+      "formerName": "SAFIPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac165",
+      "currentNo": 165,
+      "currentName": "Unnao",
+      "formerSeatNo": 78,
+      "formerName": "UNNAO",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac166",
+      "currentNo": 166,
+      "currentName": "Bhagwantnagar",
+      "formerSeatNo": 80,
+      "formerName": "BHAGWANTNAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac167",
+      "currentNo": 167,
+      "currentName": "Purwa",
+      "formerSeatNo": 81,
+      "formerName": "PURWA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac168",
+      "currentNo": 168,
+      "currentName": "Malihabad",
+      "formerSeatNo": 83,
+      "formerName": "MALIHABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac170",
+      "currentNo": 170,
+      "currentName": "Sarojini Nagar",
+      "formerSeatNo": 89,
+      "formerName": "SAROJININAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac171",
+      "currentNo": 171,
+      "currentName": "Lucknow West",
+      "formerSeatNo": 86,
+      "formerName": "LUCKNOW WEST",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac173",
+      "currentNo": 173,
+      "currentName": "Lucknow East",
+      "formerSeatNo": 85,
+      "formerName": "LUCKNOW EAST",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac174",
+      "currentNo": 174,
+      "currentName": "Lucknow Central",
+      "formerSeatNo": 87,
+      "formerName": "LUCKNOW CENTRAL",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac175",
+      "currentNo": 175,
+      "currentName": "Lucknow Cantt.",
+      "formerSeatNo": 88,
+      "formerName": "LUCKNOW CANTONMENT",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac176",
+      "currentNo": 176,
+      "currentName": "Mohanlalganj",
+      "formerSeatNo": 90,
+      "formerName": "MOHANLALGANJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac177",
+      "currentNo": 177,
+      "currentName": "Bachhrawan",
+      "formerSeatNo": 91,
+      "formerName": "BACHHRAWAN",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac178",
+      "currentNo": 178,
+      "currentName": "Tiloi",
+      "formerSeatNo": 92,
+      "formerName": "TILOI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac180",
+      "currentNo": 180,
+      "currentName": "Rae Bareli",
+      "formerSeatNo": 93,
+      "formerName": "RAE BARELI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac181",
+      "currentNo": 181,
+      "currentName": "Salon",
+      "formerSeatNo": 97,
+      "formerName": "SALON",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac182",
+      "currentNo": 182,
+      "currentName": "Sareni",
+      "formerSeatNo": 95,
+      "formerName": "SARENI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac184",
+      "currentNo": 184,
+      "currentName": "Jagdishpur",
+      "formerSeatNo": 107,
+      "formerName": "JAGDISHPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac185",
+      "currentNo": 185,
+      "currentName": "Gauriganj",
+      "formerSeatNo": 106,
+      "formerName": "GAURIGANJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac186",
+      "currentNo": 186,
+      "currentName": "Amethi",
+      "formerSeatNo": 105,
+      "formerName": "AMETHI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac187",
+      "currentNo": 187,
+      "currentName": "Isauli",
+      "formerSeatNo": 108,
+      "formerName": "ISSAULI",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac188",
+      "currentNo": 188,
+      "currentName": "Sultanpur",
+      "formerSeatNo": 109,
+      "formerName": "SULTANPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac191",
+      "currentNo": 191,
+      "currentName": "Kadipur",
+      "formerSeatNo": 112,
+      "formerName": "KADIPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac192",
+      "currentNo": 192,
+      "currentName": "Kaimganj",
+      "formerSeatNo": 297,
+      "formerName": "KAIMGANJ",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac194",
+      "currentNo": 194,
+      "currentName": "Farrukhabad",
+      "formerSeatNo": 296,
+      "formerName": "FARRUKHABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac196",
+      "currentNo": 196,
+      "currentName": "Chhibramau",
+      "formerSeatNo": 294,
+      "formerName": "CHHIBRAMAU",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac198",
+      "currentNo": 198,
+      "currentName": "Kannauj",
+      "formerSeatNo": 292,
+      "formerName": "KANNAUJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac199",
+      "currentNo": 199,
+      "currentName": "Jaswantnagar",
+      "formerSeatNo": 289,
+      "formerName": "JASWANTNAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac200",
+      "currentNo": 200,
+      "currentName": "Etawah",
+      "formerSeatNo": 288,
+      "formerName": "ETAWAH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac201",
+      "currentNo": 201,
+      "currentName": "Bharthana",
+      "formerSeatNo": 290,
+      "formerName": "BHARTHANA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac202",
+      "currentNo": 202,
+      "currentName": "Bidhuna",
+      "formerSeatNo": 291,
+      "formerName": "BIDHUNA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac204",
+      "currentNo": 204,
+      "currentName": "Auraiya",
+      "formerSeatNo": 285,
+      "formerName": "AURAIYA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac208",
+      "currentNo": 208,
+      "currentName": "Bhognipur",
+      "formerSeatNo": 279,
+      "formerName": "BHOGNIPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac209",
+      "currentNo": 209,
+      "currentName": "Bilhaur",
+      "formerSeatNo": 283,
+      "formerName": "BILHAUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac211",
+      "currentNo": 211,
+      "currentName": "Kalyanpur",
+      "formerSeatNo": 276,
+      "formerName": "KALYANPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac212",
+      "currentNo": 212,
+      "currentName": "Govindnagar",
+      "formerSeatNo": 275,
+      "formerName": "GOVINDNAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac213",
+      "currentNo": 213,
+      "currentName": "Sishamau",
+      "formerSeatNo": 272,
+      "formerName": "SISAMAU",
+      "match": "spelling",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac214",
+      "currentNo": 214,
+      "currentName": "Arya Nagar",
+      "formerSeatNo": 271,
+      "formerName": "ARYANAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac216",
+      "currentNo": 216,
+      "currentName": "Kanpur Cantt.",
+      "formerSeatNo": 274,
+      "formerName": "KANPUR CANTONMENT",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac218",
+      "currentNo": 218,
+      "currentName": "Ghatampur",
+      "formerSeatNo": 278,
+      "formerName": "GHATAMPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac220",
+      "currentNo": 220,
+      "currentName": "Kalpi",
+      "formerSeatNo": 318,
+      "formerName": "KALPI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac221",
+      "currentNo": 221,
+      "currentName": "Orai",
+      "formerSeatNo": 317,
+      "formerName": "ORAI",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac222",
+      "currentNo": 222,
+      "currentName": "Babina",
+      "formerSeatNo": 313,
+      "formerName": "BABINA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac224",
+      "currentNo": 224,
+      "currentName": "Mauranipur",
+      "formerSeatNo": 314,
+      "formerName": "MAURANIPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac225",
+      "currentNo": 225,
+      "currentName": "Garautha",
+      "formerSeatNo": 315,
+      "formerName": "GAROUTHA",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners (Jhansi)"
+    },
+    {
+      "currentAssemblyId": "up-ac226",
+      "currentNo": 226,
+      "currentName": "Lalitpur",
+      "formerSeatNo": 311,
+      "formerName": "LALITPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac227",
+      "currentNo": 227,
+      "currentName": "Mehroni",
+      "formerSeatNo": 310,
+      "formerName": "MEHRONI",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac228",
+      "currentNo": 228,
+      "currentName": "Hamirpur",
+      "formerSeatNo": 305,
+      "formerName": "HAMIRPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac229",
+      "currentNo": 229,
+      "currentName": "Rath",
+      "formerSeatNo": 307,
+      "formerName": "RATH",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac230",
+      "currentNo": 230,
+      "currentName": "Mahoba",
+      "formerSeatNo": 309,
+      "formerName": "MAHOBA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac231",
+      "currentNo": 231,
+      "currentName": "Charkhari",
+      "formerSeatNo": 308,
+      "formerName": "CHARKHARI",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac232",
+      "currentNo": 232,
+      "currentName": "Tindwari",
+      "formerSeatNo": 302,
+      "formerName": "TINDWARI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac233",
+      "currentNo": 233,
+      "currentName": "Baberu",
+      "formerSeatNo": 301,
+      "formerName": "BABERU",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac234",
+      "currentNo": 234,
+      "currentName": "Naraini",
+      "formerSeatNo": 304,
+      "formerName": "NARAINI",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac235",
+      "currentNo": 235,
+      "currentName": "Banda",
+      "formerSeatNo": 303,
+      "formerName": "BANDA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac237",
+      "currentNo": 237,
+      "currentName": "Manikpur",
+      "formerSeatNo": 299,
+      "formerName": "MANIKPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac238",
+      "currentNo": 238,
+      "currentName": "Jahanabad",
+      "formerSeatNo": 269,
+      "formerName": "JAHANABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac239",
+      "currentNo": 239,
+      "currentName": "Bindki",
+      "formerSeatNo": 270,
+      "formerName": "BINDKI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac240",
+      "currentNo": 240,
+      "currentName": "Fatehpur",
+      "formerSeatNo": 268,
+      "formerName": "FATEHPUR",
+      "match": "exact",
+      "reviewed": "2002 and 2007 winners (Fatehpur); old 128 does not match"
+    },
+    {
+      "currentAssemblyId": "up-ac243",
+      "currentNo": 243,
+      "currentName": "Khaga",
+      "formerSeatNo": 265,
+      "formerName": "KHAGA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac244",
+      "currentNo": 244,
+      "currentName": "Rampur Khas",
+      "formerSeatNo": 100,
+      "formerName": "RAMPUR KHAS",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac246",
+      "currentNo": 246,
+      "currentName": "Kunda",
+      "formerSeatNo": 98,
+      "formerName": "KUNDA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac248",
+      "currentNo": 248,
+      "currentName": "Pratapgarh",
+      "formerSeatNo": 102,
+      "formerName": "PRATAPGARH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac249",
+      "currentNo": 249,
+      "currentName": "Patti",
+      "formerSeatNo": 104,
+      "formerName": "PATTI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac251",
+      "currentNo": 251,
+      "currentName": "Sirathu",
+      "formerSeatNo": 264,
+      "formerName": "SIRATHU",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac252",
+      "currentNo": 252,
+      "currentName": "Manjhanpur",
+      "formerSeatNo": 263,
+      "formerName": "MANJHANPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac253",
+      "currentNo": 253,
+      "currentName": "Chail",
+      "formerSeatNo": 262,
+      "formerName": "CHAIL",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac255",
+      "currentNo": 255,
+      "currentName": "Soraon",
+      "formerSeatNo": 257,
+      "formerName": "SORAON",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac256",
+      "currentNo": 256,
+      "currentName": "Phulpur",
+      "formerSeatNo": 198,
+      "formerName": "PHULPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac257",
+      "currentNo": 257,
+      "currentName": "Pratappur",
+      "formerSeatNo": 256,
+      "formerName": "PRATAPPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac258",
+      "currentNo": 258,
+      "currentName": "Handia",
+      "formerSeatNo": 255,
+      "formerName": "HANDIA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac259",
+      "currentNo": 259,
+      "currentName": "Meja",
+      "formerSeatNo": 251,
+      "formerName": "MEJA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac261",
+      "currentNo": 261,
+      "currentName": "Allahabad West",
+      "formerSeatNo": 261,
+      "formerName": "ALLAHABAD WEST",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac262",
+      "currentNo": 262,
+      "currentName": "Allahabad North",
+      "formerSeatNo": 259,
+      "formerName": "ALLAHABAD NORTH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac263",
+      "currentNo": 263,
+      "currentName": "Allahabad South",
+      "formerSeatNo": 260,
+      "formerName": "ALLAHABAD SOUTH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac264",
+      "currentNo": 264,
+      "currentName": "Bara",
+      "formerSeatNo": 253,
+      "formerName": "BARA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac267",
+      "currentNo": 267,
+      "currentName": "Ram Nagar",
+      "formerSeatNo": 129,
+      "formerName": "RAMNAGAR",
+      "match": "exact",
+      "reviewed": "2007 winner (Amresh Kumar, BSP), Barabanki; old 153 is Rudhauli (Basti)"
+    },
+    {
+      "currentAssemblyId": "up-ac270",
+      "currentNo": 270,
+      "currentName": "Dariyabad",
+      "formerSeatNo": 123,
+      "formerName": "DARIYABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac271",
+      "currentNo": 271,
+      "currentName": "Rudauli",
+      "formerSeatNo": 122,
+      "formerName": "RUDAULI",
+      "match": "exact",
+      "reviewed": "2002 winner (Abbas Ali Zaidi, SP), Ayodhya"
+    },
+    {
+      "currentAssemblyId": "up-ac272",
+      "currentNo": 272,
+      "currentName": "Haidergarh",
+      "formerSeatNo": 125,
+      "formerName": "HAIDERGARH",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac273",
+      "currentNo": 273,
+      "currentName": "Milkipur",
+      "formerSeatNo": 120,
+      "formerName": "MILKIPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac274",
+      "currentNo": 274,
+      "currentName": "Bikapur",
+      "formerSeatNo": 119,
+      "formerName": "BIKAPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac275",
+      "currentNo": 275,
+      "currentName": "Ayodhya",
+      "formerSeatNo": 118,
+      "formerName": "AYODHYA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac277",
+      "currentNo": 277,
+      "currentName": "Katehari",
+      "formerSeatNo": 113,
+      "formerName": "KATEHARI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac278",
+      "currentNo": 278,
+      "currentName": "Tanda",
+      "formerSeatNo": 117,
+      "formerName": "TANDA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac280",
+      "currentNo": 280,
+      "currentName": "Jalalpur",
+      "formerSeatNo": 115,
+      "formerName": "JALALPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac281",
+      "currentNo": 281,
+      "currentName": "Akbarpur",
+      "formerSeatNo": 114,
+      "formerName": "AKBARPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac283",
+      "currentNo": 283,
+      "currentName": "Nanpara",
+      "formerSeatNo": 133,
+      "formerName": "NANPARA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac285",
+      "currentNo": 285,
+      "currentName": "Mahasi",
+      "formerSeatNo": 132,
+      "formerName": "MAHSI",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac286",
+      "currentNo": 286,
+      "currentName": "Bahraich",
+      "formerSeatNo": 136,
+      "formerName": "BAHRAICH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac288",
+      "currentNo": 288,
+      "currentName": "Kaiserganj",
+      "formerSeatNo": 130,
+      "formerName": "KAISERGANJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac289",
+      "currentNo": 289,
+      "currentName": "Bhinga",
+      "formerSeatNo": 135,
+      "formerName": "BHINGA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac291",
+      "currentNo": 291,
+      "currentName": "Tulsipur",
+      "formerSeatNo": 139,
+      "formerName": "TULSIPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac292",
+      "currentNo": 292,
+      "currentName": "Gainsari",
+      "formerSeatNo": 138,
+      "formerName": "GAINSARI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac293",
+      "currentNo": 293,
+      "currentName": "Utraula",
+      "formerSeatNo": 141,
+      "formerName": "UTRAULA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac294",
+      "currentNo": 294,
+      "currentName": "Balrampur",
+      "formerSeatNo": 140,
+      "formerName": "BALRAMPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac296",
+      "currentNo": 296,
+      "currentName": "Gonda",
+      "formerSeatNo": 145,
+      "formerName": "GONDA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac297",
+      "currentNo": 297,
+      "currentName": "Katra Bazar",
+      "formerSeatNo": 146,
+      "formerName": "KATRA BAZAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac298",
+      "currentNo": 298,
+      "currentName": "Colonelganj",
+      "formerSeatNo": 147,
+      "formerName": "COLONELGANJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac300",
+      "currentNo": 300,
+      "currentName": "Mankapur",
+      "formerSeatNo": 143,
+      "formerName": "MANKAPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac302",
+      "currentNo": 302,
+      "currentName": "Shohratgarh",
+      "formerSeatNo": 156,
+      "formerName": "SHOHRATGARH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac304",
+      "currentNo": 304,
+      "currentName": "Bansi",
+      "formerSeatNo": 158,
+      "formerName": "BANSI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac305",
+      "currentNo": 305,
+      "currentName": "Itwa",
+      "formerSeatNo": 155,
+      "formerName": "ITWA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac306",
+      "currentNo": 306,
+      "currentName": "Doomariyaganj",
+      "formerSeatNo": 154,
+      "formerName": "DOMARIAGANJ",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac307",
+      "currentNo": 307,
+      "currentName": "Harraiya",
+      "formerSeatNo": 149,
+      "formerName": "HARRAIYA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac312",
+      "currentNo": 312,
+      "currentName": "Menhdawal",
+      "formerSeatNo": 160,
+      "formerName": "MENHDAWAL",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac313",
+      "currentNo": 313,
+      "currentName": "Khalilabad",
+      "formerSeatNo": 161,
+      "formerName": "KHALILABAD",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac315",
+      "currentNo": 315,
+      "currentName": "Pharenda",
+      "formerSeatNo": 173,
+      "formerName": "PHARENDA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac317",
+      "currentNo": 317,
+      "currentName": "Siswa",
+      "formerSeatNo": 175,
+      "formerName": "SISWA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac318",
+      "currentNo": 318,
+      "currentName": "Maharajganj",
+      "formerSeatNo": 176,
+      "formerName": "MAHARAJGANJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac319",
+      "currentNo": 319,
+      "currentName": "Paniyara",
+      "formerSeatNo": 172,
+      "formerName": "PANIARA",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac321",
+      "currentNo": 321,
+      "currentName": "Pipraich",
+      "formerSeatNo": 168,
+      "formerName": "PIPRAICH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac324",
+      "currentNo": 324,
+      "currentName": "Sahajanwa",
+      "formerSeatNo": 171,
+      "formerName": "SAHJANWA",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac327",
+      "currentNo": 327,
+      "currentName": "Bansgaon",
+      "formerSeatNo": 163,
+      "formerName": "BANSGAON",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac328",
+      "currentNo": 328,
+      "currentName": "Chillupar",
+      "formerSeatNo": 165,
+      "formerName": "CHILLUPAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac330",
+      "currentNo": 330,
+      "currentName": "Padrauna",
+      "formerSeatNo": 181,
+      "formerName": "PADRAUNA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac332",
+      "currentNo": 332,
+      "currentName": "Fazilnagar",
+      "formerSeatNo": 183,
+      "formerName": "FAZILNAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac334",
+      "currentNo": 334,
+      "currentName": "Hata",
+      "formerSeatNo": 180,
+      "formerName": "HATA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac335",
+      "currentNo": 335,
+      "currentName": "Ramkola",
+      "formerSeatNo": 179,
+      "formerName": "RAMKOLA",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac336",
+      "currentNo": 336,
+      "currentName": "Rudrapur",
+      "formerSeatNo": 186,
+      "formerName": "RUDRAPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac337",
+      "currentNo": 337,
+      "currentName": "Deoria",
+      "formerSeatNo": 187,
+      "formerName": "DEORIA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac340",
+      "currentNo": 340,
+      "currentName": "Bhatpar Rani",
+      "formerSeatNo": 188,
+      "formerName": "BHATPAR RANI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac341",
+      "currentNo": 341,
+      "currentName": "Salempur",
+      "formerSeatNo": 189,
+      "formerName": "SALEMPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac342",
+      "currentNo": 342,
+      "currentName": "Barhaj",
+      "formerSeatNo": 190,
+      "formerName": "BARHAJ",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac343",
+      "currentNo": 343,
+      "currentName": "Atrauliya",
+      "formerSeatNo": 197,
+      "formerName": "ATRAULIA",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac344",
+      "currentNo": 344,
+      "currentName": "Gopalpur",
+      "formerSeatNo": 194,
+      "formerName": "GOPALPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac345",
+      "currentNo": 345,
+      "currentName": "Sagri",
+      "formerSeatNo": 193,
+      "formerName": "SAGRI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac346",
+      "currentNo": 346,
+      "currentName": "Mubarakpur",
+      "formerSeatNo": 202,
+      "formerName": "MUBARAKPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac347",
+      "currentNo": 347,
+      "currentName": "Azamgarh",
+      "formerSeatNo": 195,
+      "formerName": "AZAMGARH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac348",
+      "currentNo": 348,
+      "currentName": "Nizamabad",
+      "formerSeatNo": 196,
+      "formerName": "NIZAMABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac351",
+      "currentNo": 351,
+      "currentName": "Lalganj",
+      "formerSeatNo": 201,
+      "formerName": "LALGANJ",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac352",
+      "currentNo": 352,
+      "currentName": "Mehnagar",
+      "formerSeatNo": 200,
+      "formerName": "MEHNAGAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac354",
+      "currentNo": 354,
+      "currentName": "Ghosi",
+      "formerSeatNo": 192,
+      "formerName": "GHOSI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac355",
+      "currentNo": 355,
+      "currentName": "Muhammadabad- Gohna (SC)",
+      "formerSeatNo": 203,
+      "formerName": "MOHAMMADABAD GOHNA",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners (Mau)"
+    },
+    {
+      "currentAssemblyId": "up-ac356",
+      "currentNo": 356,
+      "currentName": "Mau",
+      "formerSeatNo": 204,
+      "formerName": "MAU",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac358",
+      "currentNo": 358,
+      "currentName": "Rasara",
+      "formerSeatNo": 205,
+      "formerName": "RASRA",
+      "match": "spelling",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN",
+      "reviewed": "2002 winner (Ghoora Ram, BSP), Ballia"
+    },
+    {
+      "currentAssemblyId": "up-ac359",
+      "currentNo": 359,
+      "currentName": "Sikanderpur",
+      "formerSeatNo": 208,
+      "formerName": "SIKANDARPUR",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners (Ballia)"
+    },
+    {
+      "currentAssemblyId": "up-ac362",
+      "currentNo": 362,
+      "currentName": "Bansdih",
+      "formerSeatNo": 209,
+      "formerName": "BANSDIH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac365",
+      "currentNo": 365,
+      "currentName": "Shahganj",
+      "formerSeatNo": 240,
+      "formerName": "SHAHGANJ",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac366",
+      "currentNo": 366,
+      "currentName": "Jaunpur",
+      "formerSeatNo": 238,
+      "formerName": "JAUNPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac369",
+      "currentNo": 369,
+      "currentName": "Machhlishahr",
+      "formerSeatNo": 243,
+      "formerName": "MACHHLISHAHR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac370",
+      "currentNo": 370,
+      "currentName": "Mariyahu",
+      "formerSeatNo": 235,
+      "formerName": "MARIAHU",
+      "match": "spelling"
+    },
+    {
+      "currentAssemblyId": "up-ac372",
+      "currentNo": 372,
+      "currentName": "Kerakat",
+      "formerSeatNo": 236,
+      "formerName": "KERAKAT",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac373",
+      "currentNo": 373,
+      "currentName": "Jakhanian",
+      "formerSeatNo": 218,
+      "formerName": "JAKHANIA",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners (Ghazipur)"
+    },
+    {
+      "currentAssemblyId": "up-ac374",
+      "currentNo": 374,
+      "currentName": "Saidpur",
+      "formerSeatNo": 220,
+      "formerName": "SAIDPUR",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac375",
+      "currentNo": 375,
+      "currentName": "Ghazipur",
+      "formerSeatNo": 217,
+      "formerName": "GHAZIPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac377",
+      "currentNo": 377,
+      "currentName": "Zahoorabad",
+      "formerSeatNo": 213,
+      "formerName": "ZAHOORABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac378",
+      "currentNo": 378,
+      "currentName": "Mohammadabad",
+      "formerSeatNo": 214,
+      "formerName": "MOHAMMADABAD",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac379",
+      "currentNo": 379,
+      "currentName": "Zamania",
+      "formerSeatNo": 216,
+      "formerName": "ZAMANIA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac380",
+      "currentNo": 380,
+      "currentName": "Mughalsarai",
+      "formerSeatNo": 224,
+      "formerName": "MUGHALSARAI",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac383",
+      "currentNo": 383,
+      "currentName": "Chakia",
+      "formerSeatNo": 223,
+      "formerName": "CHAKIA",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac388",
+      "currentNo": 388,
+      "currentName": "Varanasi North",
+      "formerSeatNo": 227,
+      "formerName": "VARANASI NORTH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac389",
+      "currentNo": 389,
+      "currentName": "Varanasi South",
+      "formerSeatNo": 226,
+      "formerName": "VARANASI SOUTH",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac390",
+      "currentNo": 390,
+      "currentName": "Varanasi Cantt.",
+      "formerSeatNo": 225,
+      "formerName": "VARANASI CANTONMENT",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac392",
+      "currentNo": 392,
+      "currentName": "Bhadohi",
+      "formerSeatNo": 233,
+      "formerName": "BHADOHI",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac393",
+      "currentNo": 393,
+      "currentName": "Gyanpur",
+      "formerSeatNo": 232,
+      "formerName": "GYANPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac394",
+      "currentNo": 394,
+      "currentName": "Aurai",
+      "formerSeatNo": 231,
+      "formerName": "AURAI",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "GEN",
+      "currentReservation": "SC"
+    },
+    {
+      "currentAssemblyId": "up-ac396",
+      "currentNo": 396,
+      "currentName": "Mirzapur",
+      "formerSeatNo": 249,
+      "formerName": "MIRZAPUR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac398",
+      "currentNo": 398,
+      "currentName": "Chunar",
+      "formerSeatNo": 247,
+      "formerName": "CHUNAR",
+      "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac401",
+      "currentNo": 401,
+      "currentName": "Robertsganj",
+      "formerSeatNo": 245,
+      "formerName": "ROBERTSGANJ",
+      "match": "exact",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN"
+    },
+    {
+      "currentAssemblyId": "up-ac403",
+      "currentNo": 403,
+      "currentName": "Duddhi",
+      "formerSeatNo": 244,
+      "formerName": "DUDHI",
+      "match": "spelling"
+    }
+  ],
+  "uncertain": [
+    {
+      "currentAssemblyId": "up-ac016",
+      "currentName": "Meerapur",
+      "formerSeatNo": 284,
+      "formerName": "DERAPUR",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac019",
+      "currentName": "Barhapur",
+      "formerSeatNo": 140,
+      "formerName": "BALRAMPUR",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac039",
+      "currentName": "Dhanaura",
+      "formerSeatNo": 221,
+      "formerName": "DHANAPUR",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac074",
+      "currentName": "Chharra",
+      "formerSeatNo": 134,
+      "formerName": "CHARDA",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac082",
+      "currentName": "Mant",
+      "formerSeatNo": 349,
+      "formerName": "MAT",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac101",
+      "currentName": "Amanpur",
+      "formerSeatNo": 10,
+      "formerName": "HASANPUR",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac141",
+      "currentName": "Dhaurahra",
+      "formerSeatNo": 57,
+      "formerName": "DHAUREHRA",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac155",
+      "currentName": "Shahabad",
+      "formerSeatNo": 23,
+      "formerName": "SHAHABAD",
+      "reason": "ambiguous"
+    },
+    {
+      "currentAssemblyId": "up-ac155",
+      "currentName": "Shahabad",
+      "formerSeatNo": 73,
+      "formerName": "SHAHABAD",
+      "reason": "ambiguous"
+    },
+    {
+      "currentAssemblyId": "up-ac179",
+      "currentName": "Harchandpur",
+      "formerSeatNo": 7,
+      "formerName": "CHANDPUR",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac195",
+      "currentName": "Bhojpur",
+      "formerSeatNo": 38,
+      "formerName": "BHOJIPURA",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac217",
+      "currentName": "Maharajpur",
+      "formerSeatNo": 280,
+      "formerName": "RAJPUR",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac260",
+      "currentName": "Karachhana",
+      "formerSeatNo": 252,
+      "formerName": "KARCHANA",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac269",
+      "currentName": "Zaidpur",
+      "formerSeatNo": 220,
+      "formerName": "SAIDPUR",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac279",
+      "currentName": "Alapur",
+      "formerSeatNo": 115,
+      "formerName": "JALALPUR",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac282",
+      "currentName": "Balha",
+      "formerSeatNo": 211,
+      "formerName": "BALLIA",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac308",
+      "currentName": "Kaptanganj",
+      "formerSeatNo": 150,
+      "formerName": "CAPTAINGANJ",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac309",
+      "currentName": "Rudhauli",
+      "formerSeatNo": 153,
+      "formerName": "RAMNAGAR",
+      "reason": "renamed"
+    },
+    {
+      "currentAssemblyId": "up-ac329",
+      "currentName": "Khadda",
+      "formerSeatNo": 79,
+      "formerName": "HADHA",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac371",
+      "currentName": "Zafrabad",
+      "formerSeatNo": 213,
+      "formerName": "ZAHOORABAD",
+      "reason": "similar-name"
+    },
+    {
+      "currentAssemblyId": "up-ac397",
+      "currentName": "Majhawan",
+      "formerSeatNo": 75,
+      "formerName": "MALLAWAN",
+      "reason": "similar-name"
+    }
+  ],
+  "newSeats": [
+    "up-ac001",
+    "up-ac003",
+    "up-ac006",
+    "up-ac007",
+    "up-ac010",
+    "up-ac011",
+    "up-ac013",
+    "up-ac021",
+    "up-ac024",
+    "up-ac028",
+    "up-ac030",
+    "up-ac032",
+    "up-ac034",
+    "up-ac035",
+    "up-ac038",
+    "up-ac040",
+    "up-ac049",
+    "up-ac051",
+    "up-ac053",
+    "up-ac055",
+    "up-ac058",
+    "up-ac061",
+    "up-ac085",
+    "up-ac088",
+    "up-ac089",
+    "up-ac090",
+    "up-ac099",
+    "up-ac105",
+    "up-ac115",
+    "up-ac116",
+    "up-ac119",
+    "up-ac123",
+    "up-ac124",
+    "up-ac131",
+    "up-ac137",
+    "up-ac139",
+    "up-ac143",
+    "up-ac145",
+    "up-ac150",
+    "up-ac154",
+    "up-ac157",
+    "up-ac158",
+    "up-ac159",
+    "up-ac160",
+    "up-ac164",
+    "up-ac169",
+    "up-ac172",
+    "up-ac183",
+    "up-ac189",
+    "up-ac190",
+    "up-ac193",
+    "up-ac197",
+    "up-ac203",
+    "up-ac205",
+    "up-ac206",
+    "up-ac207",
+    "up-ac210",
+    "up-ac215",
+    "up-ac219",
+    "up-ac223",
+    "up-ac236",
+    "up-ac241",
+    "up-ac242",
+    "up-ac245",
+    "up-ac247",
+    "up-ac250",
+    "up-ac254",
+    "up-ac265",
+    "up-ac266",
+    "up-ac268",
+    "up-ac276",
+    "up-ac284",
+    "up-ac287",
+    "up-ac290",
+    "up-ac295",
+    "up-ac299",
+    "up-ac301",
+    "up-ac303",
+    "up-ac310",
+    "up-ac311",
+    "up-ac314",
+    "up-ac316",
+    "up-ac320",
+    "up-ac322",
+    "up-ac323",
+    "up-ac325",
+    "up-ac326",
+    "up-ac331",
+    "up-ac333",
+    "up-ac338",
+    "up-ac339",
+    "up-ac349",
+    "up-ac350",
+    "up-ac353",
+    "up-ac357",
+    "up-ac360",
+    "up-ac361",
+    "up-ac363",
+    "up-ac364",
+    "up-ac367",
+    "up-ac368",
+    "up-ac376",
+    "up-ac381",
+    "up-ac382",
+    "up-ac384",
+    "up-ac385",
+    "up-ac386",
+    "up-ac387",
+    "up-ac391",
+    "up-ac395",
+    "up-ac399",
+    "up-ac400",
+    "up-ac402"
+  ]
+}

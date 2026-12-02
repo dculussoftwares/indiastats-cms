@@ -73,6 +73,9 @@ export function ElectionAnalysisClient({
     })
   }, [])
 
+  // Pre-2008 seats: no map shapes, district profiles or current-seat links exist for them.
+  const former = data.boundary === 'former'
+
   const handleYearChange = (value: string) => {
     router.push(`/${stateSlug}/election-analysis/${value}`)
   }
@@ -99,20 +102,37 @@ export function ElectionAnalysisClient({
         </Select>
       </div>
 
+      {former && (
+        <div
+          role="note"
+          className="border border-border border-l-4 border-l-red-600 rounded bg-white dark:bg-transparent p-3 text-sm text-muted-foreground"
+        >
+          <span className="font-semibold text-foreground">Pre-2008 constituencies.</span> The{' '}
+          {data.year} election was held on the old assembly seats, before the 2008 delimitation.
+          These seats are not comparable seat-by-seat with 2012 onward.{' '}
+          {data.prevYear
+            ? `Seat flips and comparisons are against ${data.prevYear}, which used the same seats; statewide vote shares are shown as a trend across elections.`
+            : 'No earlier election on these seats is available, so there are no seat flips or comparisons.'}{' '}
+          Maps and district views are not shown because they need current boundaries.
+        </div>
+      )}
+
       {/* ① The Verdict */}
       <VerdictHero data={data} />
 
       {/* ① Map — constituency results coloured by winning party */}
-      <section id="results-map">
-        <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
-          Constituency Results Map
-        </h2>
-        <ElectionAnalysisMap
-          constituencies={data.constituencies}
-          stateSlug={stateSlug}
-          year={data.year}
-        />
-      </section>
+      {!former && (
+        <section id="results-map">
+          <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
+            Constituency Results Map
+          </h2>
+          <ElectionAnalysisMap
+            constituencies={data.constituencies}
+            stateSlug={stateSlug}
+            year={data.year}
+          />
+        </section>
+      )}
 
       {/* ② Parliament Hemicycle */}
       <section id="seat-distribution">
@@ -163,16 +183,22 @@ export function ElectionAnalysisClient({
       <ContestIntensityCard constituencies={data.constituencies} sectionId="contest-intensity" />
 
       {/* ⑤ Nail-biters vs Landslides scatter */}
-      <section id="nail-biters">
-        <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
-          Nail-biters vs Landslides
-        </h2>
-        <MarginScatterPlot
-          constituencies={data.constituencies}
-          year={data.year}
-          stateSlug={stateSlug}
-        />
-      </section>
+      {(!former || data.summary.turnoutSeats > 0) && (
+        <section id="nail-biters">
+          <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
+            Nail-biters vs Landslides
+          </h2>
+          <MarginScatterPlot
+            constituencies={
+              former
+                ? data.constituencies.filter((c) => c.turnoutPct !== null)
+                : data.constituencies
+            }
+            year={data.year}
+            stateSlug={stateSlug}
+          />
+        </section>
+      )}
 
       {/* ⑥ Plurality Winners */}
       <PluralityWinnersCard
@@ -232,11 +258,13 @@ export function ElectionAnalysisClient({
       )}
 
       {/* ⑨ District Dominance Scorecard */}
-      <DistrictDominanceCard
-        constituencies={data.constituencies}
-        stateSlug={stateSlug}
-        sectionId="district-dominance"
-      />
+      {!former && (
+        <DistrictDominanceCard
+          constituencies={data.constituencies}
+          stateSlug={stateSlug}
+          sectionId="district-dominance"
+        />
+      )}
 
       {/* ⑩ Gender Electorate Profile (bottom) */}
       {data.districtGenderProfiles && data.districtGenderProfiles.length > 0 && (

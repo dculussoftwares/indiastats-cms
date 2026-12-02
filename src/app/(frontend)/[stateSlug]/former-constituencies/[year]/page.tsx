@@ -5,6 +5,7 @@ import { getStateBySlug } from '@/config/states'
 import { getPartyColor } from '@/lib/partyColors'
 import { getFormerSeats } from '@/lib/formerBoundary'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { FormerSeatsTable } from '@/components/FormerSeat/FormerSeatsTable'
 
 export const revalidate = 86400
 export const dynamicParams = true
@@ -54,8 +55,27 @@ export default async function FormerConstituenciesPage({ params }: Props) {
       </h1>
       <p className="text-sm text-muted-foreground mt-2 max-w-3xl">
         These are the {seats.length} seats as they were in {y}, before the 2008 delimitation redrew the map. Names and
-        numbers do not match today&apos;s constituencies, so these results do not appear on the current assembly pages.
+        numbers do not match today&apos;s constituencies. Where a current seat has the same name as an old one, its page
+        links here, but the two are not the same area.{' '}
+        <Link className="text-red-700 hover:underline" href={`/${stateSlug}/election-analysis/${y}`}>
+          See the {y} election analysis
+        </Link>
+        .
       </p>
+
+      <nav aria-label="Election year" className="flex items-center gap-2 mt-4 text-sm">
+        <span className="text-xs uppercase tracking-wide text-muted-foreground">Election</span>
+        {[...(state.formerBoundaryYears ?? [])].sort((a, b) => b - a).map((yr) => (
+          <Link
+            key={yr}
+            href={`/${stateSlug}/former-constituencies/${yr}`}
+            aria-current={yr === y ? 'page' : undefined}
+            className={`rounded border px-3 py-1 font-medium ${yr === y ? 'border-red-600 bg-red-600 text-white' : 'border-border hover:bg-muted'}`}
+          >
+            {yr}
+          </Link>
+        ))}
+      </nav>
 
       <div className="flex flex-wrap gap-2 my-4">
         {tally.map(([party, n]) => (
@@ -66,34 +86,18 @@ export default async function FormerConstituenciesPage({ params }: Props) {
         ))}
       </div>
 
-      <div className="overflow-x-auto border border-border rounded">
-        <table className="w-full text-sm">
-          <thead className="bg-muted/50 text-xs uppercase tracking-wide text-left">
-            <tr>
-              <th className="p-2 w-14">No.</th>
-              <th className="p-2">Constituency</th>
-              <th className="p-2">Winner</th>
-              <th className="p-2">Party</th>
-              <th className="p-2 text-right">Votes</th>
-            </tr>
-          </thead>
-          <tbody>
-            {seats.map((s) => (
-              <tr key={s.acNo} className="border-t border-border">
-                <td className="p-2 text-muted-foreground">{s.acNo}</td>
-                <td className="p-2">
-                  <Link className="text-red-700 hover:underline" href={`/${stateSlug}/former-constituencies/${y}/${s.acNo}`}>
-                    {s.name}
-                  </Link>
-                </td>
-                <td className="p-2">{s.winner?.name ?? '–'}</td>
-                <td className="p-2">{s.winner?.party ?? '–'}</td>
-                <td className="p-2 text-right tabular-nums">{s.winner ? s.winner.votes.toLocaleString('en-IN') : '–'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <FormerSeatsTable
+        stateSlug={stateSlug}
+        year={y}
+        rows={seats.map((s) => ({
+          acNo: s.acNo,
+          name: s.name,
+          winnerName: s.winner?.name ?? null,
+          party: s.winner?.party ?? null,
+          votes: s.winner?.votes ?? null,
+          color: s.winner ? getPartyColor(s.winner.party, state.code) : '#607d8b',
+        }))}
+      />
     </div>
   )
 }

@@ -9,6 +9,7 @@ import { PopulationChangeCard } from '@/components/PopulationChangeCard'
 import { getPartyColor } from '@/lib/partyColors'
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
 import { Skeleton } from '@/components/ui/skeleton'
+import { EarlierSeatNote, type EarlierSeatData } from '@/components/EarlierSeat/EarlierSeatNote'
 
 // Below-the-fold chart components — split into separate JS chunks to reduce initial bundle.
 // Recharts (~80KB gzipped) loads only when these components enter the viewport.
@@ -121,6 +122,8 @@ interface AssemblyData {
   description: string | null
   metaDescription: string | null
   knownBusinesses: KnownBusinesses | null
+  earlierSeat: EarlierSeatData | null
+  isNewSeat: boolean
 }
 
 interface KnownBusinesses {
@@ -206,6 +209,15 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
       has_historical_vote_chart: data.electionHistory.length > 0,
     })
   }, [])
+
+  const earlierSeatNote = (
+    <EarlierSeatNote
+      stateSlug={stateSlug}
+      boundaryYears={state.formerBoundaryYears ?? []}
+      earlierSeat={data.earlierSeat}
+      isNewSeat={data.isNewSeat}
+    />
+  )
 
   return (
     <div className="container py-8">
@@ -359,28 +371,17 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
         </section>
       )}
 
-      {/* Past Winning histories */}
-      {data.electionHistory.length > 0 && (
+      {/* Past Winning histories (the earlier-seat note is shown even when there is no current history) */}
+      {data.electionHistory.length > 0 ? (
         <section className="mb-8">
           <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
             Past Winning Histories in {cleanAssemblyName}
           </h2>
           <PastWinningHistories electionHistory={data.electionHistory} />
-          {state.formerBoundaryYears && state.formerBoundaryYears.length > 0 && (
-            <p className="text-xs text-muted-foreground mt-3">
-              Results before 2012 used different constituency boundaries, so they are not listed here. See the{' '}
-              {state.formerBoundaryYears.map((y, i) => (
-                <span key={y}>
-                  {i > 0 && ' and '}
-                  <Link className="text-red-700 hover:underline" href={`/${stateSlug}/former-constituencies/${y}`}>
-                    {y} results by old constituency
-                  </Link>
-                </span>
-              ))}
-              .
-            </p>
-          )}
+          {earlierSeatNote}
         </section>
+      ) : (
+        (data.earlierSeat || data.isNewSeat) && <section className="mb-8">{earlierSeatNote}</section>
       )}
 
       {/* Winning histories */}
