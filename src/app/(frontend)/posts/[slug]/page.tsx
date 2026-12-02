@@ -56,7 +56,19 @@ export default async function Post({ params: paramsPromise }: Args) {
         imageUrl={imageUrl}
         author={post.populatedAuthors?.[0]}
       />
-      <PageClient />
+      <PageClient
+        analytics={{
+          post_slug: decodedSlug,
+          post_title: post.title,
+          post_categories: (post.categories ?? [])
+            .map((c) => (typeof c === 'object' && c ? c.slug : undefined))
+            .filter((c): c is string => Boolean(c)),
+          post_authors: (post.populatedAuthors ?? [])
+            .map((a) => a?.name)
+            .filter((n): n is string => Boolean(n)),
+          published_at: post.publishedAt ?? post.createdAt,
+        }}
+      />
 
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />

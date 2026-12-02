@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { AnalyticsTracker } from '@/analytics/AnalyticsTracker'
 import { ClarityProvider } from './Clarity'
 import { CommandPaletteProvider } from './CommandPalette'
 import { GTMProvider } from './GTM'
@@ -18,6 +19,7 @@ export const Providers: React.FC<{
           <CommandPaletteProvider>
             <GTMProvider />
             <OpenPanelProvider />
+            <AnalyticsTracker />
             <UTMCapture />
             {children}
           </CommandPaletteProvider>

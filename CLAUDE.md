@@ -45,7 +45,7 @@ pnpm remotion:thumbnail # Render thumbnail → out/thumbnail.png
 
 5. **Plugins** (`src/plugins/index.ts`): SEO, redirects, nested docs, form builder, search (Posts only), Cloudflare R2 media storage (active when `R2_BUCKET` is set) and a legacy Azure Blob fallback (active when `AZURE_STORAGE_CONNECTION_STRING` is set).
 
-6. **Analytics** (`src/analytics/`): Standardized event system supporting PostHog, Mixpanel, Clarity, GA4, and self-hosted OpenPanel (`src/analytics/providers/openpanel.ts`, first-party `/_e` path, enabled by `NEXT_PUBLIC_OPENPANEL_CLIENT_ID`). Import from `@/analytics`. Uses `events.{namespace}.{action}()` pattern with `setPageContext()` per page. All event/property names are snake_case.
+6. **Analytics** (`src/analytics/`): Standardized event system supporting PostHog, Mixpanel, Clarity, GA4, and self-hosted OpenPanel (`src/analytics/providers/openpanel.ts`, first-party `/_e` path, enabled by `NEXT_PUBLIC_OPENPANEL_CLIENT_ID`). Import from `@/analytics`. Uses `events.{namespace}.{action}()` pattern with `setPageContext()` per page. All event/property names are snake_case. `src/analytics/route.ts` (`classifyRoute`) adds `page_type`, `content_group`, `state_slug` and entity ids from the URL to every event; `AnalyticsTracker` (mounted in `src/providers/index.tsx`) sends page_viewed, scroll_depth, page_engaged, page_engagement, content_read, file_downloaded, error_occurred and web_vital. Pass `{ openPanelOnly: true }` to `track()` for high-volume events.
 
 7. **Path alias**: `@/*` maps to `src/*` (tsconfig paths). Payload config accessed via `@payload-config`.
 
