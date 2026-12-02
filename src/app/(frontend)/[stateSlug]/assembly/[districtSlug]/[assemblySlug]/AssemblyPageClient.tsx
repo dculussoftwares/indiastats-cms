@@ -210,6 +210,15 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
     })
   }, [])
 
+  const earlierSeatNote = (
+    <EarlierSeatNote
+      stateSlug={stateSlug}
+      boundaryYears={state.formerBoundaryYears ?? []}
+      earlierSeat={data.earlierSeat}
+      isNewSeat={data.isNewSeat}
+    />
+  )
+
   return (
     <div className="container py-8">
       {/* Back Button */}
@@ -362,20 +371,17 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
         </section>
       )}
 
-      {/* Past Winning histories */}
-      {data.electionHistory.length > 0 && (
+      {/* Past Winning histories (the earlier-seat note is shown even when there is no current history) */}
+      {data.electionHistory.length > 0 ? (
         <section className="mb-8">
           <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
             Past Winning Histories in {cleanAssemblyName}
           </h2>
           <PastWinningHistories electionHistory={data.electionHistory} />
-          <EarlierSeatNote
-            stateSlug={stateSlug}
-            boundaryYears={state.formerBoundaryYears ?? []}
-            earlierSeat={data.earlierSeat}
-            isNewSeat={data.isNewSeat}
-          />
+          {earlierSeatNote}
         </section>
+      ) : (
+        (data.earlierSeat || data.isNewSeat) && <section className="mb-8">{earlierSeatNote}</section>
       )}
 
       {/* Winning histories */}

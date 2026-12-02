@@ -62,7 +62,11 @@ RENAMED = {309: 153}
 def main():
     old02, old07, cur = load(2002), load(2007), load(2012)
 
-    # 1. numbering check
+    # 1. numbering check. Both years must list exactly the same seat numbers: refuse to build otherwise.
+    if set(old02) != set(old07):
+        print(f"ERROR: seat numbers differ between 2002 and 2007: only 2002 {sorted(set(old02) - set(old07))}, "
+              f"only 2007 {sorted(set(old07) - set(old02))}", file=sys.stderr)
+        sys.exit(1)
     mismatch = []
     for no in sorted(set(old02) | set(old07)):
         n2, n7 = old02.get(no), old07.get(no)

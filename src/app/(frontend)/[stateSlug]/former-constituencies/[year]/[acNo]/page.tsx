@@ -37,16 +37,28 @@ export default async function FormerSeatPage({ params }: Props) {
   const found = resolve(stateSlug, year, acNo)
   if (!found) notFound()
   const { state, y, no } = found
-  const results = await Promise.all(
+  // the requested year is required; a failure loading another year only drops that year
+  const settled = await Promise.allSettled(
     (state.formerBoundaryYears ?? []).map(async (yr) => ({ year: yr, seat: await getFormerSeat(state.code, yr, no) })),
   )
+  const results = settled.flatMap((r, i) => {
+    if (r.status === 'fulfilled') return [r.value]
+    const yr = (state.formerBoundaryYears ?? [])[i]
+    if (yr === y) throw r.reason
+    console.error(`former seat ${state.code} ${yr} #${no}: could not load`, r.reason)
+    return []
+  })
   const years = results.flatMap((r) =>
     r.seat ? [{ year: r.year, seat: r.seat, incompleteNote: INCOMPLETE_SEATS[`${state.code}-${r.year}-${no}`] }] : [],
   )
   // the URL year must itself have data for this seat
   if (!years.some((r) => r.year === y)) notFound()
   const seatName = years.find((r) => r.year === y)!.seat.name
-  const currentSeatLink = await getCurrentSeatLink(stateSlug, state.code, no)
+  // optional link: if the lookup fails the results still render without it
+  const currentSeatLink = await getCurrentSeatLink(stateSlug, state.code, no).catch((err) => {
+    console.error(`former seat ${state.code} #${no}: current seat link lookup failed`, err)
+    return null
+  })
 
   return (
     <>
