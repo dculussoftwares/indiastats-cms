@@ -33,6 +33,32 @@ def spell(name):
     return s
 
 
+# Hand-checked on 2026-12-02 against Wikipedia constituency pages (MLA tables) and our own 2002/2007
+# winners. A pair is accepted only when the named winner of the old seat equals the MLA listed for the
+# same-named seat in at least one of the two elections, with the same district where stated.
+# current ac_no: (old ac_no, evidence)
+REVIEWED = {
+    17: (5, "2007 winner (Sheesh Ram, BSP)"),
+    29: (15, "2002 and 2007 winners"),
+    80: (354, "2002 and 2007 winners"),
+    109: (321, "2002 winner (Sandhya Katheriya)"),
+    121: (37, "2002 and 2007 winners (Bareilly); old 127 is Barabanki and old 258 Allahabad"),
+    151: (60, "2002 winner (Narendra Singh Verma, BJP)"),
+    162: (76, "2007 winner (Kuldeep Singh Sengar, SP), Unnao"),
+    225: (315, "2002 and 2007 winners (Jhansi)"),
+    240: (268, "2002 and 2007 winners (Fatehpur); old 128 does not match"),
+    267: (129, "2007 winner (Amresh Kumar, BSP), Barabanki; old 153 is Rudhauli (Basti)"),
+    271: (122, "2002 winner (Abbas Ali Zaidi, SP), Ayodhya"),
+    355: (203, "2002 and 2007 winners (Mau)"),
+    358: (205, "2002 winner (Ghoora Ram, BSP), Ballia"),
+    359: (208, "2002 and 2007 winners (Ballia)"),
+    373: (218, "2002 and 2007 winners (Ghazipur)"),
+}
+# Checked and NOT same-name: Rudhauli (309) was called Ramnagar (old 153) before 2008, so it is a rename.
+# Left unresolved (sources inconclusive): Mant, Dhaurahra, Karachhana, Kaptanganj, Shahabad.
+RENAMED = {309: 153}
+
+
 def main():
     old02, old07, cur = load(2002), load(2007), load(2012)
 
@@ -91,11 +117,29 @@ def main():
                               "formerSeatNo": best, "formerName": old[best][0], "reason": "similar-name"})
             matched_cur.add(c)
 
+    # 4. hand-checked decisions override the automatic result for those seats
+    for c, (o, why) in REVIEWED.items():
+        cn, cr = cur[c]
+        on, orr, _ = old[o]
+        kind = "exact" if norm(cn) in {norm(on), norm(old07[o][0])} else "spelling"
+        uncertain[:] = [u for u in uncertain if u["currentAssemblyId"] != f"up-ac{c:03d}"]
+        matches[:] = [m for m in matches if m["currentNo"] != c]
+        entry = {"currentAssemblyId": f"up-ac{c:03d}", "currentNo": c, "currentName": cn, "formerSeatNo": o,
+                 "formerName": on, "match": kind, "reviewed": why}
+        if cr != orr:
+            entry.update({"reservationChanged": True, "formerReservation": orr, "currentReservation": cr})
+        matches.append(entry)
+        matched_cur.add(c)
+    for c, o in RENAMED.items():
+        uncertain[:] = [u for u in uncertain if u["currentAssemblyId"] != f"up-ac{c:03d}"]
+        uncertain.append({"currentAssemblyId": f"up-ac{c:03d}", "currentName": cur[c][0], "formerSeatNo": o,
+                          "formerName": old[o][0], "reason": "renamed"})
+
     new_seats = sorted(f"up-ac{c:03d}" for c in cur if c not in matched_cur)
     matches.sort(key=lambda m: m["currentNo"])
     # reorder keys per spec
     matches = [{k: m[k] for k in ("currentAssemblyId", "currentNo", "currentName", "formerSeatNo", "formerName", "match",
-                    "reservationChanged", "formerReservation", "currentReservation") if k in m} for m in matches]
+                    "reservationChanged", "formerReservation", "currentReservation", "reviewed") if k in m} for m in matches]
     uncertain.sort(key=lambda u: (u["currentAssemblyId"], u["formerSeatNo"]))
 
     data = {

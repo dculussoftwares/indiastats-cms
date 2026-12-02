@@ -71,6 +71,18 @@
       "match": "exact"
     },
     {
+      "currentAssemblyId": "up-ac017",
+      "currentNo": 17,
+      "currentName": "Najibabad",
+      "formerSeatNo": 5,
+      "formerName": "NAZIBABAD",
+      "match": "spelling",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN",
+      "reviewed": "2007 winner (Sheesh Ram, BSP)"
+    },
+    {
       "currentAssemblyId": "up-ac018",
       "currentNo": 18,
       "currentName": "Nagina",
@@ -125,6 +137,15 @@
       "formerSeatNo": 18,
       "formerName": "MORADABAD RURAL",
       "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac029",
+      "currentNo": 29,
+      "currentName": "Kundarki",
+      "formerSeatNo": 15,
+      "formerName": "KUNDERKI",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners"
     },
     {
       "currentAssemblyId": "up-ac031",
@@ -439,6 +460,15 @@
       "match": "exact"
     },
     {
+      "currentAssemblyId": "up-ac080",
+      "currentNo": 80,
+      "currentName": "Sikandra Rao",
+      "formerSeatNo": 354,
+      "formerName": "SIKANDARA RAO",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners"
+    },
+    {
       "currentAssemblyId": "up-ac081",
       "currentNo": 81,
       "currentName": "Chhata",
@@ -608,6 +638,15 @@
       "match": "exact"
     },
     {
+      "currentAssemblyId": "up-ac109",
+      "currentNo": 109,
+      "currentName": "Kishani",
+      "formerSeatNo": 321,
+      "formerName": "KISHNI",
+      "match": "spelling",
+      "reviewed": "2002 winner (Sandhya Katheriya)"
+    },
+    {
       "currentAssemblyId": "up-ac110",
       "currentNo": 110,
       "currentName": "Karhal",
@@ -676,6 +715,15 @@
       "formerSeatNo": 38,
       "formerName": "BHOJIPURA",
       "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac121",
+      "currentNo": 121,
+      "currentName": "Nawabganj",
+      "formerSeatNo": 37,
+      "formerName": "NAWABGANJ",
+      "match": "exact",
+      "reviewed": "2002 and 2007 winners (Bareilly); old 127 is Barabanki and old 258 Allahabad"
     },
     {
       "currentAssemblyId": "up-ac122",
@@ -850,6 +898,15 @@
       "match": "exact"
     },
     {
+      "currentAssemblyId": "up-ac151",
+      "currentNo": 151,
+      "currentName": "Mahmoodabad",
+      "formerSeatNo": 60,
+      "formerName": "MAHMUDABAD",
+      "match": "spelling",
+      "reviewed": "2002 winner (Narendra Singh Verma, BJP)"
+    },
+    {
       "currentAssemblyId": "up-ac152",
       "currentNo": 152,
       "currentName": "Sidhauli",
@@ -883,6 +940,15 @@
       "formerSeatNo": 68,
       "formerName": "SANDILA",
       "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac162",
+      "currentNo": 162,
+      "currentName": "Bangermau",
+      "formerSeatNo": 76,
+      "formerName": "BANGARMAU",
+      "match": "spelling",
+      "reviewed": "2007 winner (Kuldeep Singh Sengar, SP), Unnao"
     },
     {
       "currentAssemblyId": "up-ac163",
@@ -1253,6 +1319,15 @@
       "match": "exact"
     },
     {
+      "currentAssemblyId": "up-ac225",
+      "currentNo": 225,
+      "currentName": "Garautha",
+      "formerSeatNo": 315,
+      "formerName": "GAROUTHA",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners (Jhansi)"
+    },
+    {
       "currentAssemblyId": "up-ac226",
       "currentNo": 226,
       "currentName": "Lalitpur",
@@ -1370,6 +1445,15 @@
       "formerSeatNo": 270,
       "formerName": "BINDKI",
       "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac240",
+      "currentNo": 240,
+      "currentName": "Fatehpur",
+      "formerSeatNo": 268,
+      "formerName": "FATEHPUR",
+      "match": "exact",
+      "reviewed": "2002 and 2007 winners (Fatehpur); old 128 does not match"
     },
     {
       "currentAssemblyId": "up-ac243",
@@ -1526,12 +1610,30 @@
       "currentReservation": "SC"
     },
     {
+      "currentAssemblyId": "up-ac267",
+      "currentNo": 267,
+      "currentName": "Ram Nagar",
+      "formerSeatNo": 129,
+      "formerName": "RAMNAGAR",
+      "match": "exact",
+      "reviewed": "2007 winner (Amresh Kumar, BSP), Barabanki; old 153 is Rudhauli (Basti)"
+    },
+    {
       "currentAssemblyId": "up-ac270",
       "currentNo": 270,
       "currentName": "Dariyabad",
       "formerSeatNo": 123,
       "formerName": "DARIYABAD",
       "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac271",
+      "currentNo": 271,
+      "currentName": "Rudauli",
+      "formerSeatNo": 122,
+      "formerName": "RUDAULI",
+      "match": "exact",
+      "reviewed": "2002 winner (Abbas Ali Zaidi, SP), Ayodhya"
     },
     {
       "currentAssemblyId": "up-ac272",
@@ -1990,12 +2092,42 @@
       "match": "exact"
     },
     {
+      "currentAssemblyId": "up-ac355",
+      "currentNo": 355,
+      "currentName": "Muhammadabad- Gohna (SC)",
+      "formerSeatNo": 203,
+      "formerName": "MOHAMMADABAD GOHNA",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners (Mau)"
+    },
+    {
       "currentAssemblyId": "up-ac356",
       "currentNo": 356,
       "currentName": "Mau",
       "formerSeatNo": 204,
       "formerName": "MAU",
       "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac358",
+      "currentNo": 358,
+      "currentName": "Rasara",
+      "formerSeatNo": 205,
+      "formerName": "RASRA",
+      "match": "spelling",
+      "reservationChanged": true,
+      "formerReservation": "SC",
+      "currentReservation": "GEN",
+      "reviewed": "2002 winner (Ghoora Ram, BSP), Ballia"
+    },
+    {
+      "currentAssemblyId": "up-ac359",
+      "currentNo": 359,
+      "currentName": "Sikanderpur",
+      "formerSeatNo": 208,
+      "formerName": "SIKANDARPUR",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners (Ballia)"
     },
     {
       "currentAssemblyId": "up-ac362",
@@ -2050,6 +2182,15 @@
       "formerSeatNo": 236,
       "formerName": "KERAKAT",
       "match": "exact"
+    },
+    {
+      "currentAssemblyId": "up-ac373",
+      "currentNo": 373,
+      "currentName": "Jakhanian",
+      "formerSeatNo": 218,
+      "formerName": "JAKHANIA",
+      "match": "spelling",
+      "reviewed": "2002 and 2007 winners (Ghazipur)"
     },
     {
       "currentAssemblyId": "up-ac374",
@@ -2209,24 +2350,10 @@
       "reason": "similar-name"
     },
     {
-      "currentAssemblyId": "up-ac017",
-      "currentName": "Najibabad",
-      "formerSeatNo": 5,
-      "formerName": "NAZIBABAD",
-      "reason": "similar-name"
-    },
-    {
       "currentAssemblyId": "up-ac019",
       "currentName": "Barhapur",
       "formerSeatNo": 140,
       "formerName": "BALRAMPUR",
-      "reason": "similar-name"
-    },
-    {
-      "currentAssemblyId": "up-ac029",
-      "currentName": "Kundarki",
-      "formerSeatNo": 15,
-      "formerName": "KUNDERKI",
       "reason": "similar-name"
     },
     {
@@ -2244,13 +2371,6 @@
       "reason": "similar-name"
     },
     {
-      "currentAssemblyId": "up-ac080",
-      "currentName": "Sikandra Rao",
-      "formerSeatNo": 354,
-      "formerName": "SIKANDARA RAO",
-      "reason": "similar-name"
-    },
-    {
       "currentAssemblyId": "up-ac082",
       "currentName": "Mant",
       "formerSeatNo": 349,
@@ -2265,45 +2385,10 @@
       "reason": "similar-name"
     },
     {
-      "currentAssemblyId": "up-ac109",
-      "currentName": "Kishani",
-      "formerSeatNo": 321,
-      "formerName": "KISHNI",
-      "reason": "similar-name"
-    },
-    {
-      "currentAssemblyId": "up-ac121",
-      "currentName": "Nawabganj",
-      "formerSeatNo": 37,
-      "formerName": "NAWABGANJ",
-      "reason": "ambiguous"
-    },
-    {
-      "currentAssemblyId": "up-ac121",
-      "currentName": "Nawabganj",
-      "formerSeatNo": 127,
-      "formerName": "NAWABGANJ",
-      "reason": "ambiguous"
-    },
-    {
-      "currentAssemblyId": "up-ac121",
-      "currentName": "Nawabganj",
-      "formerSeatNo": 258,
-      "formerName": "NAWABGANJ",
-      "reason": "ambiguous"
-    },
-    {
       "currentAssemblyId": "up-ac141",
       "currentName": "Dhaurahra",
       "formerSeatNo": 57,
       "formerName": "DHAUREHRA",
-      "reason": "similar-name"
-    },
-    {
-      "currentAssemblyId": "up-ac151",
-      "currentName": "Mahmoodabad",
-      "formerSeatNo": 60,
-      "formerName": "MAHMUDABAD",
       "reason": "similar-name"
     },
     {
@@ -2319,13 +2404,6 @@
       "formerSeatNo": 73,
       "formerName": "SHAHABAD",
       "reason": "ambiguous"
-    },
-    {
-      "currentAssemblyId": "up-ac162",
-      "currentName": "Bangermau",
-      "formerSeatNo": 76,
-      "formerName": "BANGARMAU",
-      "reason": "similar-name"
     },
     {
       "currentAssemblyId": "up-ac179",
@@ -2349,27 +2427,6 @@
       "reason": "similar-name"
     },
     {
-      "currentAssemblyId": "up-ac225",
-      "currentName": "Garautha",
-      "formerSeatNo": 315,
-      "formerName": "GAROUTHA",
-      "reason": "similar-name"
-    },
-    {
-      "currentAssemblyId": "up-ac240",
-      "currentName": "Fatehpur",
-      "formerSeatNo": 128,
-      "formerName": "FATEHPUR",
-      "reason": "ambiguous"
-    },
-    {
-      "currentAssemblyId": "up-ac240",
-      "currentName": "Fatehpur",
-      "formerSeatNo": 268,
-      "formerName": "FATEHPUR",
-      "reason": "ambiguous"
-    },
-    {
       "currentAssemblyId": "up-ac260",
       "currentName": "Karachhana",
       "formerSeatNo": 252,
@@ -2377,32 +2434,11 @@
       "reason": "similar-name"
     },
     {
-      "currentAssemblyId": "up-ac267",
-      "currentName": "Ram Nagar",
-      "formerSeatNo": 129,
-      "formerName": "RAMNAGAR",
-      "reason": "ambiguous"
-    },
-    {
-      "currentAssemblyId": "up-ac267",
-      "currentName": "Ram Nagar",
-      "formerSeatNo": 153,
-      "formerName": "RAMNAGAR",
-      "reason": "ambiguous"
-    },
-    {
       "currentAssemblyId": "up-ac269",
       "currentName": "Zaidpur",
       "formerSeatNo": 220,
       "formerName": "SAIDPUR",
       "reason": "similar-name"
-    },
-    {
-      "currentAssemblyId": "up-ac271",
-      "currentName": "Rudauli",
-      "formerSeatNo": 122,
-      "formerName": "RUDAULI",
-      "reason": "ambiguous"
     },
     {
       "currentAssemblyId": "up-ac279",
@@ -2428,9 +2464,9 @@
     {
       "currentAssemblyId": "up-ac309",
       "currentName": "Rudhauli",
-      "formerSeatNo": 122,
-      "formerName": "RUDAULI",
-      "reason": "ambiguous"
+      "formerSeatNo": 153,
+      "formerName": "RAMNAGAR",
+      "reason": "renamed"
     },
     {
       "currentAssemblyId": "up-ac329",
@@ -2440,38 +2476,10 @@
       "reason": "similar-name"
     },
     {
-      "currentAssemblyId": "up-ac355",
-      "currentName": "Muhammadabad- Gohna (SC)",
-      "formerSeatNo": 203,
-      "formerName": "MOHAMMADABAD GOHNA",
-      "reason": "similar-name"
-    },
-    {
-      "currentAssemblyId": "up-ac358",
-      "currentName": "Rasara",
-      "formerSeatNo": 205,
-      "formerName": "RASRA",
-      "reason": "similar-name"
-    },
-    {
-      "currentAssemblyId": "up-ac359",
-      "currentName": "Sikanderpur",
-      "formerSeatNo": 208,
-      "formerName": "SIKANDARPUR",
-      "reason": "similar-name"
-    },
-    {
       "currentAssemblyId": "up-ac371",
       "currentName": "Zafrabad",
       "formerSeatNo": 213,
       "formerName": "ZAHOORABAD",
-      "reason": "similar-name"
-    },
-    {
-      "currentAssemblyId": "up-ac373",
-      "currentName": "Jakhanian",
-      "formerSeatNo": 218,
-      "formerName": "JAKHANIA",
       "reason": "similar-name"
     },
     {
