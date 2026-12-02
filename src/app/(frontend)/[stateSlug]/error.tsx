@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react'
 
+import { track } from '@/analytics'
+
 interface Props {
   error: Error & { digest?: string }
   reset: () => void
@@ -10,6 +12,12 @@ interface Props {
 export default function StateError({ error, reset }: Props) {
   useEffect(() => {
     console.error('State page error:', error)
+    track('error_occurred', {
+      page_name: 'State page error',
+      error_type: 'render_error',
+      error_message: String(error?.message ?? '').slice(0, 200),
+      error_digest: error?.digest,
+    })
   }, [error])
 
   return (
@@ -21,7 +29,10 @@ export default function StateError({ error, reset }: Props) {
         We could not load this page. Please try again.
       </p>
       <button
-        onClick={reset}
+        onClick={() => {
+          track('error_retry_clicked', { page_name: 'State page error', error_digest: error?.digest })
+          reset()
+        }}
         className="px-4 py-2 bg-red-600 text-white rounded text-sm font-medium hover:bg-red-700 transition-colors"
       >
         Try again

@@ -1,17 +1,17 @@
 # Graph Report - indiastats-cms  (2026-12-02)
 
 ## Corpus Check
-- 482 files · ~897,991 words
+- 485 files · ~900,194 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 71 file(s) not represented in the graph (top: .xls 30, .csv 21, (none) 7)
 
 ## Summary
-- 2871 nodes · 7224 edges · 132 communities (117 shown, 15 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 114 edges (avg confidence: 0.87)
+- 2894 nodes · 7272 edges · 149 communities (129 shown, 20 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 115 edges (avg confidence: 0.87)
 - Token cost: 310,324 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fc66ed47`
+- Built from commit: `67c3796a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,25 +25,25 @@
 - Payload Config and Collections
 - Dev Package Dependencies
 - Card
-- CasteDemographicsClient.tsx
+- lucide-react
 - XCardPreview.tsx
 - Layout and Select Controls
 - cn
 - AdSense Import Workflow
 - openpanel.ts
-- ui.ts
+- [pageNumber]/page.tsx
 - AssemblyMap/index.tsx
 - Label
 - MapInner.tsx
 - getServerSideURL
 - Election Data Tables
-- booths/page.tsx
+- getStateBySlug
 - CMS Seed Data
-- ElectionPredictionMap/index.tsx
+- ElectionResultsMap/index.tsx
 - Rich Text and Links
 - Multi-State Design Specs
 - JsonLd.tsx
-- Button
+- trackViewed
 - Batch Blog Seeding
 - Wikipedia Scraper Agents
 - Post
@@ -59,15 +59,15 @@
 - Docker Compose Services
 - Payload Plugins
 - Wikitext Parsing
-- election-data-table/route.ts
+- ElectionPredictionMap/index.tsx
 - Package Scripts
-- trackClicked
-- MostWinningPartiesCard/index.tsx
+- Posts/index.ts
+- AnalyticsTracker.tsx
 - ECI Live Results Scraper
 - Media Components and Heroes
 - ImportPredictions/index.tsx
 - AdSense to OpenPanel Script
-- X Post Test Script
+- ElectionInsightsPanel/index.tsx
 - node_modules_types_react_index_d_usestate
 - Pages/index.ts
 - election-results Route Uses stateConfig.electionYears
@@ -79,23 +79,23 @@
 - Wiki Flow Orchestration
 - SEO Blog Expansion Plan
 - Before/After Comparison - Multi-State Fix
-- Initial Blog Seeding
+- dotenv
 - events/index.ts
-- [[...segments]]/not-found.tsx
+- (payload)/layout.tsx
 - Wikidata Queries
 - Schema Migration Job
 - Deploy Workflow Steps
 - AdSense OAuth Script
-- (frontend)/layout.tsx
-- HeaderTheme/index.tsx
+- Country/index.tsx
+- node_modules_types_react_index_d
 - layout.ts
 - extract_2017.py
 - Deploy Job Permissions
 - [pageSlug]/page.tsx
-- node_modules_types_react_index_d
+- (home)/page.tsx
 - Build and Push Job
 - Multi-State Implementation Fix Summary
-- dashboard/page.tsx
+- states/index.ts
 - ci.yml
 - Uttar Pradesh Data Availability Report
 - Remotion Reel Video
@@ -112,7 +112,7 @@
 - Workflow Change Detection
 - Workflow Triggers
 - Database Baseline Migration
-- FormerSeatView.tsx
+- electionResults.ts
 - Prettier Config
 - extract_2002.py
 - Update Predictor API
@@ -132,28 +132,45 @@
 - check_form20.py
 - tracker.ts
 - [...slug]/route.ts
-- trackImpression
+- stateCodeToSlug
 - seed-up-election-history.mts
 - next.config.js
 - build_seat_map.py
 - seed-up-election-history-historical.mts
 - import-election-predictions.mts
-- dotenv
+- seed-blog-post-images.mts
 - Request for the missing 2002 Uttar Pradesh result page (seat 403)
-- (x-card)/layout.tsx
-- (payload)/layout.tsx
+- Theme/index.tsx
+- former-constituencies/[year]/page.tsx
+- election-results/page.tsx
+- QuickViewContent.tsx
+- IndiaStats.org SEO Audit 2026
+- State Configuration System (StateConfig registry)
+- push-db-schema.ts
+- CrewAI ConstituencyFlow Pipeline
 - parse_summaries
+- vitest
+- assembly-map/page.tsx
+- caste-demographics/page.tsx
+- StateConfig Extension (historyStartYear, partyNameMap, hashtags, labels)
+- node_modules_types_react_index_d_useref
+- fix-authors-schema.mts
+- @playwright/test
+- assemblyRouting.ts
+- Footer/config.ts
+- @radix-ui/react-dialog
+- pnpm
 
 ## God Nodes (most connected - your core abstractions)
-1. `payload` - 121 edges
-2. `next` - 121 edges
+1. `next` - 122 edges
+2. `payload` - 121 edges
 3. `Card()` - 91 edges
 4. `CardContent()` - 91 edges
 5. `cn()` - 86 edges
 6. `getPartyColor()` - 77 edges
 7. `getServerSideURL()` - 60 edges
 8. `lucide-react` - 58 edges
-9. `trackClicked()` - 53 edges
+9. `trackClicked()` - 51 edges
 10. `getStateBySlug()` - 46 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -169,128 +186,128 @@
   docs/archive/MULTI_STATE_ISSUES_ANALYSIS.md → src/components/providers/StateProvider.tsx
 
 ## Import Cycles
-- 2-file cycle: `src/blocks/CallToAction/Component.tsx -> src/components/RichText/index.tsx -> src/blocks/CallToAction/Component.tsx`
 - 2-file cycle: `src/blocks/Banner/Component.tsx -> src/components/RichText/index.tsx -> src/blocks/Banner/Component.tsx`
 - 2-file cycle: `src/blocks/MediaBlock/Component.tsx -> src/components/RichText/index.tsx -> src/blocks/MediaBlock/Component.tsx`
+- 2-file cycle: `src/blocks/CallToAction/Component.tsx -> src/components/RichText/index.tsx -> src/blocks/CallToAction/Component.tsx`
 
 ## Hyperedges (group relationships)
 - **Blog Batch 2 Publishing Pipeline** — docs_superpowers_plans_2026_07_07_tn_up_seo_blog_posts_lexical_helpers, docs_superpowers_plans_2026_07_07_tn_up_seo_blog_posts_seed_script, docs_superpowers_plans_2026_07_07_tn_up_seo_blog_posts_pexels_script [EXTRACTED 1.00]
 - **New State Onboarding (config, assets, data sourcing)** — docs_adding_new_state_state_config_file, docs_adding_new_state_geojson_map, docs_adding_new_state_statecode_partitioning, data_scraper_readme_agent_pipeline, docs_superpowers_plans_2026_06_02_remove_hardcoded_data_single_source_of_truth [INFERRED 0.75]
 - **Config-Driven Multi-State Rollout** — docs_superpowers_specs_2026_06_02_remove_hardcoded_data_design_stateconfig, docs_uttar_pradesh_data_requirements_up_state_config, docs_superpowers_specs_2026_06_24_multi_state_home_dashboard_design_browse_by_state, docs_superpowers_specs_2026_06_24_multi_state_home_dashboard_design_bloc_cards [INFERRED 0.85]
 
-## Communities (132 total, 15 thin omitted)
+## Communities (149 total, 20 thin omitted)
 
 ### Community 0 - "analytics/index.ts"
 Cohesion: 0.17
-Nodes (21): BUTTON_NAMES, ButtonName, CONTENT_TYPES, ContentType, ERROR_SEVERITY, ERROR_TYPES, ErrorSeverity, ErrorType (+13 more)
+Nodes (22): BUTTON_NAMES, ButtonName, CONTENT_TYPES, ContentType, ERROR_SEVERITY, ERROR_TYPES, ErrorSeverity, ErrorType (+14 more)
 
 ### Community 1 - "getPartyColor"
-Cohesion: 0.09
-Nodes (56): GET(), getElectionAnalysis, ClosestMarginByPartyCard(), ContestIntensityCard(), DistrictDominanceCard(), DepositGauge(), LostDepositsCard(), PluralityWinnersCard() (+48 more)
+Cohesion: 0.11
+Nodes (39): GET(), getElectionAnalysis, ContestIntensityCard(), DistrictDominanceCard(), VoteToSeatChart(), ElectionAnalysisClient(), ElectionAnalysisClientProps, ConstituencyLeaderboard() (+31 more)
 
 ### Community 2 - "AssemblyPageClient.tsx"
 Cohesion: 0.05
-Nodes (46): AllianceData, AssemblyData, AssemblyPageClient(), AssemblyPageClientProps, Candidate, CasteData, ElectionYear, formatNumber() (+38 more)
+Nodes (41): AllianceData, AssemblyData, AssemblyPageClient(), AssemblyPageClientProps, Candidate, CasteData, ElectionYear, formatNumber() (+33 more)
 
 ### Community 3 - "Payload Generated Types"
 Cohesion: 0.03
-Nodes (65): Alliance, AlliancesSelect, ArchiveBlockSelect, AssembliesSelect, Assembly, Auth, AuthorsSelect, Booth (+57 more)
+Nodes (67): Alliance, AlliancesSelect, ArchiveBlockSelect, AssembliesSelect, Assembly, Auth, AuthorsSelect, Booth (+59 more)
 
 ### Community 4 - "electionPredictions.ts"
-Cohesion: 0.06
-Nodes (49): GET(), revalidate, AssemblyMapPage(), generateMetadata(), getCasteData(), getMapStats(), Props, revalidate (+41 more)
+Cohesion: 0.10
+Nodes (28): GET(), revalidate, ElectionPredictionsListingPage(), generateMetadata(), Props, revalidate, PredictorRedirectPage(), Props (+20 more)
 
 ### Community 5 - "Runtime Package Dependencies"
 Cohesion: 0.04
-Nodes (45): dependencies, cross-env@^7.0.3, graphql@^16.8.2, html-to-image@1.11.13, leaflet@1.9.4, lucide-react@^0.378.0, @microsoft/clarity@1.0.2, next@15.4.10 (+37 more)
+Nodes (53): dependencies, class-variance-authority@^0.7.0, clsx@^2.1.1, cross-env@^7.0.3, geist@^1.3.0, graphql@^16.8.2, html-to-image@1.11.13, leaflet@1.9.4 (+45 more)
 
 ### Community 6 - "Payload Config and Collections"
-Cohesion: 0.06
-Nodes (32): payload, main(), anyone(), authenticated(), isAuthenticated, maxDuration, Alliances, Assemblies (+24 more)
+Cohesion: 0.07
+Nodes (26): payload, main(), anyone(), authenticated(), isAuthenticated, Alliances, Assemblies, Authors (+18 more)
 
 ### Community 7 - "Dev Package Dependencies"
-Cohesion: 0.05
-Nodes (53): description, devDependencies, autoprefixer@^10.4.19, copyfiles@^2.4.1, eslint@^9.16.0, eslint-config-next@15.4.7, @eslint/eslintrc@^3.2.0, jsdom@26.1.0 (+45 more)
+Cohesion: 0.06
+Nodes (45): description, devDependencies, autoprefixer@^10.4.19, copyfiles@^2.4.1, eslint@^9.16.0, eslint-config-next@15.4.7, @eslint/eslintrc@^3.2.0, jsdom@26.1.0 (+37 more)
 
 ### Community 8 - "Card"
 Cohesion: 0.07
-Nodes (60): lucide-react, Booth, BoothPageClient(), BoothPageClientProps, AllianceData, Assembly, CasteData, DistrictData (+52 more)
+Nodes (49): recharts, VotesSharesChart, Booth, BoothPageClient(), BoothPageClientProps, CasteData, CasteDemographicsClient(), renderCasteCell() (+41 more)
 
-### Community 9 - "CasteDemographicsClient.tsx"
-Cohesion: 0.17
-Nodes (8): @radix-ui/react-tooltip@1.2.8, @radix-ui/react-tooltip, CasteData, renderCasteCell(), CasteDemographicsClientProps, RANK_COLORS, renderCasteCell(), TooltipContent
+### Community 9 - "lucide-react"
+Cohesion: 0.16
+Nodes (26): lucide-react, ClosestMarginByPartyCard(), DepositGauge(), LostDepositsCard(), PluralityWinnersCard(), RunnerUpCard(), SecondPlaceCard(), SecondPlaceGauge() (+18 more)
 
 ### Community 10 - "XCardPreview.tsx"
-Cohesion: 0.21
-Nodes (47): Badge(), BlocSection(), cardBase, CardData, CASTE_COLORS, CasteSection(), cleanName(), deriveStats() (+39 more)
+Cohesion: 0.14
+Nodes (65): Badge(), BlocSection(), cardBase, CardData, CASTE_COLORS, CasteSection(), cleanName(), deriveStats() (+57 more)
 
 ### Community 11 - "Layout and Select Controls"
-Cohesion: 0.21
-Nodes (13): Logo(), Props, Footer(), POLICY_LINKS, HeaderClient(), HeaderClientProps, Header(), HeaderNav() (+5 more)
+Cohesion: 0.23
+Nodes (11): Logo(), Props, Footer(), POLICY_LINKS, HeaderClient(), Header(), HeaderNav(), useCommandPalette() (+3 more)
 
 ### Community 12 - "cn"
 Cohesion: 0.16
-Nodes (23): Pagination(), CardDescription(), CardFooter(), Checkbox(), Pagination(), PaginationContent(), PaginationEllipsis(), PaginationItem() (+15 more)
+Nodes (21): metadata, XCardLayout(), CardPostData, Props, Pagination(), ButtonProps, buttonVariants, CardDescription() (+13 more)
 
 ### Community 13 - "AdSense Import Workflow"
 Cohesion: 0.04
 Nodes (44): concurrency, cancel-in-progress, group, description, required, type, ADSENSE_ACCOUNT, ADSENSE_IMPORT_START_DATE (+36 more)
 
 ### Community 14 - "openpanel.ts"
-Cohesion: 0.15
-Nodes (16): @openpanel/nextjs@1.5.4, @openpanel/nextjs, getOp(), isOpenPanelEnabled(), OPENPANEL_API_URL, OPENPANEL_CLIENT_ID, OPENPANEL_DNT_FILTER, OPENPANEL_OPTIONS (+8 more)
+Cohesion: 0.16
+Nodes (15): getOp(), isOpenPanelEnabled(), OPENPANEL_API_URL, OPENPANEL_CLIENT_ID, OPENPANEL_DNT_FILTER, OPENPANEL_OPTIONS, OPENPANEL_SCRIPT_URL, openPanelAllowed() (+7 more)
 
-### Community 15 - "ui.ts"
-Cohesion: 0.15
-Nodes (14): clsx@^2.1.1, clsx, Page(), ArchiveBlock(), RelatedPosts(), RelatedPostsProps, Card(), CardPostData (+6 more)
+### Community 15 - "[pageNumber]/page.tsx"
+Cohesion: 0.17
+Nodes (13): PageClient(), dynamic, Page(), Args, generateMetadata(), Page(), revalidate, ArchiveBlock() (+5 more)
 
 ### Community 16 - "AssemblyMap/index.tsx"
 Cohesion: 0.08
-Nodes (32): react-leaflet@5.0.0, react-leaflet, ElectionResultsLoading(), StateLoading(), AssemblyMap(), getAssemblyId(), handleAssemblySearch(), styleFeature() (+24 more)
+Nodes (32): AllianceSeat, AllianceSummary(), AllianceSummaryProps, AssemblyMap(), getAssemblyId(), handleAssemblySearch(), styleFeature(), AssemblyMapProps (+24 more)
 
 ### Community 17 - "Label"
-Cohesion: 0.21
-Nodes (20): @payloadcms/plugin-form-builder, react-hook-form, Checkbox(), Country(), countryOptions, Email(), Error(), Message() (+12 more)
+Cohesion: 0.16
+Nodes (22): @payloadcms/plugin-form-builder, react-hook-form, Checkbox(), FormBlockType, Email(), Error(), fields, Message() (+14 more)
 
 ### Community 18 - "MapInner.tsx"
-Cohesion: 0.22
-Nodes (12): TamilNaduGeoJson, ElectionAnalysisMap, MapSkeleton(), acToId(), ConstituencyPopup(), ElectionAnalysisMapInner(), ElectionAnalysisMapProps, GeoLayer() (+4 more)
+Cohesion: 0.11
+Nodes (21): react-leaflet@5.0.0, react-leaflet, TamilNaduGeoJson, acToId(), ConstituencyPopup(), ElectionAnalysisMapInner(), GeoLayer(), L (+13 more)
 
 ### Community 19 - "getServerSideURL"
 Cohesion: 0.07
-Nodes (34): next-sitemap, baseUrl, metadata, baseUrl, getHomePageData, HomePage(), metadata, baseUrl (+26 more)
+Nodes (32): baseUrl, metadata, Args, PageClient(), PostAnalytics, dynamic, generateMetadata(), Post() (+24 more)
 
 ### Community 20 - "Election Data Tables"
-Cohesion: 0.10
-Nodes (32): Common Properties (all `trackViewed` calls), Content Views, Page Views, `trackViewed`, PAGE_NAMES, trackViewed(), setPageContext(), ElectionDataPage() (+24 more)
+Cohesion: 0.08
+Nodes (45): html-to-image, trackClicked(), getPageContext(), ElectionDataPage(), metadata, Booth, BoothsPageClient(), BoothsPageClientProps (+37 more)
 
-### Community 21 - "booths/page.tsx"
-Cohesion: 0.18
-Nodes (11): GET(), SearchResult, SearchResults, BoothsPage(), generateMetadata(), generateStaticParams(), Props, revalidate (+3 more)
+### Community 21 - "getStateBySlug"
+Cohesion: 0.10
+Nodes (28): BoothPage(), generateMetadata(), Props, BoothsPage(), generateMetadata(), Props, revalidate, DistrictPage() (+20 more)
 
 ### Community 22 - "CMS Seed Data"
-Cohesion: 0.12
-Nodes (19): POST(), contactForm, contact(), ContactArgs, home(), HomeArgs, image1, image2 (+11 more)
+Cohesion: 0.11
+Nodes (20): maxDuration, POST(), contactForm, contact(), ContactArgs, home(), HomeArgs, image1 (+12 more)
 
-### Community 23 - "ElectionPredictionMap/index.tsx"
-Cohesion: 0.05
-Nodes (65): AdSlotProps, Window, ElectionPredictionMap(), ElectionPredictionMapProps, ForecastBar(), getDisplayText(), getFeatureAssemblyId(), getPolygonCentroid() (+57 more)
+### Community 23 - "ElectionResultsMap/index.tsx"
+Cohesion: 0.18
+Nodes (20): ElectionResultsMap(), flyToSeat(), ElectionResultsMapProps, getFeatureAssemblyId(), getPolygonCentroid(), MajorityBar(), MapContainer, MapTooltip() (+12 more)
 
 ### Community 24 - "Rich Text and Links"
-Cohesion: 0.20
-Nodes (14): CallToActionBlock(), ContentBlock(), blockComponents, CMSLink(), CMSLinkType, RichText(), HighImpactHero(), LowImpactHero() (+6 more)
+Cohesion: 0.14
+Nodes (23): BannerBlock(), Props, CallToActionBlock(), ContentBlock(), MediaBlock(), Props, blockComponents, CMSLink() (+15 more)
 
 ### Community 25 - "Multi-State Design Specs"
 Cohesion: 0.08
 Nodes (25): Phase 1 Correctness Bug Fixes (try/catch, MIME type, name split, year validation), formatNumber Shared Utility (Indian compact notation), getEnglishName Bilingual Name Utility, getServerSideURL Replaces Inline baseUrl, Phase 3 Performance (OG asset caching, Cache-Control, DB-level filtering), Codebase Cleanup Implementation Plan, Skeleton and SectionAccent UI Primitives, [stateSlug] error.tsx and loading.tsx Resilience (+17 more)
 
 ### Community 26 - "JsonLd.tsx"
-Cohesion: 0.07
-Nodes (39): AboutPage(), baseUrl, formatNumber(), getStats(), metadata, baseUrl, metadata, MethodologyPage() (+31 more)
+Cohesion: 0.10
+Nodes (27): AboutPage(), baseUrl, formatNumber(), getStats(), metadata, metadata, RootLayout(), baseUrl (+19 more)
 
-### Community 27 - "Button"
-Cohesion: 0.18
-Nodes (13): class-variance-authority@^0.7.0, class-variance-authority, formatNumber(), HomePageClient(), HomePageClientProps, StatCounter(), useAnimatedCounter(), NotFound() (+5 more)
+### Community 27 - "trackViewed"
+Cohesion: 0.20
+Nodes (12): Common Properties (all `trackViewed` calls), Content Views, Page Views, `trackViewed`, trackViewed(), ViewedEvent, formatNumber(), HomePageClient() (+4 more)
 
 ### Community 28 - "Batch Blog Seeding"
 Cohesion: 0.16
@@ -301,8 +318,8 @@ Cohesion: 0.15
 Nodes (6): make_list_agent(), fetch_one(), fetch_wikipedia_wikitext(), fetch_wikitext(), search_and_fetch_wikipedia(), search_wikipedia_title()
 
 ### Community 30 - "Post"
-Cohesion: 0.52
-Nodes (4): PostHero(), Post, formatAuthors(), formatDateTime()
+Cohesion: 0.27
+Nodes (8): RelatedPosts(), RelatedPostsProps, Card(), PostHero(), Post, formatAuthors(), formatDateTime(), useClickableCard()
 
 ### Community 31 - "Docker Build Workflow Steps"
 Cohesion: 0.09
@@ -314,11 +331,11 @@ Nodes (37): 1. AssemblyMap Component ✅, 2. ElectionInsightsPanel Component ✅
 
 ### Community 33 - "next"
 Cohesion: 0.07
-Nodes (31): next, GET(), getAlliances, buildAssemblyInfo(), GET(), getAssemblyInfo, buildBooth(), GET() (+23 more)
+Nodes (33): GET(), getAlliances, buildAssemblyInfo(), GET(), getAssemblyInfo, buildBooth(), GET(), getBooth (+25 more)
 
 ### Community 34 - "getStateByCode"
-Cohesion: 0.06
-Nodes (37): generateRoutingMap(), stateCodeToSlug(), _fontBold, _fontRegular, GET(), revalidate, runtime, _fontBold (+29 more)
+Cohesion: 0.04
+Nodes (39): compat, __dirname, eslintConfig, __filename, generateRoutingMap(), stateCodeToSlug(), appClient, args (+31 more)
 
 ### Community 35 - "TypeScript Config"
 Cohesion: 0.09
@@ -329,12 +346,12 @@ Cohesion: 0.09
 Nodes (21): environment, name, runs-on, steps, GH_TOKEN, VERSION, version, jobs (+13 more)
 
 ### Community 37 - "QuickViewContent.tsx"
-Cohesion: 0.13
-Nodes (18): QuickViewContent, TwitterCardModal(), TwitterCardModalProps, AllianceData, AssemblyData, CasteData, formatBreakdown(), getBlocType() (+10 more)
+Cohesion: 0.24
+Nodes (10): QuickViewContent, TwitterCardModal(), TwitterCardModalProps, AssemblyData, DialogContent, DialogDescription, DialogFooter(), DialogHeader() (+2 more)
 
 ### Community 38 - "RichText/index.tsx"
-Cohesion: 0.13
-Nodes (16): BannerBlock(), Props, Code(), Props, CodeBlock(), CodeBlockProps, Props, CopyButton() (+8 more)
+Cohesion: 0.23
+Nodes (8): Code(), Props, CodeBlock(), CodeBlockProps, Props, CopyButton(), internalDocToHref(), jsxConverters()
 
 ### Community 39 - "Wiki Flow State Models"
 Cohesion: 0.15
@@ -345,36 +362,36 @@ Cohesion: 0.10
 Nodes (20): driver, command, image, logging, ports, volumes, command, depends_on (+12 more)
 
 ### Community 41 - "Payload Plugins"
-Cohesion: 0.10
-Nodes (17): @payloadcms/plugin-nested-docs@3.68.4, @payloadcms/plugin-redirects@3.68.4, @payloadcms/plugin-search@3.68.4, @payloadcms/plugin-seo@3.68.4, @payloadcms/storage-azure@3.68.4, @payloadcms/storage-s3@3.68.4, @payloadcms/plugin-nested-docs, @payloadcms/plugin-redirects (+9 more)
+Cohesion: 0.11
+Nodes (15): @payloadcms/plugin-nested-docs@3.68.4, @payloadcms/plugin-redirects@3.68.4, @payloadcms/plugin-search@3.68.4, @payloadcms/storage-azure@3.68.4, @payloadcms/storage-s3@3.68.4, @payloadcms/plugin-nested-docs, @payloadcms/plugin-redirects, @payloadcms/plugin-search (+7 more)
 
 ### Community 42 - "Wikitext Parsing"
 Cohesion: 0.14
 Nodes (9): make_detail_agent(), _clean(), extract_election_years_from_text(), extract_links(), extract_plain_text(), parse_constituency_infobox(), parse_constituency_list_table(), parse_infobox() (+1 more)
 
-### Community 43 - "election-data-table/route.ts"
-Cohesion: 0.17
-Nodes (16): AssemblyElectionData, buildElectionDataTable(), CandidateData, ElectionDataTableResponse, GET(), getElectionDataTable, getElectionYears, computeElectionAnalysis() (+8 more)
+### Community 43 - "ElectionPredictionMap/index.tsx"
+Cohesion: 0.14
+Nodes (22): setPageContext(), ElectionPredictionMap(), ElectionPredictionMapProps, ForecastBar(), getDisplayText(), getFeatureAssemblyId(), getPolygonCentroid(), HighlightFilter (+14 more)
 
 ### Community 44 - "Package Scripts"
 Cohesion: 0.09
 Nodes (22): scripts, build, dev, dev:next, dev:prod, eci:push, generate:importmap, generate:types (+14 more)
 
-### Community 45 - "trackClicked"
-Cohesion: 0.12
-Nodes (29): html-to-image, trackClicked(), getPageContext(), CasteDemographicsClient(), AssemblyData, DashboardClient(), DashboardClientProps, EXPLORE_CARDS (+21 more)
+### Community 45 - "Posts/index.ts"
+Cohesion: 0.13
+Nodes (13): @payloadcms/plugin-seo, authenticatedOrPublished(), Banner, Code, MediaBlock, populateAuthors(), revalidateDelete(), revalidatePost() (+5 more)
 
-### Community 46 - "MostWinningPartiesCard/index.tsx"
+### Community 46 - "AnalyticsTracker.tsx"
 Cohesion: 0.16
-Nodes (12): MostWinningPartiesCard, AllianceData, AllianceWins, Candidate, ElectionData, getLeaderImage(), MostWinningPartiesCard(), calculateAllianceWins() (+4 more)
+Nodes (17): AnalyticsTracker(), currentTheme(), deviceClass(), safeHost(), SCROLL_MILESTONES, scrollPercent(), build(), classifyRoute() (+9 more)
 
 ### Community 47 - "ECI Live Results Scraper"
 Cohesion: 0.13
 Nodes (11): playwright@1.56.1, playwright, Candidate, ConstResult, PARTY_NAME_MAP, require, yearArg, main() (+3 more)
 
 ### Community 48 - "Media Components and Heroes"
-Cohesion: 0.22
-Nodes (8): ImageMedia(), Media(), Props, VideoMedia(), cssVariables, image3, Media, getMediaUrl()
+Cohesion: 0.21
+Nodes (6): Props, VideoMedia(), cssVariables, image3, Media, getMediaUrl()
 
 ### Community 49 - "ImportPredictions/index.tsx"
 Cohesion: 0.31
@@ -384,17 +401,17 @@ Nodes (7): ImportPredictions(), ParsedFile, PredictorOption, BeforeDashboard(), 
 Cohesion: 0.17
 Nodes (14): args, catchUp, dateArg, dates, env(), github(), importDay(), loadState() (+6 more)
 
-### Community 51 - "X Post Test Script"
-Cohesion: 0.09
-Nodes (17): compat, __dirname, eslintConfig, __filename, appClient, args, assemblyId, assemblyIdx (+9 more)
+### Community 51 - "ElectionInsightsPanel/index.tsx"
+Cohesion: 0.15
+Nodes (13): ElectionResultsLoading(), StateLoading(), MapSkeleton(), ElectionAnalysisMapProps, ElectionInsights, ElectionInsightsPanelProps, FlippedSeat, PartyChange (+5 more)
 
 ### Community 52 - "node_modules_types_react_index_d_usestate"
-Cohesion: 0.12
-Nodes (17): Props, Assembly, AssemblySearchProps, District, addRecentSearch(), categoryConfig, clearRecentSearches(), CommandPalette() (+9 more)
+Cohesion: 0.13
+Nodes (16): Args, PageClient(), Page(), addRecentSearch(), categoryConfig, clearRecentSearches(), CommandPalette(), handleClearRecent() (+8 more)
 
 ### Community 53 - "Pages/index.ts"
-Cohesion: 0.07
-Nodes (31): @payloadcms/richtext-lexical, authenticatedOrPublished(), Archive, Banner, CallToAction, Code, columnFields, Content (+23 more)
+Cohesion: 0.11
+Nodes (21): @payloadcms/richtext-lexical, Archive, CallToAction, columnFields, Content, FormBlock, revalidateDelete(), revalidatePage() (+13 more)
 
 ### Community 55 - "shadcn Components Config"
 Cohesion: 0.14
@@ -405,16 +422,16 @@ Cohesion: 0.19
 Nodes (10): ALLIANCES, __dirname, DISTRICT_RENAME, DISTRICT_ZONE, getZoneId(), getZoneName(), main(), normalizeDistrictName() (+2 more)
 
 ### Community 57 - "[assemblySlug]/page.tsx"
-Cohesion: 0.07
-Nodes (38): generateMetadata(), _getAssemblyData(), getAssemblyData(), PageProps, revalidate, dynamicParams, FormerSeatPage(), generateMetadata() (+30 more)
+Cohesion: 0.08
+Nodes (36): generateMetadata(), _getAssemblyData(), getAssemblyData(), PageProps, revalidate, dynamicParams, FormerSeatPage(), generateMetadata() (+28 more)
 
 ### Community 58 - "Multi-State Implementation Issues - Deep Dive Analysis"
 Cohesion: 0.06
 Nodes (32): 1. **Assembly Detail Page** ✅, 1. **AssemblyMap Component** ❌ CRITICAL, 2. **Dashboard Page** ✅, 2. **ElectionInsightsPanel Component** ❌ MODERATE, 3. **CasteDemographicsClient** ❌ MODERATE, 3. **District Page** ✅, 4. **BoothsPageClient** ❌ MODERATE, 5. **BoothPageClient** ❌ LOW (Likely OK) (+24 more)
 
 ### Community 59 - "CLAUDE.md Project Guide"
-Cohesion: 0.04
-Nodes (39): AGENTS.md Agent Operating Notes, terraform-deploy.yml Deploy Pipeline (AGENTS.md account), Verification Gotchas (no typecheck script, lint ignored in build, e2e port mismatch), CrewAI ConstituencyFlow Pipeline, Plan: CrewAI Wikipedia Constituency Extractor, Gemma 4 via Local Ollama, MediaWiki Wikitext Fetch and mwparserfromhell Parsing, Analytics Event System (src/analytics) (+31 more)
+Cohesion: 0.18
+Nodes (10): AGENTS.md Agent Operating Notes, Verification Gotchas (no typecheck script, lint ignored in build, e2e port mismatch), Election Database Schema, CLAUDE.md Project Guide, Live Election Counting Workflow, PayloadCMS Collections, Slug Redirect Middleware, Supabase Data Migration (+2 more)
 
 ### Community 61 - "SEO Blog Expansion Plan"
 Cohesion: 0.17
@@ -424,16 +441,16 @@ Nodes (11): Shared Lexical richText Helpers and BlogPostSeed, Pexels Hero Image 
 Cohesion: 0.06
 Nodes (31): After ✅, After ✅, After ✅, After ✅, After ✅, After Fix ✅, AssemblyMap - Election Results API Call, AssemblyMap - Election Year Dropdown (+23 more)
 
-### Community 63 - "Initial Blog Seeding"
-Cohesion: 0.21
-Nodes (7): TARGET_SLUGS, bulletList(), heading(), LexicalNode, listItem(), posts, text()
+### Community 63 - "dotenv"
+Cohesion: 0.10
+Nodes (12): migrations, dotenv@16.4.7, dotenv, AUTHOR, POST_SLUGS, TARGET_SLUGS, bulletList(), heading() (+4 more)
 
 ### Community 64 - "events/index.ts"
 Cohesion: 0.25
 Nodes (18): AssemblyComparedProperties, AssemblyViewedProperties, ButtonClickedProperties, ElectionYearSelectedProperties, ErrorOccurredProperties, EventHandler, EventProperties, LinkClickedProperties (+10 more)
 
-### Community 65 - "[[...segments]]/not-found.tsx"
-Cohesion: 0.22
+### Community 65 - "(payload)/layout.tsx"
+Cohesion: 0.20
 Nodes (3): importMap, Args, Args
 
 ### Community 66 - "Wikidata Queries"
@@ -452,17 +469,17 @@ Nodes (11): steps, steps, steps, steps, continue-on-error, id, name, run (+3 mor
 Cohesion: 0.18
 Nodes (7): client, code, openPanel, { refresh_token: refreshToken }, server, state, verifier
 
-### Community 70 - "(frontend)/layout.tsx"
-Cohesion: 0.15
-Nodes (15): @payloadcms/admin-bar@3.68.4, @payloadcms/admin-bar, metadata, RootLayout(), FormBlock(), AdminBar(), collectionLabels, Title() (+7 more)
+### Community 70 - "Country/index.tsx"
+Cohesion: 0.20
+Nodes (15): Country(), countryOptions, Select(), State(), stateOptions, SelectContent(), SelectItem(), SelectScrollDownButton() (+7 more)
 
-### Community 71 - "HeaderTheme/index.tsx"
-Cohesion: 0.07
-Nodes (32): PageClient(), PageClient(), dynamic, Page(), Args, PageClient(), generateMetadata(), Page() (+24 more)
+### Community 71 - "node_modules_types_react_index_d"
+Cohesion: 0.10
+Nodes (18): @microsoft/clarity@1.0.2, @microsoft/clarity, PageClient(), Props, AdSlotProps, Window, ClarityProvider(), CommandPaletteContext (+10 more)
 
 ### Community 72 - "layout.ts"
-Cohesion: 0.10
-Nodes (26): VoteTransferChartProps, AlluvialNode, buildItems(), buildVoteTransferLayout(), topParties(), Candidate, COL_W, ElectionYear (+18 more)
+Cohesion: 0.06
+Nodes (43): AssemblyElectionData, buildElectionDataTable(), CandidateData, ElectionDataTableResponse, GET(), getElectionDataTable, getElectionYears, VoteTransferChartProps (+35 more)
 
 ### Community 73 - "extract_2017.py"
 Cohesion: 0.11
@@ -473,12 +490,12 @@ Cohesion: 0.20
 Nodes (10): environment, if, name, needs, permissions, runs-on, deploy, permissions (+2 more)
 
 ### Community 75 - "[pageSlug]/page.tsx"
-Cohesion: 0.10
-Nodes (26): Args, dynamic, generateMetadata(), Page(), queryPageBySlug, Args, PageClient(), dynamic (+18 more)
+Cohesion: 0.12
+Nodes (19): next, Args, PageClient(), dynamic, generateMetadata(), Page(), queryPageBySlug, RenderBlocks() (+11 more)
 
-### Community 76 - "node_modules_types_react_index_d"
-Cohesion: 0.18
-Nodes (7): recharts, ElectionData, PartyWinsChartProps, StateContext, CustomTooltip(), WaveTimelineProps, WaveDataPoint
+### Community 76 - "(home)/page.tsx"
+Cohesion: 0.22
+Nodes (10): baseUrl, getHomePageData, HomePage(), metadata, GET(), getPagesSitemap, GET(), getPredictionsSitemap (+2 more)
 
 ### Community 77 - "Build and Push Job"
 Cohesion: 0.22
@@ -488,9 +505,9 @@ Nodes (9): if, name, needs, outputs, runs-on, build-and-push, image_digest, imag
 Cohesion: 0.08
 Nodes (25): 1. AssemblyMap Component ✅, 2. ElectionInsightsPanel Component ✅, 3. CasteDemographicsClient ✅, 4. BoothsPageClient ✅, API Layer Summary, Build Test, Changes Made, Components Not Requiring Changes ✅ (+17 more)
 
-### Community 79 - "dashboard/page.tsx"
-Cohesion: 0.36
-Nodes (7): computeElectionSnapshot(), DashboardPage(), generateMetadata(), _getDashboardData(), getDashboardData(), Props, SnapshotResult
+### Community 79 - "states/index.ts"
+Cohesion: 0.13
+Nodes (21): HomePageClientProps, AssemblyData, DashboardClient(), DashboardClientProps, EXPLORE_CARDS, SnapshotResult, computeElectionSnapshot(), DashboardPage() (+13 more)
 
 ### Community 80 - "ci.yml"
 Cohesion: 0.08
@@ -506,7 +523,7 @@ Nodes (5): remotion@4.0.394, remotion, sampleData, ReelCard(), ReelCardProps
 
 ### Community 83 - "SharePageClient.tsx"
 Cohesion: 0.13
-Nodes (23): metadata, SharePage(), BASE_URL, CHANNEL_META, CopiedState, CopyButton(), DESTINATION_PAGES, Friend (+15 more)
+Nodes (22): metadata, SharePage(), BASE_URL, CHANNEL_META, CopiedState, CopyButton(), DESTINATION_PAGES, Friend (+14 more)
 
 ### Community 84 - "load-up-test-db.mts"
 Cohesion: 0.12
@@ -541,8 +558,8 @@ Cohesion: 0.33
 Nodes (6): DATABASE_URI, GH_TOKEN, NEXT_PUBLIC_SERVER_URL, PAYLOAD_SECRET, SHA, env
 
 ### Community 92 - "importMap.js"
-Cohesion: 0.43
-Nodes (4): @payloadcms/ui, BeforeLogin(), RowLabel(), RowLabel()
+Cohesion: 0.33
+Nodes (6): @payloadcms/ui, BeforeLogin(), RowLabel(), HeaderClientProps, RowLabel(), Header
 
 ### Community 93 - "Workflow Change Detection"
 Cohesion: 0.40
@@ -552,13 +569,9 @@ Nodes (5): name, outputs, runs-on, changes, app
 Cohesion: 0.40
 Nodes (5): on, push, workflow_dispatch, branches, paths
 
-### Community 95 - "Database Baseline Migration"
-Cohesion: 0.25
-Nodes (3): migrations, @payloadcms/db-postgres@3.68.4, @payloadcms/db-postgres
-
-### Community 96 - "FormerSeatView.tsx"
-Cohesion: 0.39
-Nodes (7): fmt(), FormerSeatView(), FormerSeatViewProps, FormerSeatYear, StatBox(), YearSection(), FormerSeat
+### Community 96 - "electionResults.ts"
+Cohesion: 0.20
+Nodes (13): buildDataset(), buildTallies(), DISTRICTS, DUMMY_RESULTS, ElectionResultsDataset, generateResult(), r(), NAMES (+5 more)
 
 ### Community 97 - "Prettier Config"
 Cohesion: 0.40
@@ -585,16 +598,16 @@ Cohesion: 0.67
 Nodes (3): engines, node, pnpm
 
 ### Community 114 - "@payloadcms/next"
-Cohesion: 0.29
-Nodes (5): @payloadcms/next@3.68.4, @payloadcms/next, GET, OPTIONS, POST
+Cohesion: 0.18
+Nodes (6): @payloadcms/next@3.68.4, @payloadcms/next, Args, GET, OPTIONS, POST
 
 ### Community 115 - "Election Predictions Implementation"
 Cohesion: 0.15
 Nodes (12): Collection Design, Commands, Current Imported Dataset, `election-predictions`, Election Predictions Implementation, Files Added, Future Imports, Import Script (+4 more)
 
 ### Community 116 - "Analytics Events Reference"
-Cohesion: 0.18
-Nodes (9): Analytics Events Reference, Assembly Interactions, Common Properties (all `trackClicked` calls), Examples, Search Interactions, `trackClicked`, TypeScript Event Types, UI Interactions (+1 more)
+Cohesion: 0.14
+Nodes (13): Analytics Events Reference, Assembly Interactions, Common Properties (all `trackClicked` calls), Common Properties (all `trackImpression` calls), Examples, Search Interactions, `trackClicked`, `trackImpression` (+5 more)
 
 ### Community 117 - "import-predictions/route.ts"
 Cohesion: 0.33
@@ -605,16 +618,16 @@ Cohesion: 0.21
 Nodes (6): add_columns(), candidate_blocks(), candidate_rows(), main(), match(), number()
 
 ### Community 119 - "tracker.ts"
-Cohesion: 0.13
-Nodes (17): ViewedEvent, currentPageContext, identify(), normalizeProperties(), providers, registerProvider(), setUserProperties(), track() (+9 more)
+Cohesion: 0.14
+Nodes (15): currentPageContext, identify(), normalizeProperties(), providers, registerProvider(), setUserProperties(), TrackOptions, trackWithLegacyProviders() (+7 more)
 
 ### Community 120 - "[...slug]/route.ts"
 Cohesion: 0.29
 Nodes (6): DELETE, GET, OPTIONS, PATCH, POST, PUT
 
-### Community 121 - "trackImpression"
-Cohesion: 0.60
-Nodes (4): Common Properties (all `trackImpression` calls), `trackImpression`, ImpressionEvent, trackImpression()
+### Community 121 - "stateCodeToSlug"
+Cohesion: 0.24
+Nodes (10): next-sitemap@^4.2.3, next-sitemap, GET(), GET(), getAssembliesSitemap, GET(), getDistrictsSitemap, generateStaticParams() (+2 more)
 
 ### Community 122 - "seed-up-election-history.mts"
 Cohesion: 0.24
@@ -625,53 +638,105 @@ Cohesion: 0.36
 Nodes (4): load(), main(), norm(), spell()
 
 ### Community 125 - "seed-up-election-history-historical.mts"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (7): args, __dirname, dryRun, ExtractedRow, loadYear(), main(), YEARS
 
 ### Community 126 - "import-election-predictions.mts"
-Cohesion: 0.32
+Cohesion: 0.28
 Nodes (6): importSpec, main(), normalizeImagePath(), normalizeText(), RawPredictionFile, RawPredictionRecord
 
-### Community 127 - "dotenv"
-Cohesion: 0.09
-Nodes (16): dotenv@16.4.7, postgres@3.4.9, @playwright/test@1.56.1, dotenv, @playwright/test, postgres, AUTHOR, POST_SLUGS (+8 more)
+### Community 127 - "seed-blog-post-images.mts"
+Cohesion: 0.43
+Nodes (6): downloadImage(), main(), mimeToExt(), PixabayHit, POST_QUERIES, searchPixabay()
 
 ### Community 128 - "Request for the missing 2002 Uttar Pradesh result page (seat 403)"
 Cohesion: 0.40
 Nodes (4): Draft text, Request for the missing 2002 Uttar Pradesh result page (seat 403), What is missing, Where to ask
 
-### Community 129 - "(x-card)/layout.tsx"
-Cohesion: 0.40
-Nodes (4): geist@^1.3.0, geist, metadata, XCardLayout()
+### Community 129 - "Theme/index.tsx"
+Cohesion: 0.33
+Nodes (9): initialContext, ThemeContext, ThemeProvider(), defaultTheme, getImplicitPreference(), themeLocalStorageKey, Theme, ThemeContextType (+1 more)
+
+### Community 130 - "former-constituencies/[year]/page.tsx"
+Cohesion: 0.25
+Nodes (8): dynamicParams, FormerConstituenciesPage(), generateMetadata(), Props, resolve(), revalidate, FormerSeatRow, FormerSeatsTable()
+
+### Community 131 - "election-results/page.tsx"
+Cohesion: 0.31
+Nodes (9): ElectionResultsPage(), generateMetadata(), Props, revalidate, buildLiveResultsDataset(), buildPartyTallies(), buildTickerItems(), LiveResultDoc (+1 more)
+
+### Community 132 - "QuickViewContent.tsx"
+Cohesion: 0.27
+Nodes (8): AllianceData, CasteData, formatBreakdown(), getBlocType(), getLeaderImage(), QuickViewContent(), QuickViewContentProps, TwitterCardData
+
+### Community 133 - "IndiaStats.org SEO Audit 2026"
+Cohesion: 0.25
+Nodes (8): Analytics Event System (src/analytics), GEO / AI Search Readiness, Thin Blog Content and Missing Authors (E-E-A-T), Core Web Vitals Performance Fixes, IndiaStats.org SEO Audit 2026, GA4 Double-firing Fix (GTM only), Server-rendered JSON-LD Structured Data, Sitemap Fixes (districtId mapping, lastmod)
+
+### Community 134 - "State Configuration System (StateConfig registry)"
+Cohesion: 0.25
+Nodes (4): AI-generated Descriptions via AWS Bedrock, Adding a New State Guide, State Assembly GeoJSON Asset, State Config File Layer
+
+### Community 135 - "push-db-schema.ts"
+Cohesion: 0.38
+Nodes (5): terraform-deploy.yml Deploy Pipeline (AGENTS.md account), Deployment via GHCR and dculus-infra, fixMissingSerialSequences(), fixOrphanedLockRels(), pushSchema()
+
+### Community 136 - "CrewAI ConstituencyFlow Pipeline"
+Cohesion: 0.29
+Nodes (7): CrewAI ConstituencyFlow Pipeline, Plan: CrewAI Wikipedia Constituency Extractor, Gemma 4 via Local Ollama, MediaWiki Wikitext Fetch and mwparserfromhell Parsing, Scraper Pipeline (fetch, parse, normalize, validate, seed), Data Scraper README (Wikipedia to State Data), Collection to Wikipedia Source Mapping
 
 ### Community 137 - "parse_summaries"
 Cohesion: 1.00
 Nodes (3): parse_summaries(), grab(), one()
+
+### Community 138 - "vitest"
+Cohesion: 0.29
+Nodes (6): vite-tsconfig-paths@5.1.4, @vitejs/plugin-react@4.5.2, vitest@3.2.3, vite-tsconfig-paths, @vitejs/plugin-react, vitest
+
+### Community 139 - "assembly-map/page.tsx"
+Cohesion: 0.38
+Nodes (6): AssemblyMapPage(), generateMetadata(), getCasteData(), getMapStats(), Props, revalidate
+
+### Community 140 - "caste-demographics/page.tsx"
+Cohesion: 0.33
+Nodes (6): CasteData, CasteDemographicsPage(), generateMetadata(), getCasteData(), Props, revalidate
+
+### Community 141 - "StateConfig Extension (historyStartYear, partyNameMap, hashtags, labels)"
+Cohesion: 0.33
+Nodes (5): Remove Hardcoded State/Party Data Plan, historyStartYear Replaces Hardcoded 1977 Filters, partyColors.ts Delegation to State Config, StateConfig Extension (historyStartYear, partyNameMap, hashtags, labels), XCardPreview Config-driven Refactor
+
+### Community 143 - "fix-authors-schema.mts"
+Cohesion: 0.33
+Nodes (4): postgres@3.4.9, postgres, connectionString, sql
+
+### Community 145 - "assemblyRouting.ts"
+Cohesion: 0.50
+Nodes (4): ASSEMBLY_ROUTING_MAP, AssemblyRouteInfo, buildAssemblyUrl(), getAssemblyRoute()
 
 ## Ambiguous Edges - Review These
 - `Public PayloadCMS REST API` → `robots.txt Crawler Policy (disallows /admin and /api, AI crawler opt-ins)`  [AMBIGUOUS]
   public/robots.txt · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **31 isolated node(s):** `constituency-wiki-flow`, `Hex Key Text File (6dee7159...)`, `Thin Blog Content and Missing Authors (E-E-A-T)`, `Core Web Vitals Performance Fixes`, `Sitemap Fixes (districtId mapping, lastmod)` (+26 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1105 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **31 isolated node(s):** `constituency-wiki-flow`, `Hex Key Text File (6dee7159...)`, `Phase 1 Correctness Bug Fixes (try/catch, MIME type, name split, year validation)`, `formatNumber Shared Utility (Indian compact notation)`, `getEnglishName Bilingual Name Utility` (+26 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1114 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `getPartyColor`, `AssemblyPageClient.tsx`, `(x-card)/layout.tsx`, `electionPredictions.ts`, `Runtime Package Dependencies`, `Payload Config and Collections`, `Dev Package Dependencies`, `Card`, `CasteDemographicsClient.tsx`, `Layout and Select Controls`, `cn`, `ui.ts`, `AssemblyMap/index.tsx`, `MapInner.tsx`, `getServerSideURL`, `Election Data Tables`, `booths/page.tsx`, `ElectionPredictionMap/index.tsx`, `Rich Text and Links`, `JsonLd.tsx`, `Button`, `getStateByCode`, `QuickViewContent.tsx`, `RichText/index.tsx`, `Payload Plugins`, `election-data-table/route.ts`, `trackClicked`, `MostWinningPartiesCard/index.tsx`, `Media Components and Heroes`, `node_modules_types_react_index_d_usestate`, `Pages/index.ts`, `[assemblySlug]/page.tsx`, `[[...segments]]/not-found.tsx`, `(frontend)/layout.tsx`, `HeaderTheme/index.tsx`, `[pageSlug]/page.tsx`, `dashboard/page.tsx`, `SharePageClient.tsx`, `FormerSeatView.tsx`, `Update Predictor API`, `import-predictions/route.ts`?**
-  _High betweenness centrality (0.129) - this node is a cross-community bridge._
-- **What connects `constituency-wiki-flow`, `Hex Key Text File (6dee7159...)`, `Thin Blog Content and Missing Authors (E-E-A-T)` to the rest of the system?**
+- **Why does `scripts` connect `Package Scripts` to `Wikidata Queries`, `Dev Package Dependencies`?**
+  _High betweenness centrality (0.138) - this node is a cross-community bridge._
+- **What connects `constituency-wiki-flow`, `Hex Key Text File (6dee7159...)`, `Phase 1 Correctness Bug Fixes (try/catch, MIME type, name split, year validation)` to the rest of the system?**
   _31 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `getPartyColor` be split into smaller, more focused modules?**
-  _Cohesion score 0.09131652661064425 - nodes in this community are weakly interconnected._
-- **Why does `scripts` connect `Package Scripts` to `Wikidata Queries`, `Dev Package Dependencies`?**
-  _High betweenness centrality (0.117) - this node is a cross-community bridge._
+  _Cohesion score 0.11465892597968069 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `[pageSlug]/page.tsx` to `getPartyColor`, `AssemblyPageClient.tsx`, `election-results/page.tsx`, `electionPredictions.ts`, `Runtime Package Dependencies`, `Payload Config and Collections`, `Dev Package Dependencies`, `Card`, `lucide-react`, `former-constituencies/[year]/page.tsx`, `assembly-map/page.tsx`, `caste-demographics/page.tsx`, `cn`, `XCardPreview.tsx`, `[pageNumber]/page.tsx`, `AssemblyMap/index.tsx`, `Label`, `MapInner.tsx`, `getServerSideURL`, `Election Data Tables`, `getStateBySlug`, `CMS Seed Data`, `ElectionResultsMap/index.tsx`, `Rich Text and Links`, `Footer/config.ts`, `JsonLd.tsx`, `trackViewed`, `Post`, `next`, `getStateByCode`, `QuickViewContent.tsx`, `Payload Plugins`, `ElectionPredictionMap/index.tsx`, `Posts/index.ts`, `AnalyticsTracker.tsx`, `Media Components and Heroes`, `ElectionInsightsPanel/index.tsx`, `node_modules_types_react_index_d_usestate`, `Pages/index.ts`, `Layout and Select Controls`, `[assemblySlug]/page.tsx`, `(payload)/layout.tsx`, `Country/index.tsx`, `layout.ts`, `node_modules_types_react_index_d_useref`, `(home)/page.tsx`, `states/index.ts`, `SharePageClient.tsx`, `Update Predictor API`, `@payloadcms/next`, `import-predictions/route.ts`, `stateCodeToSlug`?**
+  _High betweenness centrality (0.136) - this node is a cross-community bridge._
 - **Should `AssemblyPageClient.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.0506558118498417 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05388471177944862 - nodes in this community are weakly interconnected._
 - **Why does `start` connect `Wikidata Queries` to `Package Scripts`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+  _High betweenness centrality (0.132) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

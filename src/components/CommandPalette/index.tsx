@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Search, MapPin, Building2, FileText, Clock, X } from 'lucide-react'
 import { useDebounce } from '@/utilities/useDebounce'
-import { trackClicked, getPageContext } from '@/analytics'
+import { trackClicked, trackImpression, track, getPageContext } from '@/analytics'
 
 // Types for search results
 interface SearchResult {
@@ -104,30 +104,49 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
   // Search when query changes
   useEffect(() => {
-    if (!debouncedQuery.trim()) {
+    if (!isOpen || !debouncedQuery.trim()) {
       setResults(null)
       setLoading(false)
       return
     }
 
+    // Ignore responses that arrive after the palette closed or the query changed
+    let cancelled = false
     const search = async () => {
       setLoading(true)
       try {
         const response = await fetch(`/api/search?q=${encodeURIComponent(debouncedQuery)}`)
         if (response.ok) {
           const data = await response.json()
+          if (cancelled) return
           setResults(data)
           setSelectedIndex(0)
+          const resultsCount =
+            (data?.assemblies?.length ?? 0) + (data?.districts?.length ?? 0) + (data?.posts?.length ?? 0)
+          const searchProps = {
+            page_name: getPageContext().page_name || 'Search',
+            search_query: debouncedQuery.trim().toLowerCase().slice(0, 100),
+            search_type: 'command_palette',
+            results_count: resultsCount,
+            assembly_results: data?.assemblies?.length ?? 0,
+            district_results: data?.districts?.length ?? 0,
+            post_results: data?.posts?.length ?? 0,
+          }
+          trackImpression({ name: 'search_results', ...searchProps })
+          if (resultsCount === 0) track('search_no_results', searchProps)
         }
       } catch (error) {
         console.error('Search failed:', error)
       } finally {
-        setLoading(false)
+        if (!cancelled) setLoading(false)
       }
     }
 
     search()
-  }, [debouncedQuery])
+    return () => {
+      cancelled = true
+    }
+  }, [debouncedQuery, isOpen])
 
   // Flatten results for keyboard navigation
   const allResults: SearchResult[] = React.useMemo(() => {
@@ -147,14 +166,14 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         result_id: result.id,
         result_name: result.title,
         result_type: result.category,
-        result_position: 1,
+        result_position: Math.max(1, allResults.indexOf(result) + 1),
         search_type: 'command_palette',
       })
       onClose()
       // Use window.location for more reliable navigation
       window.location.href = result.url
     },
-    [query, onClose],
+    [query, onClose, allResults],
   )
 
   // Handle keyboard navigation

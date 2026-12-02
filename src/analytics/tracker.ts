@@ -9,6 +9,7 @@ import { posthog, mixpanel, mixpanelReady } from '@/instrumentation-client'
 import { trackEvent, setDimension } from '@/utilities/clarityTracking'
 import type { UniversalEventProperties, EventProperties, AnalyticsProvider } from './types'
 import { openPanelProvider, isOpenPanelEnabled } from './providers/openpanel'
+import { classifyRoute } from './route'
 
 // GA4 Measurement ID from environment
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
@@ -66,8 +67,7 @@ export const normalizeEventName = (eventName: string): string => {
 /**
  * Normalize and validate event properties
  */
-export const normalizeProperties = (properties?: Record<string, unknown>): Record<string, unknown> => {
-  if (!properties) return {}
+export const normalizeProperties = (properties: Record<string, unknown> = {}): Record<string, unknown> => {
 
   // Base universal properties from window if available
   const baseProperties: Record<string, unknown> = {
@@ -75,10 +75,24 @@ export const normalizeProperties = (properties?: Record<string, unknown>): Recor
     page_path: typeof window !== 'undefined' ? window.location.pathname : undefined,
   }
 
+  // Route-derived properties (page_type, content_group, state_slug, ...) are
+  // computed from the live URL on every event, so they are never stale after
+  // a client-side navigation. Explicit event properties still win.
+  // An explicit page_path (e.g. a "page left" event fired after navigation)
+  // describes the event's own page, so classify that instead of the live URL.
+  const routePath =
+    typeof properties.page_path === 'string'
+      ? properties.page_path
+      : typeof window !== 'undefined'
+        ? window.location.pathname
+        : undefined
+  const routeProperties: Record<string, unknown> = routePath ? { ...classifyRoute(routePath) } : {}
+
   // Ensure universal properties are included
   const normalized: Record<string, unknown> = {
     ...baseProperties,
     ...currentPageContext,
+    ...routeProperties,
     ...properties,
   }
 
@@ -121,11 +135,24 @@ if (isOpenPanelEnabled()) {
 // Core Tracking Function
 // ============================================
 
+export interface TrackOptions {
+  /**
+   * Send only to OpenPanel (self-hosted, no event quota). Use for high-volume
+   * events such as scroll depth, engagement time and web vitals, so they don't
+   * eat into PostHog/Mixpanel/GA quotas.
+   */
+  openPanelOnly?: boolean
+}
+
 /**
  * Track an event across all providers
  * Handles normalization, validation, and provider delegation
  */
-export const track = (eventName: string, properties?: Record<string, unknown>) => {
+export const track = (
+  eventName: string,
+  properties?: Record<string, unknown>,
+  options: TrackOptions = {},
+) => {
   try {
     // Normalize event name to snake_case
     const normalizedEventName = normalizeEventName(eventName)
@@ -142,6 +169,7 @@ export const track = (eventName: string, properties?: Record<string, unknown>) =
 
     // Track with all registered providers
     providers.forEach((provider) => {
+      if (options.openPanelOnly && provider !== openPanelProvider) return
       try {
         provider.track(normalizedEventName, normalizedProperties)
       } catch (error) {
@@ -152,7 +180,9 @@ export const track = (eventName: string, properties?: Record<string, unknown>) =
     })
 
     // Legacy provider support (backward compatibility)
-    trackWithLegacyProviders(normalizedEventName, normalizedProperties)
+    if (!options.openPanelOnly) {
+      trackWithLegacyProviders(normalizedEventName, normalizedProperties)
+    }
   } catch (error) {
     if (isDev) {
       console.error('[Analytics] Tracking error:', error)
