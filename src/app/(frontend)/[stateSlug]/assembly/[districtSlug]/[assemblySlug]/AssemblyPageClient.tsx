@@ -366,6 +366,20 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
             Past Winning Histories in {cleanAssemblyName}
           </h2>
           <PastWinningHistories electionHistory={data.electionHistory} />
+          {state.formerBoundaryYears && state.formerBoundaryYears.length > 0 && (
+            <p className="text-xs text-muted-foreground mt-3">
+              Results before 2012 used different constituency boundaries, so they are not listed here. See the{' '}
+              {state.formerBoundaryYears.map((y, i) => (
+                <span key={y}>
+                  {i > 0 && ' and '}
+                  <Link className="text-red-700 hover:underline" href={`/${stateSlug}/former-constituencies/${y}`}>
+                    {y} results by old constituency
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
         </section>
       )}
 

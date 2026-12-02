@@ -43,6 +43,10 @@ export interface StateConfig {
     // Years of the two elector counts on assembly records (voters / lastElectionVoters)
     voterComparisonYears: { current: number; previous: number }
 
+    // Election years whose results use seat boundaries from before the current map (stored as
+    // `<state>-<year>-acNNN`); they are browsed on their own pages, not on current assembly pages
+    formerBoundaryYears?: number[]
+
     // History configuration - replaces >= 1977 hardcoded filter
     historyStartYear: number
 
