@@ -57,6 +57,7 @@ async function allRows(stateCode: string, year: number, where: Where) {
       page,
       depth: 0,
       pagination: true,
+      sort: 'id', // a unique order, so paging never repeats or skips a row
     })
     rows.push(...(res.docs as any[]))
     if (!res.hasNextPage) return rows

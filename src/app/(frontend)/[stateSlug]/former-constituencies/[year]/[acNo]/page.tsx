@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found || !seat) return { title: 'Not Found | IndiaStats.org', robots: { index: false, follow: false } }
   return {
     title: `${seat.name} ${year} Assembly Election Result (pre-2008 boundaries) | ${found.state.name}`,
-    description: `${seat.name} constituency, ${found.state.name}, ${year}: every candidate and their votes, on the seat boundaries used before 2008.`,
+    description: `${seat.name} constituency, ${found.state.name}, ${year}: the listed candidates and their votes, on the seat boundaries used before 2008.`,
   }
 }
 
