@@ -50,25 +50,30 @@ const deviceClass = (): string => {
 const currentTheme = (): string | undefined =>
   document.documentElement.getAttribute('data-theme') ?? undefined
 
+type WebVitalMetric = Parameters<Parameters<typeof useReportWebVitals>[0]>[0]
+
+function reportWebVital(metric: WebVitalMetric) {
+  track(
+    'web_vital',
+    {
+      page_name: 'web_vital',
+      metric_name: metric.name,
+      // CLS is unitless (keep 3 decimals); others are ms
+      metric_value: metric.name === 'CLS' ? Math.round(metric.value * 1000) / 1000 : Math.round(metric.value),
+      metric_rating: (metric as { rating?: string }).rating,
+      navigation_type: metric.navigationType,
+    },
+    { openPanelOnly: true },
+  )
+}
+
 export function AnalyticsTracker() {
   const pathname = usePathname()
   const previousPath = useRef<string | null>(null)
 
-  // ---------------- Web vitals ----------------
-  useReportWebVitals((metric) => {
-    track(
-      'web_vital',
-      {
-        page_name: 'web_vital',
-        metric_name: metric.name,
-        // CLS is unitless (keep 3 decimals); others are ms
-        metric_value: metric.name === 'CLS' ? Math.round(metric.value * 1000) / 1000 : Math.round(metric.value),
-        metric_rating: (metric as { rating?: string }).rating,
-        navigation_type: metric.navigationType,
-      },
-      { openPanelOnly: true },
-    )
-  })
+  // Module-level callback: a stable reference, so Next.js doesn't re-register
+  // observers (and re-report metrics) on every navigation.
+  useReportWebVitals(reportWebVital)
 
   // ---------------- Page views, scroll, engagement ----------------
   useEffect(() => {
@@ -96,11 +101,12 @@ export function AnalyticsTracker() {
     }, 0)
 
     let activeSeconds = 0
+    /** Active seconds not yet reported in a page_engagement event. */
+    let unreportedSeconds = 0
     let maxScroll = 0
     let lastInteraction = Date.now()
     let engagedSent = false
     let readSent = false
-    let leaveSent = false
     const milestonesSent = new Set<number>()
 
     const checkRead = () => {
@@ -131,6 +137,7 @@ export function AnalyticsTracker() {
       if (document.visibilityState !== 'visible') return
       if (Date.now() - lastInteraction > IDLE_AFTER_MS) return
       activeSeconds += 1
+      unreportedSeconds += 1
       if (!engagedSent && activeSeconds >= ENGAGED_THRESHOLD_S) {
         engagedSent = true
         track('page_engaged', { page_name: document.title, active_seconds: activeSeconds }, { openPanelOnly: true })
@@ -138,9 +145,13 @@ export function AnalyticsTracker() {
       checkRead()
     }, 1000)
 
+    // Reports non-overlapping segments: each event carries only the active time
+    // since the previous one, so summing active_seconds per page is correct even
+    // when the tab is hidden and shown again several times.
     const sendLeave = (reason: 'navigate' | 'hidden') => {
-      if (leaveSent || activeSeconds < 1) return
-      leaveSent = true
+      if (unreportedSeconds < 1) return
+      const segmentSeconds = unreportedSeconds
+      unreportedSeconds = 0
       // On navigation this runs after the URL has changed, so describe the page
       // being left explicitly instead of letting the tracker read the new URL.
       track(
@@ -148,7 +159,8 @@ export function AnalyticsTracker() {
         {
           ...classifyRoute(pathname),
           page_path: pathname,
-          active_seconds: activeSeconds,
+          active_seconds: segmentSeconds,
+          total_active_seconds: activeSeconds,
           max_scroll_percent: maxScroll,
           exit_reason: reason,
         },

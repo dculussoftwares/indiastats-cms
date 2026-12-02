@@ -67,8 +67,7 @@ export const normalizeEventName = (eventName: string): string => {
 /**
  * Normalize and validate event properties
  */
-export const normalizeProperties = (properties?: Record<string, unknown>): Record<string, unknown> => {
-  if (!properties) return {}
+export const normalizeProperties = (properties: Record<string, unknown> = {}): Record<string, unknown> => {
 
   // Base universal properties from window if available
   const baseProperties: Record<string, unknown> = {
@@ -79,8 +78,15 @@ export const normalizeProperties = (properties?: Record<string, unknown>): Recor
   // Route-derived properties (page_type, content_group, state_slug, ...) are
   // computed from the live URL on every event, so they are never stale after
   // a client-side navigation. Explicit event properties still win.
-  const routeProperties: Record<string, unknown> =
-    typeof window !== 'undefined' ? { ...classifyRoute(window.location.pathname) } : {}
+  // An explicit page_path (e.g. a "page left" event fired after navigation)
+  // describes the event's own page, so classify that instead of the live URL.
+  const routePath =
+    typeof properties.page_path === 'string'
+      ? properties.page_path
+      : typeof window !== 'undefined'
+        ? window.location.pathname
+        : undefined
+  const routeProperties: Record<string, unknown> = routePath ? { ...classifyRoute(routePath) } : {}
 
   // Ensure universal properties are included
   const normalized: Record<string, unknown> = {

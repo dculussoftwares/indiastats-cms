@@ -104,18 +104,21 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
   // Search when query changes
   useEffect(() => {
-    if (!debouncedQuery.trim()) {
+    if (!isOpen || !debouncedQuery.trim()) {
       setResults(null)
       setLoading(false)
       return
     }
 
+    // Ignore responses that arrive after the palette closed or the query changed
+    let cancelled = false
     const search = async () => {
       setLoading(true)
       try {
         const response = await fetch(`/api/search?q=${encodeURIComponent(debouncedQuery)}`)
         if (response.ok) {
           const data = await response.json()
+          if (cancelled) return
           setResults(data)
           setSelectedIndex(0)
           const resultsCount =
@@ -135,12 +138,15 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       } catch (error) {
         console.error('Search failed:', error)
       } finally {
-        setLoading(false)
+        if (!cancelled) setLoading(false)
       }
     }
 
     search()
-  }, [debouncedQuery])
+    return () => {
+      cancelled = true
+    }
+  }, [debouncedQuery, isOpen])
 
   // Flatten results for keyboard navigation
   const allResults: SearchResult[] = React.useMemo(() => {

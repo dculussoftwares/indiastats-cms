@@ -40,3 +40,17 @@ describe('classifyRoute', () => {
     expect(classifyRoute('/posts/caf%C3%A9?x=1')).toMatchObject({ post_slug: 'café' })
   })
 })
+
+describe('normalizeProperties route enrichment', () => {
+  test('classifies an explicit page_path instead of the live URL', async () => {
+    const { normalizeProperties } = await import('../tracker')
+    const props = normalizeProperties({ page_name: 'x', page_path: '/tamil-nadu/dashboard' })
+    expect(props).toMatchObject({ page_type: 'dashboard', state_slug: 'tamil-nadu' })
+    expect(props.district_slug).toBeUndefined()
+  })
+
+  test('enriches events sent without properties', async () => {
+    const { normalizeProperties } = await import('../tracker')
+    expect(normalizeProperties()).toHaveProperty('page_type')
+  })
+})
