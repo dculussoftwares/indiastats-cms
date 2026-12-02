@@ -40,7 +40,8 @@ describe('Analytics - Property Normalization', () => {
     })
 
     expect(props.page_name).toBe('Assembly Detail')
-    expect(props.page_url).toBe('https://example.com')
+    // The live URL wins over a page_url left in context by an earlier page
+    expect(props.page_url).toBe(window.location.href)
     expect(props.assembly_id).toBe('ac001')
 
     clearPageContext()
