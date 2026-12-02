@@ -210,8 +210,25 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
     })
   }, [])
 
+  // The earlier same-name seat joins the election timeline (display only; stats stay current-seat only)
+  const earlierTimeline =
+    data.earlierSeat && data.earlierSeat.years.length > 0 && data.electionHistory.length > 0
+      ? {
+          formerName: data.earlierSeat.formerName,
+          years: data.earlierSeat.years.map((y) => ({
+            year: y.year,
+            winner: y.winner,
+            winnerParty: y.party,
+            winnerVotes: y.votes,
+            totalVoters: y.totalVoters ?? 0,
+            votesPolled: y.votesPolled ?? 0,
+            candidates: y.candidates ?? [{ name: y.winner, party: y.party, votes: y.votes }],
+          })),
+        }
+      : null
   const earlierSeatNote = (
     <EarlierSeatNote
+      inTimeline={earlierTimeline !== null}
       stateSlug={stateSlug}
       boundaryYears={state.formerBoundaryYears ?? []}
       earlierSeat={data.earlierSeat}
@@ -377,7 +394,7 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
           <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
             Past Winning Histories in {cleanAssemblyName}
           </h2>
-          <PastWinningHistories electionHistory={data.electionHistory} />
+          <PastWinningHistories electionHistory={data.electionHistory} earlierSeat={earlierTimeline} />
           {earlierSeatNote}
         </section>
       ) : (
