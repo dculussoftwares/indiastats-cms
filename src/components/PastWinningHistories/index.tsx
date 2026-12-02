@@ -277,7 +277,7 @@ export function PastWinningHistories({ electionHistory, earlierSeat }: PastWinni
 
           {earlierSeat && earlierSorted.length > 0 && (
             <p className="text-xs text-muted-foreground">
-              Elections after the dashed line are for the current seat. Those before it are for the earlier{' '}
+              Elections before the dashed line are for the current seat. Those after it are for the earlier{' '}
               {earlierSeat.formerName} seat: boundaries changed in 2008, so it is not the same area.
             </p>
           )}
