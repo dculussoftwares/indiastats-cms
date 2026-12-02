@@ -6,8 +6,10 @@ import { notFound, redirect } from 'next/navigation'
 import { unstable_cache } from 'next/cache'
 import { AssemblyPageClient } from './AssemblyPageClient'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
-import { getStateBySlug, stateCodeToSlug } from '@/config/states'
+import { getStateBySlug, getStateByCode, stateCodeToSlug } from '@/config/states'
 import { getServerSideURL } from '@/utilities/getURL'
+import { getFormerSeat, INCOMPLETE_SEATS } from '@/lib/formerBoundary'
+import { formerSeatFor, isNewSinceDelimitation } from '@/lib/formerSeatMap'
 import { AssemblyPageJsonLd, DatasetJsonLd } from '@/components/seo/JsonLd'
 
 // Revalidate every 24 hours (ISR)
@@ -310,7 +312,40 @@ async function _getAssemblyData(stateCode: string, districtSlug: string, assembl
     }
   }
 
+  // Earlier seat of the same name (pre-2008 boundaries). Kept apart from electionHistory on purpose.
+  const RES: Record<string, string> = { GEN: 'General', SC: 'SC', ST: 'ST' }
+  const stateFormerYears = getStateByCode(stateCode)?.formerBoundaryYears ?? []
+  const link = stateFormerYears.length ? formerSeatFor(stateCode, assemblyId) : null
+  let earlierSeat: {
+    formerSeatNo: number
+    formerName: string
+    reservationNote: string | null
+    years: { year: number; winner: string; party: string; votes: number }[]
+  } | null = null
+  if (link) {
+    const seats = await Promise.all(
+      stateFormerYears.map(async (year) => ({ year, seat: await getFormerSeat(stateCode, year, link.formerSeatNo) })),
+    )
+    const years = seats.flatMap(({ year, seat }) =>
+      seat?.winner
+        ? [{ year, winner: seat.winner.name, party: seat.winner.party, votes: seat.winner.votes }]
+        : [],
+    )
+    const fr = link.formerReservation ? (RES[link.formerReservation] ?? link.formerReservation) : ''
+    const cr = link.currentReservation ? (RES[link.currentReservation] ?? link.currentReservation) : ''
+    earlierSeat = {
+      formerSeatNo: link.formerSeatNo,
+      formerName: link.formerName,
+      reservationNote:
+        link.reservationChanged && fr && cr ? `It was a ${fr} seat then; it is ${cr} now.` : null,
+      years,
+    }
+  }
+  const isNewSeat = stateFormerYears.length > 0 && isNewSinceDelimitation(stateCode, assemblyId)
+
   return {
+    earlierSeat,
+    isNewSeat,
     assemblyId: assembly.assemblyId,
     assemblySlug: assembly.slug,
     districtSlug: resolvedDistrictSlug,
@@ -348,7 +383,7 @@ async function _getAssemblyData(stateCode: string, districtSlug: string, assembl
 const getAssemblyData = (stateCode: string, districtSlug: string, assemblySlug: string) =>
   unstable_cache(
     () => _getAssemblyData(stateCode, districtSlug, assemblySlug),
-    ['assembly-data', stateCode, districtSlug, assemblySlug],
+    ['assembly-data-v2', stateCode, districtSlug, assemblySlug],
     {
       tags: [`assembly_${stateCode}_${assemblySlug}`],
       revalidate: 86400, // 24 hours

@@ -588,9 +588,9 @@
     "semantic_hash": "c3a6fee2a634d47dcfde24f8229b88a8"
   },
   "src/app/(frontend)/[stateSlug]/assembly/[districtSlug]/[assemblySlug]/AssemblyPageClient.tsx": {
-    "mtime": 1796187468.4067783,
-    "seen": 1796188313.3853319,
-    "ast_hash": "7bed94632476e294db2bd92693707e05",
+    "mtime": 1796194634.6078231,
+    "seen": 1796194795.463991,
+    "ast_hash": "d1169ccbc62b1572fca5baedf60cb8b3",
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/assembly/[districtSlug]/[assemblySlug]/booths/BoothsPageClient.tsx": {
@@ -618,9 +618,9 @@
     "semantic_hash": "7e47630e475315c267af5b4db9400662"
   },
   "src/app/(frontend)/[stateSlug]/assembly/[districtSlug]/[assemblySlug]/page.tsx": {
-    "mtime": 1796149769.627775,
-    "seen": 1796188313.38543,
-    "ast_hash": "a2b3abec53509125c8d2d0bd1f56fae8",
+    "mtime": 1796194634.6074889,
+    "seen": 1796194795.464077,
+    "ast_hash": "54fbc1aca8fe4f64002dc639e1604f98",
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/caste-demographics/CasteDemographicsClient.tsx": {
@@ -660,16 +660,16 @@
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-analysis/[year]/ElectionAnalysisClient.tsx": {
-    "mtime": 1796053815.67068,
-    "seen": 1796145296.023382,
-    "ast_hash": "938af9cbb01f191c12c869cca0749bc7",
+    "mtime": 1796194621.5537772,
+    "seen": 1796194795.464181,
+    "ast_hash": "9dd4207f8a220e6fe7d3114bba044d90",
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-analysis/[year]/page.tsx": {
-    "mtime": 1789960711.600455,
-    "seen": 1796027329.820989,
-    "ast_hash": "dcbb3acb126c4fb3321ad200841b5680",
-    "semantic_hash": "dcbb3acb126c4fb3321ad200841b5680"
+    "mtime": 1796194621.5541306,
+    "seen": 1796194795.4643872,
+    "ast_hash": "eaac983a35141e4771c148a3eef1ac45",
+    "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/election-predictions/[predictorId]/[predictorSlug]/page.tsx": {
     "mtime": 1789960711.6012025,
@@ -1824,14 +1824,14 @@
     "semantic_hash": ""
   },
   "src/config/states/types.ts": {
-    "mtime": 1796187430.6416728,
-    "seen": 1796188313.39071,
+    "mtime": 1796188956.0373833,
+    "seen": 1796194795.467741,
     "ast_hash": "079fe5e1e01426a69671cd3b8c8690eb",
     "semantic_hash": ""
   },
   "src/config/states/uttar-pradesh.ts": {
-    "mtime": 1796187430.6417668,
-    "seen": 1796188313.390711,
+    "mtime": 1796188956.0376837,
+    "seen": 1796194795.467742,
     "ast_hash": "8c5335955dd09033820e69baf166683d",
     "semantic_hash": ""
   },
@@ -2004,9 +2004,9 @@
     "semantic_hash": "9ca481459d01f8947d1e75122e63db65"
   },
   "src/lib/electionAnalysis.ts": {
-    "mtime": 1796149769.6324189,
-    "seen": 1796188313.3911512,
-    "ast_hash": "067c3b0b3630b3481778d738385f996e",
+    "mtime": 1796194607.1075387,
+    "seen": 1796194795.468128,
+    "ast_hash": "92a4aca5a200199ab01e519a72f1c9d0",
     "semantic_hash": ""
   },
   "src/lib/electionPredictions.ts": {
@@ -3204,27 +3204,69 @@
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/former-constituencies/[year]/[acNo]/page.tsx": {
-    "mtime": 1796187468.406378,
-    "seen": 1796188313.385941,
-    "ast_hash": "0bf529831cbfd2347700444d027560e5",
+    "mtime": 1796194666.5785208,
+    "seen": 1796194795.4645052,
+    "ast_hash": "23aff50437deb1fb7a59b7c4d23ed3dd",
     "semantic_hash": ""
   },
   "src/app/(frontend)/[stateSlug]/former-constituencies/[year]/page.tsx": {
-    "mtime": 1796187458.2761548,
-    "seen": 1796188313.385942,
-    "ast_hash": "eda6112cdf0d9745808bd31f8948b6d8",
+    "mtime": 1796194648.7753155,
+    "seen": 1796194795.4645061,
+    "ast_hash": "fd9bc49ddb8132753133dfcb59f0205c",
     "semantic_hash": ""
   },
   "src/lib/formerBoundary.ts": {
-    "mtime": 1796187485.7039456,
-    "seen": 1796188313.3911822,
-    "ast_hash": "f2de181bc6d9338c5ba67afa63d000e9",
+    "mtime": 1796188956.0379288,
+    "seen": 1796194795.4681559,
+    "ast_hash": "d9b7b97dbc011eb7e37c665ddbfa9dd8",
     "semantic_hash": ""
   },
   "data-scraper/eci_up/request-2002-seat-403.md": {
-    "mtime": 1796188306.9920795,
-    "seen": 1796188313.392145,
+    "mtime": 1796188956.0290432,
+    "seen": 1796194795.469013,
     "ast_hash": "331970e2f6e9e080f962055396217a76",
+    "semantic_hash": ""
+  },
+  "data-scraper/eci_up/build_seat_map.py": {
+    "mtime": 1796194602.6316094,
+    "seen": 1796194795.462881,
+    "ast_hash": "fb24d62b4d151b7b77ea8d0e0d151c94",
+    "semantic_hash": ""
+  },
+  "src/components/EarlierSeat/EarlierSeatNote.tsx": {
+    "mtime": 1796194634.5659099,
+    "seen": 1796194795.466916,
+    "ast_hash": "5c31fcb01d6a0f141b229df7099d7a9b",
+    "semantic_hash": ""
+  },
+  "src/components/FormerSeat/FormerSeatView.tsx": {
+    "mtime": 1796194662.0756235,
+    "seen": 1796194795.4670038,
+    "ast_hash": "5b3aea3bd0716e210e6ea8f019e5fdbd",
+    "semantic_hash": ""
+  },
+  "src/components/FormerSeat/FormerSeatsTable.tsx": {
+    "mtime": 1796194585.550496,
+    "seen": 1796194795.467005,
+    "ast_hash": "08a4a6d3a188551778be6db482761a8b",
+    "semantic_hash": ""
+  },
+  "src/data/up-former-seat-map.json": {
+    "mtime": 1796194604.6569877,
+    "seen": 1796194795.467754,
+    "ast_hash": "ceea4a424fac1d0bd98a87df79a859c7",
+    "semantic_hash": ""
+  },
+  "src/lib/currentSeatLink.ts": {
+    "mtime": 1796194634.5701473,
+    "seen": 1796194795.468127,
+    "ast_hash": "6bcf2bedabf774aa9f1f4bbefeda17c6",
+    "semantic_hash": ""
+  },
+  "src/lib/formerSeatMap.ts": {
+    "mtime": 1796194602.6317515,
+    "seen": 1796194795.4681568,
+    "ast_hash": "379578838c2fb7d9c68c39321de1ae51",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

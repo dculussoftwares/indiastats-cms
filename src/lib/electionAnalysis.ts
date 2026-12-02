@@ -123,6 +123,11 @@ export interface ThirdPlace {
 export interface ElectionAnalysisResponse {
   year: number
   prevYear: number | null
+  /**
+   * Set only for elections held on pre-delimitation seats (state config `formerBoundaryYears`).
+   * Absent for current-boundary years, so their responses are unchanged.
+   */
+  boundary?: 'former'
   stateCode: string
   summary: {
     totalElectors: number
@@ -173,7 +178,10 @@ export async function computeElectionAnalysis(
   stateCode: string,
 ): Promise<ElectionAnalysisResponse> {
   const payload = await getPayload({ config })
-  const stateYears = getStateByCode(stateCode)?.electionYears ?? []
+  const stateConfig = getStateByCode(stateCode)
+  const stateYears = stateConfig?.electionYears ?? []
+  const formerYears = stateConfig?.formerBoundaryYears ?? []
+  const former = formerYears.includes(year)
 
   const [currentRaw, assembliesRaw, districtsRaw] = await Promise.all([
     payload.find({
@@ -391,7 +399,14 @@ export async function computeElectionAnalysis(
   const overallTurnoutPct =
     turnoutElectors > 0 ? Math.round((totalVotesPolled / turnoutElectors) * 1000) / 10 : null
 
-  const prevYear = stateYears.filter((y) => y < year).sort((a, b) => b - a)[0] ?? null
+  // Seats only compare across elections held on the same boundaries, so a former-boundary
+  // year looks back only through the former-boundary years (2002 has none before it).
+  const prevYear =
+    stateYears
+      .filter((y) => y < year && (!former || formerYears.includes(y)))
+      .sort((a, b) => b - a)[0] ?? null
+  // Former seat ids carry the election year (up-2007-ac001); drop it to match the same old seat.
+  const seatKey = (id: string) => (former ? id.replace(/-\d{4}-/, '-') : id)
 
   // Fallback response builder (no prevYear comparison)
   function buildLostDeposits(): LostDeposit[] {
@@ -478,6 +493,7 @@ export async function computeElectionAnalysis(
     return {
       year,
       prevYear: null,
+      ...(former ? { boundary: 'former' as const } : {}),
       stateCode,
       summary: {
         totalElectors,
@@ -552,12 +568,12 @@ export async function computeElectionAnalysis(
       (a, b) => (b.candidateVotes ?? 0) - (a.candidateVotes ?? 0),
     )
     const prevWinner = sorted.find((r) => !isNota(r.candidateParty ?? ''))
-    if (prevWinner) prevWinners[aId] = prevWinner.candidateParty ?? ''
+    if (prevWinner) prevWinners[seatKey(aId)] = prevWinner.candidateParty ?? ''
   }
   const flipCount: Record<string, number> = {}
   const flipAssemblies: Record<string, SeatFlip['assemblies']> = {}
   for (const c of constituencies) {
-    const prev = prevWinners[c.assemblyId]
+    const prev = prevWinners[seatKey(c.assemblyId)]
     const curr = c.winner.party
     if (prev && curr && prev !== curr) {
       const key = `${prev}→${curr}`
@@ -632,7 +648,10 @@ export async function computeElectionAnalysis(
     .sort((a, b) => b.votes - a.votes)
 
   // Wave timeline (2011 onwards)
-  const waveYears = stateYears.filter((y) => y >= 2011 && y <= year)
+  // Former years: statewide share across the former-boundary elections only.
+  const waveYears = former
+    ? stateYears.filter((y) => formerYears.includes(y) && y <= year).sort((a, b) => a - b)
+    : stateYears.filter((y) => y >= 2011 && y <= year)
   const waveTimeline: WaveDataPoint[] = []
   for (const wy of waveYears) {
     let wyDocs: any[]
@@ -698,7 +717,7 @@ export async function computeElectionAnalysis(
     }
   }
   const districtGenderProfiles: DistrictGenderProfile[] = Object.values(districtAssemblies)
-    .filter((d) => d.total > 0)
+    .filter((d) => !former && d.total > 0)
     .map((d) => {
       const partyCounts: Record<string, number> = {}
       for (const p of d.winningParties) partyCounts[p] = (partyCounts[p] ?? 0) + 1
@@ -723,6 +742,7 @@ export async function computeElectionAnalysis(
   return {
     year,
     prevYear,
+    ...(former ? { boundary: 'former' as const } : {}),
     stateCode,
     summary: {
       totalElectors,

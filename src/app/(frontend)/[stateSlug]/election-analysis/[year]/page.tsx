@@ -34,7 +34,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${baseUrl}/${stateSlug}/election-analysis/${year}`
   const ogImageUrl = `${baseUrl}/api/og/state/${stateSlug}`
   const title = `${stateConfig.name} ${year} Election Analysis | IndiaStats`
-  const description = `Deep dive into the ${stateConfig.name} ${year} assembly election — vote shares, seat flips, closest races, turnout trends, and district-level insights.`
+  const isFormer = stateConfig.formerBoundaryYears?.includes(yearNum) ?? false
+  const description = isFormer
+    ? `${stateConfig.name} ${year} assembly election on the old pre-2008 constituencies — vote shares, seat tally, closest races and turnout where recorded. Not comparable seat-by-seat with 2012 onward.`
+    : `Deep dive into the ${stateConfig.name} ${year} assembly election — vote shares, seat flips, closest races, turnout trends, and district-level insights.`
   return {
     title,
     description,
