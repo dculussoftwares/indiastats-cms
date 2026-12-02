@@ -54,3 +54,14 @@ describe('normalizeProperties route enrichment', () => {
     expect(normalizeProperties()).toHaveProperty('page_type')
   })
 })
+
+describe('normalizeProperties live URL', () => {
+  test('live page_path wins over stale page context', async () => {
+    const { normalizeProperties, setPageContext, clearPageContext } = await import('../tracker')
+    setPageContext({ page_name: 'Old', page_path: '/stale/path', page_url: 'https://x/stale/path' })
+    const props = normalizeProperties({ page_name: 'New' })
+    expect(props.page_path).toBe(window.location.pathname)
+    expect(props.page_url).toBe(window.location.href)
+    clearPageContext()
+  })
+})

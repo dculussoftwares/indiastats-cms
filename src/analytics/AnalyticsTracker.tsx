@@ -28,6 +28,7 @@ import { track } from './tracker'
 
 const SCROLL_MILESTONES = [25, 50, 75, 100] as const
 const ENGAGED_THRESHOLD_S = 30
+const TITLE_SETTLE_MS = 600
 const READ_SCROLL_PCT = 90
 const READ_MIN_ACTIVE_S = 15
 /** User counts as active if they interacted within this window. */
@@ -83,13 +84,14 @@ export function AnalyticsTracker() {
     const fromPath = previousPath.current
     previousPath.current = pathname
 
-    // Let the new route's <title> settle before reading it
+    // Let the new route's <title> settle before reading it (App Router
+    // applies metadata after the route commits)
     const viewTimer = window.setTimeout(() => {
       track(
         'page_viewed',
         {
           page_name: document.title || pathname,
-          page_title: document.title,
+          page_title: document.title || undefined,
           is_landing: isLanding,
           previous_path: fromPath ?? undefined,
           referrer_host: isLanding && document.referrer ? safeHost(document.referrer) : undefined,
@@ -98,7 +100,7 @@ export function AnalyticsTracker() {
         },
         { openPanelOnly: true },
       )
-    }, 0)
+    }, TITLE_SETTLE_MS)
 
     let activeSeconds = 0
     /** Active seconds not yet reported in a page_engagement event. */

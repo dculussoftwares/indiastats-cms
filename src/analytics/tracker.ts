@@ -89,9 +89,11 @@ export const normalizeProperties = (properties: Record<string, unknown> = {}): R
   const routeProperties: Record<string, unknown> = routePath ? { ...classifyRoute(routePath) } : {}
 
   // Ensure universal properties are included
+  // Live URL beats page context: context set by the previous page's
+  // trackViewed() would otherwise leak its page_url/page_path into new events.
   const normalized: Record<string, unknown> = {
-    ...baseProperties,
     ...currentPageContext,
+    ...baseProperties,
     ...routeProperties,
     ...properties,
   }
