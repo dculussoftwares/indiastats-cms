@@ -83,15 +83,23 @@ export function AnalyticsTracker() {
     const isLanding = previousPath.current === null
     const fromPath = previousPath.current
     previousPath.current = pathname
+    // Captured now: by the time cleanup runs the browser URL is the next page's
+    const pageUrl = window.location.href
+    /** Fields that pin an event to THIS page even after the URL has moved on. */
+    const thisPage = () => ({ ...classifyRoute(pathname), page_path: pathname, page_url: pageUrl })
 
-    // Let the new route's <title> settle before reading it (App Router
-    // applies metadata after the route commits)
-    const viewTimer = window.setTimeout(() => {
+    let viewSent = false
+    // `settled` = the new route's <title> has been applied
+    const sendView = (settled: boolean) => {
+      if (viewSent) return
+      viewSent = true
+      const title = settled ? document.title : undefined
       track(
         'page_viewed',
         {
-          page_name: document.title || pathname,
-          page_title: document.title || undefined,
+          ...thisPage(),
+          page_name: title || pathname,
+          page_title: title || undefined,
           is_landing: isLanding,
           previous_path: fromPath ?? undefined,
           referrer_host: isLanding && document.referrer ? safeHost(document.referrer) : undefined,
@@ -100,7 +108,12 @@ export function AnalyticsTracker() {
         },
         { openPanelOnly: true },
       )
-    }, TITLE_SETTLE_MS)
+    }
+
+    // Let the new route's <title> settle before reading it (App Router
+    // applies metadata after the route commits). If the visitor leaves
+    // sooner, cleanup still sends the view, without the title.
+    const viewTimer = window.setTimeout(() => sendView(true), TITLE_SETTLE_MS)
 
     let activeSeconds = 0
     /** Active seconds not yet reported in a page_engagement event. */
@@ -159,8 +172,7 @@ export function AnalyticsTracker() {
       track(
         'page_engagement',
         {
-          ...classifyRoute(pathname),
-          page_path: pathname,
+          ...thisPage(),
           active_seconds: segmentSeconds,
           total_active_seconds: activeSeconds,
           max_scroll_percent: maxScroll,
@@ -185,8 +197,9 @@ export function AnalyticsTracker() {
     const initialScroll = window.setTimeout(onScroll, 1000)
 
     return () => {
-      sendLeave('navigate')
       window.clearTimeout(viewTimer)
+      sendView(false)
+      sendLeave('navigate')
       window.clearTimeout(initialScroll)
       window.clearInterval(tick)
       window.removeEventListener('scroll', onScroll)
