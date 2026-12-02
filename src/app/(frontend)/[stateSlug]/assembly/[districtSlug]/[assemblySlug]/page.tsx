@@ -320,7 +320,15 @@ async function _getAssemblyData(stateCode: string, districtSlug: string, assembl
     formerSeatNo: number
     formerName: string
     reservationNote: string | null
-    years: { year: number; winner: string; party: string; votes: number }[]
+    years: {
+      year: number
+      winner: string
+      party: string
+      votes: number
+      totalVoters: number | null
+      votesPolled: number | null
+      candidates: { name: string; party: string; votes: number }[]
+    }[]
   } | null = null
   if (link) {
     const seats = await Promise.all(
@@ -328,7 +336,17 @@ async function _getAssemblyData(stateCode: string, districtSlug: string, assembl
     )
     const years = seats.flatMap(({ year, seat }) =>
       seat?.winner
-        ? [{ year, winner: seat.winner.name, party: seat.winner.party, votes: seat.winner.votes }]
+        ? [
+            {
+              year,
+              winner: seat.winner.name,
+              party: seat.winner.party,
+              votes: seat.winner.votes,
+              totalVoters: seat.electors,
+              votesPolled: seat.votesPolled,
+              candidates: seat.candidates.slice(0, 5),
+            },
+          ]
         : [],
     )
     const fr = link.formerReservation ? (RES[link.formerReservation] ?? link.formerReservation) : ''
@@ -383,7 +401,7 @@ async function _getAssemblyData(stateCode: string, districtSlug: string, assembl
 const getAssemblyData = (stateCode: string, districtSlug: string, assemblySlug: string) =>
   unstable_cache(
     () => _getAssemblyData(stateCode, districtSlug, assemblySlug),
-    ['assembly-data-v2', stateCode, districtSlug, assemblySlug],
+    ['assembly-data-v3', stateCode, districtSlug, assemblySlug],
     {
       tags: [`assembly_${stateCode}_${assemblySlug}`],
       revalidate: 86400, // 24 hours

@@ -26,8 +26,16 @@ interface ElectionYear {
   candidates: Candidate[]
 }
 
+/** Results of the earlier same-name seat (before the 2008 boundary change). Shown in the timeline only. */
+export interface EarlierSeatTimeline {
+  formerName: string
+  years: ElectionYear[]
+}
+
 interface PastWinningHistoriesProps {
   electionHistory: ElectionYear[]
+  /** Never used for the stats cards: those cover the current seat only. */
+  earlierSeat?: EarlierSeatTimeline | null
 }
 
 
@@ -85,7 +93,7 @@ function calculateStats(electionHistory: ElectionYear[]) {
   return { longestStreak: maxStreak, closestRace, landslide, totalElections: sorted.length }
 }
 
-export function PastWinningHistories({ electionHistory }: PastWinningHistoriesProps) {
+export function PastWinningHistories({ electionHistory, earlierSeat }: PastWinningHistoriesProps) {
   const state = useStateConfig()
   const [expandedYear, setExpandedYear] = useState<number | null>(null)
 
@@ -97,6 +105,14 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
 
   const sortedHistory = [...electionHistory].sort((a, b) => b.year - a.year)
   const stats = calculateStats(electionHistory)
+
+  // current seat first, then (after a divider) the earlier seat; stats above use the current seat only
+  const earlierSorted = [...(earlierSeat?.years ?? [])].sort((a, b) => b.year - a.year)
+  const earlierYearSet = new Set(earlierSorted.map((e) => e.year))
+  const timelineItems = [
+    ...sortedHistory.map((election) => ({ election, earlier: false, firstEarlier: false })),
+    ...earlierSorted.map((election, i) => ({ election, earlier: true, firstEarlier: i === 0 })),
+  ]
 
   const toggleExpanded = (year: number) => {
     const isOpening = expandedYear !== year
@@ -123,7 +139,7 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
           {/* Horizontal scrollable timeline */}
           <div className="overflow-x-auto overflow-y-visible py-4 px-2 -mx-2">
             <div className="flex gap-4 min-w-max px-2">
-              {sortedHistory.map((election) => {
+              {timelineItems.map(({ election, earlier, firstEarlier }) => {
                 const partyColor = getPartyColor(election.winnerParty)
                 const isExpanded = expandedYear === election.year
                 const margin =
@@ -137,8 +153,17 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
                     : null
 
                 return (
+                  <React.Fragment key={election.year}>
+                  {firstEarlier && (
+                    <div className="flex flex-col items-center self-stretch px-1" aria-label="2008 boundary change">
+                      <div className="flex-1 border-l-2 border-dashed border-muted-foreground/40" />
+                      <span className="my-2 max-w-[5.5rem] text-center text-[10px] uppercase tracking-wide text-muted-foreground">
+                        2008 boundary change
+                      </span>
+                      <div className="flex-1 border-l-2 border-dashed border-muted-foreground/40" />
+                    </div>
+                  )}
                   <div
-                    key={election.year}
                     className={cn(
                       'flex flex-col items-center cursor-pointer transition-all duration-300',
                       'hover:scale-105 group relative',
@@ -169,6 +194,9 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
                     >
                       {election.year}
                     </div>
+                    {earlier && (
+                      <span className="mt-1 text-[10px] uppercase tracking-wide text-muted-foreground">old seat</span>
+                    )}
 
                     {/* Connecting line */}
                     <div
@@ -195,8 +223,17 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
                         height={isExpanded ? 48 : 36}
                         className="object-contain"
                         onError={(e) => {
-                          e.currentTarget.style.display = 'none'
-                          e.currentTarget.parentElement!.innerHTML = `<span class="font-bold text-sm">${election.winnerParty}</span>`
+                          // no logo for this party: show its code instead. The image stays in the DOM (hidden), so a
+                          // repeated error event can never find a detached parent.
+                          const img = e.currentTarget
+                          img.style.display = 'none'
+                          const parent = img.parentElement
+                          if (!parent || parent.querySelector('[data-logo-fallback]')) return
+                          const label = document.createElement('span')
+                          label.dataset.logoFallback = 'true'
+                          label.className = 'font-bold text-sm'
+                          label.textContent = election.winnerParty
+                          parent.appendChild(label)
                         }}
                       />
                     </div>
@@ -232,15 +269,30 @@ export function PastWinningHistories({ electionHistory }: PastWinningHistoriesPr
                       )}
                     </div>
                   </div>
+                  </React.Fragment>
                 )
               })}
             </div>
           </div>
 
+          {earlierSeat && earlierSorted.length > 0 && (
+            <p className="text-xs text-muted-foreground">
+              Elections after the dashed line are for the current seat. Those before it are for the earlier{' '}
+              {earlierSeat.formerName} seat: boundaries changed in 2008, so it is not the same area.
+            </p>
+          )}
+
           {/* Expanded Details */}
           {expandedYear && (
             <div className="mt-4 pt-4 border-t animate-in slide-in-from-top-2 duration-200">
-              {sortedHistory
+              {earlierSeat && earlierYearSet.has(expandedYear) && (
+                <p className="mb-3 rounded bg-muted/50 p-2 text-xs text-muted-foreground">
+                  This result is for the earlier {earlierSeat.formerName} seat, before the 2008 boundary change. It is not
+                  the same area as the current seat.
+                </p>
+              )}
+              {timelineItems
+                .map((t) => t.election)
                 .filter((e) => e.year === expandedYear)
                 .map((election) => {
                   const partyColor = getPartyColor(election.winnerParty)

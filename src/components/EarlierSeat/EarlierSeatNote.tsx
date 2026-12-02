@@ -7,6 +7,9 @@ export interface EarlierSeatYear {
   party: string
   votes: number
   incomplete?: boolean
+  totalVoters?: number | null
+  votesPolled?: number | null
+  candidates?: { name: string; party: string; votes: number }[]
 }
 
 export interface EarlierSeatData {
@@ -21,11 +24,32 @@ interface Props {
   boundaryYears: number[]
   earlierSeat: EarlierSeatData | null
   isNewSeat: boolean
+  /** The earlier results are already drawn in the election timeline: show only the explanation and links. */
+  inTimeline?: boolean
 }
 
 /** Clearly separate from the current-seat history: older results are for a different area. */
-export function EarlierSeatNote({ stateSlug, boundaryYears, earlierSeat, isNewSeat }: Props) {
+export function EarlierSeatNote({ stateSlug, boundaryYears, earlierSeat, isNewSeat, inTimeline = false }: Props) {
   if (boundaryYears.length === 0) return null
+
+  if (earlierSeat && earlierSeat.years.length > 0 && inTimeline) {
+    return (
+      <p className="mt-3 text-xs text-muted-foreground">
+        {earlierSeat.reservationNote ? `${earlierSeat.reservationNote} ` : ''}Full results of the earlier seat:{' '}
+        {earlierSeat.years.map((y, i) => (
+          <span key={y.year}>
+            {i > 0 && ' · '}
+            <Link
+              className="text-red-700 hover:underline"
+              href={`/${stateSlug}/former-constituencies/${y.year}/${earlierSeat.formerSeatNo}`}
+            >
+              Full {y.year} result
+            </Link>
+          </span>
+        ))}
+      </p>
+    )
+  }
 
   if (earlierSeat && earlierSeat.years.length > 0) {
     return (
