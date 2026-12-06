@@ -168,14 +168,13 @@ jobs:
           PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
           NEXT_PUBLIC_SERVER_URL: https://indiastats.org
 
-  # Production deploy through the private infra repo. Waits for approval (production-approval environment);
-  # approving starts the deploy of exactly the image built above.
+  # Production deploy through the private infra repo. Runs automatically after a green build and migration
+  # (the manual production-approval gate was removed on request); it deploys exactly the image built above.
   deploy:
     name: Deploy to Production
     runs-on: ubuntu-latest
     needs: [build-and-push, migrate-schema]
     if: github.ref == 'refs/heads/main' && needs.build-and-push.result == 'success' && needs.migrate-schema.result == 'success'
-    environment: production-approval
     permissions:
       contents: read
     steps:
