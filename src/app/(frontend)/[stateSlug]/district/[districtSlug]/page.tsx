@@ -314,7 +314,7 @@ async function _getDistrictData(stateCode: string, districtSlug: string) {
 }
 
 const getDistrictData = (stateCode: string, districtSlug: string) =>
-  unstable_cache(() => _getDistrictData(stateCode, districtSlug), ['district-data-v2', stateCode, districtSlug], {
+  unstable_cache(() => _getDistrictData(stateCode, districtSlug), ['district-data-v3', stateCode, districtSlug], {
     tags: [`district_${stateCode}_${districtSlug}`],
     revalidate: 86400, // 24 hours
   })()
