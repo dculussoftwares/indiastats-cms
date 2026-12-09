@@ -101,6 +101,18 @@ async function loadAssemblyDistricts() {
   }
 }
 
+/**
+ * District slug for an assembly: its current district first (old URLs can carry a district ID
+ * from before a district was split), then the district named in the URL. One redirect, not two.
+ */
+function resolveAssemblyDistrictSlug(assemblySlug: string, urlDistrictId: string): string | undefined {
+  const currentDistrictId = assemblySlugToDistrictId?.get(assemblySlug)
+  return (
+    (currentDistrictId && districtIdToSlug?.get(currentDistrictId)) ||
+    districtIdToSlug?.get(urlDistrictId)
+  )
+}
+
 function getRequestHost(request: NextRequest): string {
   const raw = request.headers.get('x-forwarded-host') || request.headers.get('host') || ''
   return raw.split(',')[0].trim().split(':')[0].toLowerCase()
@@ -131,11 +143,11 @@ export async function middleware(request: NextRequest) {
   const assemblyNoStateMatch = pathname.match(OLD_ASSEMBLY_NO_STATE_PATTERN)
   if (assemblyNoStateMatch) {
     const [, districtId, assemblyId, rest = ''] = assemblyNoStateMatch
-    await loadSlugMappings()
+    await Promise.all([loadSlugMappings(), loadAssemblyDistricts()])
     const isUp = districtId.startsWith('up-') || assemblyId.startsWith('up-')
     const stateSlug = isUp ? 'uttar-pradesh' : DEFAULT_STATE_SLUG
-    const districtSlug = districtIdToSlug?.get(districtId)
     const assemblySlug = assemblyIdToSlug?.get(assemblyId)
+    const districtSlug = assemblySlug ? resolveAssemblyDistrictSlug(assemblySlug, districtId) : undefined
 
     if (districtSlug && assemblySlug) {
       const newUrl = new URL(
@@ -169,9 +181,9 @@ export async function middleware(request: NextRequest) {
   const assemblyMatch = pathname.match(OLD_ASSEMBLY_URL_PATTERN)
   if (assemblyMatch) {
     const [, stateSlug, districtId, assemblyId, rest = ''] = assemblyMatch
-    await loadSlugMappings()
-    const districtSlug = districtIdToSlug?.get(districtId)
+    await Promise.all([loadSlugMappings(), loadAssemblyDistricts()])
     const assemblySlug = assemblyIdToSlug?.get(assemblyId)
+    const districtSlug = assemblySlug ? resolveAssemblyDistrictSlug(assemblySlug, districtId) : undefined
 
     if (districtSlug && assemblySlug) {
       const targetState = (assemblyId.startsWith('up-') || districtId.startsWith('up-')) ? 'uttar-pradesh' : stateSlug
