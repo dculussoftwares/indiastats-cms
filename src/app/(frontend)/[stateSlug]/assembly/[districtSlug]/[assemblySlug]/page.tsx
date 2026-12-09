@@ -12,6 +12,8 @@ import { clampDescription } from '@/utilities/seoMeta'
 import { getFormerSeat, INCOMPLETE_SEATS } from '@/lib/formerBoundary'
 import { formerSeatFor, isNewSinceDelimitation } from '@/lib/formerSeatMap'
 import { AssemblyPageJsonLd, DatasetJsonLd } from '@/components/seo/JsonLd'
+import { RelatedPostsForPlace } from '@/components/RelatedPostsForPlace'
+import { Suspense } from 'react'
 
 // Revalidate every 24 hours (ISR)
 export const revalidate = 86400
@@ -532,6 +534,13 @@ export default async function AssemblyPage({ params }: PageProps) {
       )}
 
       <AssemblyPageClient data={data} stateSlug={stateSlug} />
+      <Suspense fallback={null}>
+        <RelatedPostsForPlace
+          stateCode={stateConfig.code}
+          stateName={stateName}
+          placeNames={[cleanName, cleanDistrictName]}
+        />
+      </Suspense>
     </div>
   )
 }

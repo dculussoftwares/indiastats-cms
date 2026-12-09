@@ -63,6 +63,7 @@ const getAssembliesSitemap = unstable_cache(
         districtId: true,
         slug: true,
         stateCode: true,
+        noOfBooths: true,
         updatedAt: true,
       },
     })
@@ -96,7 +97,8 @@ const getAssembliesSitemap = unstable_cache(
             changefreq: 'monthly' as const,
           })
 
-          // Also include the booths sub-page for each assembly
+          // Booths sub-page only where booth data exists (UP has none yet; those pages are noindex)
+          if (!(Number(assembly.noOfBooths) > 0)) return
           sitemap.push({
             loc: `${assemblyUrl}/booths`,
             lastmod,

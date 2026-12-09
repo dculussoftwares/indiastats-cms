@@ -9,6 +9,8 @@ import { getStateByCode, getStateBySlug } from '@/config/states'
 import { getServerSideURL } from '@/utilities/getURL'
 import { getLatestElectionYear } from '@/utilities/seoMeta'
 import { DistrictPageJsonLd } from '@/components/seo/JsonLd'
+import { RelatedPostsForPlace } from '@/components/RelatedPostsForPlace'
+import { Suspense } from 'react'
 
 // Revalidate every 24 hours (ISR)
 export const revalidate = 86400
@@ -362,6 +364,13 @@ export default async function DistrictPage({ params }: PageProps) {
         stateName={stateName}
       />
       <DistrictPageClient data={data} stateSlug={stateSlug} stateName={stateName} />
+      <Suspense fallback={null}>
+        <RelatedPostsForPlace
+          stateCode={stateConfig.code}
+          stateName={stateName}
+          placeNames={[data.districtName.split(' / ')[1] || data.districtName]}
+        />
+      </Suspense>
     </div>
   )
 }

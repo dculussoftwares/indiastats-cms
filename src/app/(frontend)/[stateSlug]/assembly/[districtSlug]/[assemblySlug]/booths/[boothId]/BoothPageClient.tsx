@@ -1,195 +1,127 @@
 'use client'
 import * as React from 'react'
 import Link from 'next/link'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { ArrowLeft, MapPin, FileText, Home, Building2 } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import { trackViewed, PAGE_NAMES } from '@/analytics'
-
-interface Booth {
-  id: string
-  boothId: string
-  assemblyId: string
-  districtId: string
-  wardAddress: string
-  streetName: string
-  pdfLink: string
-}
+import type { BoothRow } from '../data'
 
 interface BoothPageClientProps {
-  districtSlug: string
-  assemblySlug: string
-  boothId: string
+  /** Loaded on the server so the booth facts are in the initial HTML. */
+  booth: BoothRow
   assemblyName: string
+  districtName: string
+  stateName: string
   isReservedAc: boolean
+  assemblyUrl: string
+  districtUrl: string
   stateSlug: string
 }
 
 export function BoothPageClient({
-  districtSlug,
-  assemblySlug,
-  boothId,
+  booth,
   assemblyName,
+  districtName,
+  stateName,
   isReservedAc,
+  assemblyUrl,
+  districtUrl,
   stateSlug,
 }: BoothPageClientProps) {
-  const [booth, setBooth] = React.useState<Booth | null>(null)
-  const [loading, setLoading] = React.useState(true)
-
   React.useEffect(() => {
-    trackViewed({ name: 'booth_detail_page',
-      booth_id: boothId,
+    trackViewed({
+      name: 'booth_detail_page',
+      booth_id: booth.boothId,
       page_name: PAGE_NAMES.BOOTH_DETAIL,
       page_type: 'other',
       page_url: window.location.href,
       page_path: window.location.pathname,
     })
-  }, [boothId])
+  }, [booth.boothId])
 
-  React.useEffect(() => {
-    async function fetchBooth() {
-      setLoading(true)
-      try {
-        const response = await fetch(`/api/booths/${boothId}`)
-        const data = await response.json()
-        setBooth(data.booth)
-      } catch (error) {
-        console.error('Failed to fetch booth:', error)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchBooth()
-  }, [boothId])
-
-  if (loading) {
-    return (
-      <div className="container py-8">
-        <div className="flex items-center justify-center py-16">
-          <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent" />
-        </div>
-      </div>
-    )
-  }
-
-  if (!booth) {
-    return (
-      <div className="container py-8">
-        <div className="text-center py-16">
-          <p className="text-muted-foreground">Booth not found</p>
-          <Link href={`/${stateSlug}/assembly/${districtSlug}/${assemblySlug}/booths`}>
-            <Button variant="outline" className="mt-4">
-              Back to Booths List
-            </Button>
-          </Link>
-        </div>
-      </div>
-    )
-  }
+  const intro =
+    `Polling booth ${booth.boothNo} is one of the polling stations of ${assemblyName} assembly constituency ` +
+    `in ${districtName} district, ${stateName}.` +
+    (isReservedAc ? ` ${assemblyName} is a reserved constituency.` : '')
 
   return (
-    <div className="container py-8">
-      {/* Back Button */}
-      <div className="mb-4">
-        <Link href={`/${stateSlug}/assembly/${districtSlug}/${assemblySlug}/booths`}>
-          <Button variant="ghost" size="sm">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Booths
-          </Button>
-        </Link>
-      </div>
-
-      {/* Header */}
-      <div className="mb-8">
+    <div className="py-6">
+      <header className="mb-6">
         <div className="border-l-4 border-red-600 pl-4 py-2">
-          <div className="flex items-center gap-2 mb-1">
-            <h1 className="text-3xl font-bold text-foreground">Booth {booth.boothId}</h1>
-            <Badge variant={isReservedAc ? 'default' : 'secondary'}>
-              {isReservedAc ? 'Reserved AC' : 'General AC'}
-            </Badge>
-          </div>
-          <p className="text-muted-foreground text-sm">{assemblyName} Assembly</p>
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+            Polling Booth {booth.boothNo}, {assemblyName}
+          </h1>
+          <p className="text-xs uppercase tracking-wide text-muted-foreground mt-1">
+            {districtName} district, {stateName}
+          </p>
         </div>
-      </div>
+        <p className="mt-4 max-w-3xl text-sm md:text-base text-foreground">{intro}</p>
+      </header>
 
-      {/* Booth Details Card */}
-      <Card className="mb-6">
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            <MapPin className="h-5 w-5 text-red-600" />
-            Booth Details
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-6 md:grid-cols-2">
-            {/* Street Name */}
-            <div className="flex items-start gap-3">
-              <div className="bg-blue-50 dark:bg-blue-950/30 p-2 rounded-lg">
-                <Home className="h-4 w-4 text-blue-600" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Street Name</p>
-                <p className="font-medium">{booth.streetName || 'Not available'}</p>
-              </div>
-            </div>
-
-            {/* Ward Address */}
-            <div className="flex items-start gap-3">
-              <div className="bg-green-50 dark:bg-green-950/30 p-2 rounded-lg">
-                <Building2 className="h-4 w-4 text-green-600" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Ward Address</p>
-                <p className="font-medium">{booth.wardAddress || 'Not available'}</p>
-              </div>
-            </div>
+      <section aria-labelledby="booth-details-heading" className="mb-6 rounded border border-border bg-card p-4">
+        <h2 id="booth-details-heading" className="border-l-4 border-red-600 pl-3 text-lg font-bold mb-4">
+          Booth details
+        </h2>
+        <dl className="grid gap-4 md:grid-cols-2 text-sm">
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-muted-foreground">Booth number</dt>
+            <dd className="font-medium">{booth.boothNo}</dd>
           </div>
-        </CardContent>
-      </Card>
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-muted-foreground">Assembly constituency</dt>
+            <dd className="font-medium">
+              {assemblyName}
+              {isReservedAc ? ' (reserved)' : ''}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-muted-foreground">Polling station</dt>
+            <dd className="font-medium whitespace-pre-line">{booth.wardAddress || 'Not available'}</dd>
+          </div>
+          <div>
+            <dt className="text-xs uppercase tracking-wide text-muted-foreground">Areas covered</dt>
+            <dd className="font-medium whitespace-pre-line">{booth.streetName || 'Not available'}</dd>
+          </div>
+        </dl>
+      </section>
 
-      {/* Actions Card */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            <FileText className="h-5 w-5 text-red-600" />
-            Voter List
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {booth.pdfLink ? (
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <div className="flex-1">
-                <p className="text-sm text-muted-foreground mb-1">
-                  Download the official voter list for this booth
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  PDF format • Official Election Commission data
-                </p>
-              </div>
-              <a href={booth.pdfLink} target="_blank" rel="noopener noreferrer">
-                <Button className="bg-red-600 hover:bg-red-700">
-                  <FileText className="h-4 w-4 mr-2" />
-                  View Voter List PDF
-                </Button>
-              </a>
-            </div>
-          ) : (
-            <p className="text-muted-foreground">Voter list PDF not available for this booth</p>
-          )}
-        </CardContent>
-      </Card>
+      <section aria-labelledby="booth-roll-heading" className="mb-6 rounded border border-border bg-card p-4">
+        <h2 id="booth-roll-heading" className="border-l-4 border-red-600 pl-3 text-lg font-bold mb-3">
+          Voter list
+        </h2>
+        {booth.pdfLink ? (
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <p className="flex-1 text-sm text-muted-foreground">
+              The electoral roll for this booth is published by the Election Commission as a PDF.
+            </p>
+            <a
+              href={booth.pdfLink}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-center rounded bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+            >
+              <FileText className="h-4 w-4 mr-2" />
+              View voter list PDF
+            </a>
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">Voter list PDF not available for this booth.</p>
+        )}
+      </section>
 
-      {/* Navigation */}
-      <div className="mt-6 flex justify-center gap-4">
-        <Link href={`/${stateSlug}/assembly/${districtSlug}/${assemblySlug}`}>
-          <Button variant="outline">View Assembly Details</Button>
+      <nav aria-label="Related pages" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <Link href={`${assemblyUrl}/booths`} className="text-red-600 hover:underline">
+          All booths in {assemblyName}
         </Link>
-        <Link href={`/${stateSlug}/assembly-map`}>
-          <Button variant="outline">View on Map</Button>
+        <Link href={assemblyUrl} className="text-red-600 hover:underline">
+          {assemblyName} assembly profile
         </Link>
-      </div>
+        <Link href={districtUrl} className="text-red-600 hover:underline">
+          {districtName} district
+        </Link>
+        <Link href={`/${stateSlug}/assembly-map`} className="text-red-600 hover:underline">
+          {stateName} assembly map
+        </Link>
+      </nav>
     </div>
   )
 }

@@ -7,6 +7,8 @@ import type { Footer } from '@/payload-types'
 import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 import { CMSLink } from '@/components/Link'
 import { Logo } from '@/components/Logo/Logo'
+import { getAllStates } from '@/config/states'
+import { getLatestElectionYear } from '@/utilities/seoMeta'
 
 const POLICY_LINKS = [
   { label: 'About', href: '/about' },
@@ -14,6 +16,46 @@ const POLICY_LINKS = [
   { label: 'Terms', href: '/terms' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
 ]
+
+// States whose caste-demographics page has data (the page 404s for the others)
+const CASTE_DEMOGRAPHICS_STATES = new Set(['TN'])
+
+type FooterLink = { label: string; href: string }
+
+function getSiteLinkColumns(): { heading: string; links: FooterLink[] }[] {
+  const stateColumns = getAllStates().map((state) => {
+    const base = `/${state.slug}`
+    const latestYear = getLatestElectionYear(state)
+    const links: FooterLink[] = [
+      { label: 'Dashboard', href: `${base}/dashboard` },
+      { label: 'Assembly map', href: `${base}/assembly-map` },
+      { label: 'Election results', href: `${base}/election-results` },
+    ]
+    if (latestYear) {
+      links.push({
+        label: `${latestYear} election analysis`,
+        href: `${base}/election-analysis/${latestYear}`,
+      })
+    }
+    if (CASTE_DEMOGRAPHICS_STATES.has(state.code)) {
+      links.push({ label: 'Caste demographics', href: `${base}/caste-demographics` })
+    }
+    return { heading: state.name, links }
+  })
+
+  return [
+    ...stateColumns,
+    {
+      heading: 'Analysis & Data',
+      links: [
+        { label: 'All posts', href: '/posts' },
+        { label: 'Methodology', href: '/methodology' },
+        { label: 'Election data table', href: '/election-data' },
+        { label: 'About', href: '/about' },
+      ],
+    },
+  ]
+}
 
 export async function Footer() {
   const footerData: Footer = await getCachedGlobal('footer', 1)()
@@ -46,6 +88,33 @@ export async function Footer() {
             })}
           </nav>
         </div>
+      </div>
+
+      {/* Site links — server-rendered so crawlers can reach every section from any page */}
+      <div className="border-t border-white/10">
+        <nav aria-label="Site sections" className="container py-6">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">
+            {getSiteLinkColumns().map((column) => (
+              <div key={column.heading} className="min-w-0">
+                <h2 className="mb-3 border-l-4 border-red-600 pl-2 text-xs font-semibold uppercase tracking-wide text-white">
+                  {column.heading}
+                </h2>
+                <ul className="space-y-1.5">
+                  {column.links.map(({ label, href }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        className="text-sm text-white/60 transition-colors hover:text-white"
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </nav>
       </div>
 
       {/* Policy links — always present regardless of CMS nav */}
