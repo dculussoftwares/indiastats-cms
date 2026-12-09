@@ -5,7 +5,7 @@ import { getServerSideURL } from '@/utilities/getURL'
 const baseUrl = getServerSideURL()
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | IndiaStats.org',
+  title: 'Terms of Service',
   description:
     'Terms of Service for IndiaStats.org — conditions governing your use of the Indian election data platform.',
   alternates: {

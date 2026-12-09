@@ -157,7 +157,8 @@ async function buildElectionDataTable(
     // Fetch all districts to create districtName -> districtId lookup
     const districts = await payload.find({
         collection: 'districts',
-        limit: 100,
+        // TN + UP together exceed 100; a cut-off list made URLs fall back to district IDs
+        limit: 1000,
         pagination: false,
         depth: 0,
         select: { districtName: true, districtId: true, slug: true },

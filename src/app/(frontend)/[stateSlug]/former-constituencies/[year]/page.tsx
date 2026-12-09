@@ -23,7 +23,7 @@ function resolve(stateSlug: string, year: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { stateSlug, year } = await params
   const found = resolve(stateSlug, year)
-  if (!found) return { title: 'Not Found | IndiaStats.org', robots: { index: false, follow: false } }
+  if (!found) return { title: 'Not Found', robots: { index: false, follow: false } }
   return {
     title: `${found.state.name} ${year} Assembly Election Results by Constituency (pre-2008 boundaries)`,
     description: `Winners of all ${found.state.assemblyCount} ${found.state.name} assembly constituencies in ${year}, on the seat boundaries used before the 2008 delimitation.`,

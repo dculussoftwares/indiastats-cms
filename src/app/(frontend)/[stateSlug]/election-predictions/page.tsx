@@ -6,10 +6,11 @@ import { notFound } from 'next/navigation'
 import { ChevronRight, MapPin, TrendingUp, User } from 'lucide-react'
 
 import { getStateBySlug } from '@/config/states'
-import { getPredictorsWithSummaries } from '@/lib/electionPredictions'
+import { getPredictorsWithSummaries, type PredictorSummary } from '@/lib/electionPredictions'
 import { predictorHref } from '@/utilities/predictorUrl'
 import { getPartyColor } from '@/lib/partyColors'
 import { getServerSideURL } from '@/utilities/getURL'
+import { getUpcomingElectionYear } from '@/utilities/seoMeta'
 
 export const revalidate = 3600
 
@@ -17,21 +18,48 @@ interface Props {
   params: Promise<{ stateSlug: string }>
 }
 
+/**
+ * Predictors are not tied to a state in the Predictors collection; a predictor belongs to a state
+ * when it has prediction records for that state. Only those are listed for the state.
+ */
+const getStatePredictors = React.cache(async (stateCode: string): Promise<PredictorSummary[]> => {
+  const predictors = await getPredictorsWithSummaries({ stateCode })
+  return predictors.filter((predictor) => predictor.latestYear !== null)
+})
+
+/** Latest forecast year across the state's predictors (from data, not hardcoded). */
+const latestForecastYear = (predictors: PredictorSummary[]): number | null =>
+  predictors.reduce<number | null>(
+    (max, p) => (p.latestYear !== null && (max === null || p.latestYear > max) ? p.latestYear : max),
+    null,
+  )
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { stateSlug } = await params
   const stateConfig = getStateBySlug(stateSlug)
-  const stateName = stateConfig?.name ?? ''
+  if (!stateConfig) {
+    return { title: 'Not Found', robots: { index: false, follow: false, nocache: true } }
+  }
+
+  const predictors = await getStatePredictors(stateConfig.code)
+  const stateName = stateConfig.name
+  const forecastYear = latestForecastYear(predictors) ?? getUpcomingElectionYear(stateConfig)
+  const y = forecastYear ? ` ${forecastYear}` : ''
   const baseUrl = getServerSideURL()
   const canonicalUrl = `${baseUrl}/${stateSlug}/election-predictions`
   const ogImageUrl = `${baseUrl}/api/og/state/${stateSlug}`
+  const title = `${stateName} Election Predictions${y}`
+  const description = `Browse${y} ${stateName} assembly election prediction maps from multiple expert predictors. Compare seat forecasts, close contests, and party-wise call distributions across all ${stateConfig.assemblyCount} constituencies.`
 
   return {
-    title: `${stateName} Election Predictions 2026 | IndiaStats`,
-    description: `Browse 2026 ${stateName} assembly election prediction maps from multiple expert predictors. Compare seat forecasts, close contests, and party-wise call distributions across all ${stateConfig?.assemblyCount ?? ''} constituencies.`,
+    title,
+    description,
+    // No predictor has forecasts for this state yet: the page is an empty placeholder.
+    ...(predictors.length === 0 && { robots: { index: false, follow: true } }),
     keywords: [
-      `${stateName} election predictions 2026`,
+      `${stateName} election predictions${y}`,
       `${stateName} assembly election forecast`,
-      `${stateName} election 2026`,
+      `${stateName} election${y}`,
       'election predictor',
       'assembly constituency forecast',
       'seat prediction',
@@ -41,8 +69,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${stateName} Election Predictions 2026 | IndiaStats`,
-      description: `Explore assembly-level 2026 election forecasts from multiple predictors — seat calls, close contests, and party distributions across all ${stateConfig?.assemblyCount ?? ''} ${stateName} constituencies.`,
+      title: `${title} | IndiaStats`,
+      description: `Explore assembly-level${y} election forecasts from multiple predictors — seat calls, close contests, and party distributions across all ${stateConfig.assemblyCount} ${stateName} constituencies.`,
       type: 'website',
       url: canonicalUrl,
       images: [
@@ -50,14 +78,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${stateName} Election Predictions 2026`,
+          alt: title,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${stateName} Election Predictions 2026 | IndiaStats`,
-      description: `Browse interactive prediction maps from multiple expert predictors for all ${stateConfig?.assemblyCount ?? ''} ${stateName} assembly constituencies.`,
+      title: `${title} | IndiaStats`,
+      description: `Browse interactive prediction maps from multiple expert predictors for all ${stateConfig.assemblyCount} ${stateName} assembly constituencies.`,
       images: [ogImageUrl],
     },
   }
@@ -71,9 +99,8 @@ export default async function ElectionPredictionsListingPage({ params }: Props) 
     notFound()
   }
 
-  const predictors = await getPredictorsWithSummaries({
-    stateCode: stateConfig.code,
-  })
+  const predictors = await getStatePredictors(stateConfig.code)
+  const forecastYear = latestForecastYear(predictors) ?? getUpcomingElectionYear(stateConfig)
 
   return (
     <div className="container mx-auto py-6">
@@ -81,7 +108,8 @@ export default async function ElectionPredictionsListingPage({ params }: Props) 
         <div className="border-l-4 border-red-600 pl-4 py-2">
           <h1 className="text-2xl font-bold md:text-3xl">Election Predictions</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {stateConfig.name} {new Date().getFullYear()} &middot; Assembly-level forecasts from
+            {stateConfig.name}
+            {forecastYear ? ` ${forecastYear}` : ''} &middot; Assembly-level forecasts from
             independent predictors
           </p>
         </div>

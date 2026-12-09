@@ -10,7 +10,7 @@ const baseUrl = getServerSideURL()
 const description = `How IndiaStats.org sources, verifies, and updates Indian election data — covering Election Commission of India (ECI) sourcing, our update cadence, and data accuracy process.`
 
 export const metadata: Metadata = {
-  title: 'Methodology | IndiaStats.org',
+  title: 'Methodology',
   description,
   alternates: {
     canonical: `${baseUrl}/methodology`,

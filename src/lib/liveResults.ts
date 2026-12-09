@@ -150,6 +150,7 @@ function buildTickerItems(
 export function buildLiveResultsDataset(
   docs: LiveResultDoc[],
   stateConfig?: StateConfig,
+  electionYear = 2026,
 ): ElectionResultsDataset {
   const stateName = stateConfig?.name ?? ''
   const stateCode = stateConfig?.code ?? ''
@@ -172,7 +173,7 @@ export function buildLiveResultsDataset(
   return {
     stateName,
     stateCode,
-    electionYear: 2026,
+    electionYear,
     totalSeats,
     majorityMark,
     declared,

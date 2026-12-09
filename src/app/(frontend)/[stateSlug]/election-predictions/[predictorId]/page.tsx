@@ -37,7 +37,12 @@ export default async function PredictorRedirectPage({ params }: Props) {
     predictorId,
   })
 
-  if (!initialData.selectedPredictor) {
+  // Unknown id (the loader falls back to the first predictor) or no forecasts for this state → 404
+  if (
+    !initialData.selectedPredictor ||
+    initialData.selectedPredictor.id !== String(predictorId) ||
+    initialData.availableYears.length === 0
+  ) {
     notFound()
   }
 

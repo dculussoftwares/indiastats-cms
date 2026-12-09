@@ -5,7 +5,7 @@ import { getServerSideURL } from '@/utilities/getURL'
 const baseUrl = getServerSideURL()
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | IndiaStats.org',
+  title: 'Privacy Policy',
   description:
     'Privacy Policy for IndiaStats.org - Electoral data and political statistics platform for India',
   alternates: {

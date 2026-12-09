@@ -3,15 +3,15 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { Database, Map, Users, BarChart3, Globe, ShieldCheck } from 'lucide-react'
-import { tamilNaduConfig } from '@/config/states'
+import { SITE_TOTALS, STATE_COVERAGE_TEXT, STATE_NAMES_TEXT, STATE_STATS } from '@/config/siteStats'
 import { getServerSideURL } from '@/utilities/getURL'
 import { AboutPageJsonLd } from '@/components/seo/JsonLd'
 
 const baseUrl = getServerSideURL()
 
 export const metadata: Metadata = {
-  title: 'About Us | IndiaStats.org',
-  description: `Learn about IndiaStats.org — an independent platform dedicated to making Indian election data transparent and accessible. Explore ${tamilNaduConfig.assemblyCount} Tamil Nadu assembly constituencies, ${tamilNaduConfig.boothCountLabel} booths, and election history since ${tamilNaduConfig.historyStartYear}.`,
+  title: 'About Us',
+  description: `Learn about IndiaStats.org — an independent platform dedicated to making Indian election data transparent and accessible. Explore ${STATE_COVERAGE_TEXT}, with booth-level data and election history.`,
   alternates: {
     canonical: `${baseUrl}/about`,
   },
@@ -27,9 +27,7 @@ export const metadata: Metadata = {
 async function getStats() {
   const payload = await getPayload({ config })
 
-  const [assembliesCount, districtsCount, boothsCount, assembliesData] = await Promise.all([
-    payload.count({ collection: 'assemblies' }),
-    payload.count({ collection: 'districts' }),
+  const [boothsCount, assembliesData] = await Promise.all([
     payload.count({ collection: 'booths' }),
     payload.find({ collection: 'assemblies', limit: 1000, select: { voters: true } }),
   ])
@@ -40,8 +38,6 @@ async function getStats() {
   })
 
   return {
-    assemblies: assembliesCount.totalDocs,
-    districts: districtsCount.totalDocs,
     booths: boothsCount.totalDocs,
     totalVoters,
   }
@@ -60,7 +56,7 @@ export default async function AboutPage() {
   return (
     <div className="container mx-auto px-4 py-12 max-w-4xl">
       <AboutPageJsonLd
-        description={`IndiaStats.org makes Indian electoral data open and accessible. Covers ${stats.assemblies} Tamil Nadu assembly constituencies, ${stats.districts} districts, ${stats.booths.toLocaleString()} polling booths, and election history since ${tamilNaduConfig.historyStartYear}.`}
+        description={`IndiaStats.org makes Indian electoral data open and accessible. Covers ${SITE_TOTALS.assemblies} assembly constituencies in ${STATE_NAMES_TEXT} — ${STATE_COVERAGE_TEXT} — and ${stats.booths.toLocaleString('en-IN')} polling booths.`}
         url={`${baseUrl}/about`}
       />
       {/* Page header */}
@@ -76,10 +72,10 @@ export default async function AboutPage() {
         {[
           {
             label: 'Assembly Constituencies',
-            value: stats.assemblies.toLocaleString('en-IN'),
+            value: SITE_TOTALS.assemblies.toLocaleString('en-IN'),
             icon: Map,
           },
-          { label: 'Districts', value: stats.districts.toLocaleString('en-IN'), icon: Globe },
+          { label: 'Districts', value: SITE_TOTALS.districts.toLocaleString('en-IN'), icon: Globe },
           { label: 'Polling Booths', value: formatNumber(stats.booths), icon: BarChart3 },
           { label: 'Registered Voters', value: formatNumber(stats.totalVoters), icon: Users },
         ].map(({ label, value, icon: Icon }) => (
@@ -119,14 +115,25 @@ export default async function AboutPage() {
             What We Cover
           </h2>
           <p>
-            We currently cover <strong>Tamil Nadu</strong> in depth — the southern Indian state with{' '}
-            {stats.assemblies} assembly constituencies across {stats.districts} districts and
-            roughly {formatNumber(stats.totalVoters)} registered voters. Our database includes:
+            We currently cover {SITE_TOTALS.states} states in depth, with{' '}
+            {SITE_TOTALS.assemblies} assembly constituencies in total:
           </p>
           <ul className="list-disc pl-6 space-y-2 mt-4">
+            {STATE_STATS.map((s) => (
+              <li key={s.code}>
+                <Link href={`/${s.slug}`} className="text-red-600 hover:underline">
+                  <strong>{s.name}</strong>
+                </Link>{' '}
+                — {s.assemblies} assembly constituencies across {s.districts} districts, about{' '}
+                {s.electorsLabel} registered voters, election history since {s.historyStartYear}.
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4">Our database includes:</p>
+          <ul className="list-disc pl-6 space-y-2 mt-4">
             <li>
-              <strong>Complete election history since {tamilNaduConfig.historyStartYear}</strong> — every candidate, their party,
-              votes received, and winning margin for each assembly election cycle.
+              <strong>Assembly election history</strong> — every candidate, their party, votes
+              received, and winning margin for each assembly election cycle.
             </li>
             <li>
               <strong>Booth-level data</strong> — over {formatNumber(stats.booths)} individual
@@ -138,23 +145,22 @@ export default async function AboutPage() {
               each constituency, along with SC/ST reservation status.
             </li>
             <li>
-              <strong>Caste demographic estimates</strong> — indicative caste composition data
-              sourced from academic surveys and census research to help contextualise electoral
-              outcomes.
+              <strong>Caste demographic estimates</strong> (Tamil Nadu) — indicative caste
+              composition data sourced from academic surveys and census research to help
+              contextualise electoral outcomes.
             </li>
             <li>
-              <strong>Political alliance data</strong> — party bloc compositions (e.g., DMK
-              alliance, AIADMK alliance) for each election year, with colour-coded visual summaries.
+              <strong>Political alliance data</strong> — party bloc compositions (e.g., the DMK
+              and AIADMK blocs in Tamil Nadu, NDA and the SP alliance in Uttar Pradesh), with
+              colour-coded visual summaries.
             </li>
             <li>
-              <strong>Interactive constituency map</strong> — a GeoJSON-based map of all{' '}
-              {tamilNaduConfig.assemblyCount} Tamil Nadu assembly segments, filterable by district
-              and party performance.
+              <strong>Interactive constituency maps</strong> — GeoJSON-based maps of every
+              assembly segment in each state, filterable by district and party performance.
             </li>
           </ul>
           <p className="mt-4">
-            We plan to expand coverage to other Indian states in future updates — starting with
-            Andhra Pradesh and Kerala.
+            We plan to expand coverage to more Indian states in future updates.
           </p>
         </section>
 
@@ -182,8 +188,8 @@ export default async function AboutPage() {
               ).
             </li>
             <li>
-              <strong>Tamil Nadu State Election Commission</strong> — used to cross-reference
-              constituency boundaries, booth lists, and delimitation orders.
+              <strong>State election authorities</strong> — used to cross-reference constituency
+              boundaries, booth lists, and delimitation orders.
             </li>
             <li>
               <strong>Census of India</strong> — population and demographic figures from the
@@ -237,6 +243,10 @@ export default async function AboutPage() {
             Tamil Nadu, India. We are not affiliated with any political party, government body, or
             election commission. Our work is entirely non-partisan — we present data as it is,
             without commentary or editorial bias.
+          </p>
+          <p className="mt-4">
+            IndiaStats.org is an independent election-data project and is not affiliated with
+            indiastat.com.
           </p>
           <p className="mt-4">
             The platform is built using modern open-source technologies including Next.js,
@@ -306,9 +316,14 @@ export default async function AboutPage() {
             Contact us
           </Link>{' '}
           or explore{' '}
-          <Link href="/tamil-nadu/dashboard" className="text-red-600 hover:underline">
-            Tamil Nadu election data
-          </Link>
+          {STATE_STATS.map((s, i) => (
+            <span key={s.code}>
+              {i > 0 && (i === STATE_STATS.length - 1 ? ' and ' : ', ')}
+              <Link href={`/${s.slug}`} className="text-red-600 hover:underline">
+                {s.name} election data
+              </Link>
+            </span>
+          ))}
           .
         </p>
         <p className="text-muted-foreground text-sm">

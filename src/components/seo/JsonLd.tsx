@@ -1,3 +1,5 @@
+import { SITE_TOTALS, STATE_COVERAGE_TEXT, STATE_NAMES_TEXT, STATE_STATS } from '@/config/siteStats'
+
 // Types for structured data
 interface ImageObject {
   '@type': 'ImageObject'
@@ -139,13 +141,13 @@ export function AssemblyPageJsonLd({
   districtName,
   description,
   url,
-  stateName = 'Tamil Nadu',
+  stateName,
 }: {
   assemblyName: string
   districtName: string
   description: string
   url: string
-  stateName?: string
+  stateName: string
 }) {
   const data = {
     '@context': 'https://schema.org',
@@ -187,13 +189,13 @@ export function DistrictPageJsonLd({
   description,
   url,
   assemblies,
-  stateName = 'Tamil Nadu',
+  stateName,
 }: {
   districtName: string
   description: string
   url: string
   assemblies: { name: string }[]
-  stateName?: string
+  stateName: string
 }) {
   const data = {
     '@context': 'https://schema.org',
@@ -268,14 +270,13 @@ export function AboutPageJsonLd({
       '@type': 'Organization',
       name: 'IndiaStats.org',
       url: BASE_URL,
-      description:
-        'Comprehensive election data, voter statistics, and political insights for Tamil Nadu assembly constituencies.',
+      description: `Comprehensive election data, voter statistics, and political insights for ${STATE_NAMES_TEXT} assembly constituencies.`,
       foundingLocation: {
         '@type': 'Place',
         name: 'Tamil Nadu, India',
       },
       knowsAbout: [
-        'Tamil Nadu elections',
+        ...STATE_STATS.map((s) => `${s.name} elections`),
         'Indian assembly elections',
         'Voter data',
         'Election Commission of India',
@@ -375,7 +376,7 @@ export function DatasetJsonLd({
   temporalCoverage,
   assemblyName,
   districtName,
-  stateName = 'Tamil Nadu',
+  stateName,
 }: {
   name: string
   description: string
@@ -383,7 +384,7 @@ export function DatasetJsonLd({
   temporalCoverage: string
   assemblyName: string
   districtName: string
-  stateName?: string
+  stateName: string
 }) {
   const data = {
     '@context': 'https://schema.org',
@@ -434,34 +435,38 @@ export function DatasetJsonLd({
 }
 
 /**
- * DataCatalog schema for the homepage
+ * DataCatalog schema for the homepage.
+ * Per-state seat and district counts come from `@/config/siteStats` (state configs);
+ * `totalBooths` is the live booth count from the database, when the caller has it.
  */
 export function DataCatalogJsonLd({
-  totalAssemblies,
   totalBooths,
 }: {
-  totalAssemblies: number
-  totalBooths: number
+  /** @deprecated Seat counts now come from siteStats; kept so existing callers compile. */
+  totalAssemblies?: number
+  totalBooths?: number
 }) {
+  const boothText =
+    totalBooths && totalBooths > 0 ? `, ${totalBooths.toLocaleString('en-IN')}+ polling booths` : ''
   const data = {
     '@context': 'https://schema.org',
     '@type': 'DataCatalog',
     name: 'IndiaStats.org — India Election Data Catalog',
-    description: `Comprehensive election data covering ${totalAssemblies} Tamil Nadu assembly constituencies, 38 districts, ${totalBooths.toLocaleString()}+ polling booths. Includes MLA history, voter statistics, and caste demographics.`,
+    description: `Assembly election data for ${SITE_TOTALS.assemblies} constituencies across ${SITE_TOTALS.states} states — ${STATE_COVERAGE_TEXT}${boothText}. Includes MLA history, candidate results and voter statistics.`,
     url: BASE_URL,
     publisher: {
       '@type': 'Organization',
       name: 'IndiaStats.org',
       url: BASE_URL,
     },
-    spatialCoverage: {
+    spatialCoverage: STATE_STATS.map((s) => ({
       '@type': 'Place',
-      name: 'Tamil Nadu, India',
-      containedInPlace: { '@type': 'AdministrativeArea', name: 'India' },
-    },
-    temporalCoverage: '1967/2026',
+      name: `${s.name}, India`,
+      containedInPlace: { '@type': 'Country', name: 'India' },
+    })),
+    temporalCoverage: `${SITE_TOTALS.historyStartYear}/${SITE_TOTALS.latestElectionYear}`,
     keywords: [
-      'Tamil Nadu elections',
+      ...STATE_STATS.map((s) => `${s.name} elections`),
       'assembly constituency data',
       'voter statistics',
       'MLA history',

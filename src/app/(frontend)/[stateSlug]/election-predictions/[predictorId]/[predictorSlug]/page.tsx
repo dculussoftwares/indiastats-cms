@@ -18,12 +18,25 @@ interface Props {
   params: Promise<{ stateSlug: string; predictorId: string; predictorSlug: string }>
 }
 
+/**
+ * The data loader falls back to the first predictor when the id is unknown, and returns an empty
+ * dataset when the predictor has no forecasts for this state. Both cases are a 404 for this URL:
+ * a predictor page only exists under the state(s) it actually made predictions for.
+ */
+const isPredictorForState = (
+  data: Awaited<ReturnType<typeof getElectionPredictionsData>>,
+  predictorId: string,
+): boolean =>
+  Boolean(data.selectedPredictor) &&
+  data.selectedPredictor!.id === String(predictorId) &&
+  data.availableYears.length > 0
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { stateSlug, predictorId } = await params
   const stateConfig = getStateBySlug(stateSlug)
 
   if (!stateConfig) {
-    return { title: 'Not Found | IndiaStats.org', robots: { index: false, follow: false, nocache: true } }
+    return { title: 'Not Found', robots: { index: false, follow: false, nocache: true } }
   }
 
   const initialData = await getElectionPredictionsData({
@@ -32,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 
   const predictor = initialData.selectedPredictor
-  if (!predictor) return { title: 'Not Found | IndiaStats.org', robots: { index: false, follow: false, nocache: true } }
+  if (!predictor || !isPredictorForState(initialData, predictorId)) return { title: 'Not Found', robots: { index: false, follow: false, nocache: true } }
 
   const predictorName = predictor.name
   const stateName = stateConfig.name
@@ -42,17 +55,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImageUrl = `${baseUrl}/api/og/prediction/${predictorId}`
 
   const { calledSeats, tooCloseToCall } = initialData.summary
-  const description = `${predictorName}'s 2026 ${stateName} election forecast — ${calledSeats} seats called, ${tooCloseToCall} too close to call. Interactive assembly-level prediction map with party distributions and watchlist constituencies.`
+  // Forecast year comes from the predictor's own records for this state.
+  const year = initialData.electionYear
+  const description = `${predictorName}'s ${year} ${stateName} election forecast — ${calledSeats} seats called, ${tooCloseToCall} too close to call. Interactive assembly-level prediction map with party distributions and watchlist constituencies.`
 
   return {
-    title: `${predictorName} - ${stateName} 2026 Election Prediction Map | IndiaStats`,
+    title: `${predictorName} - ${stateName} ${year} Election Prediction Map`,
     description,
     keywords: [
       `${predictorName} election prediction`,
-      `${stateName} election 2026 forecast`,
+      `${stateName} election ${year} forecast`,
       `${stateName} assembly prediction map`,
       `${stateName} election predictor`,
-      'seat forecast 2026',
+      `seat forecast ${year}`,
       'assembly constituency prediction',
       predictorNameSlug(predictorName),
       predictorName,
@@ -61,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${predictorName} - ${stateName} 2026 Election Prediction Map`,
+      title: `${predictorName} - ${stateName} ${year} Election Prediction Map`,
       description,
       type: 'website',
       url: canonicalUrl,
@@ -70,13 +85,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${predictorName} - ${stateName} Election Prediction 2026`,
+          alt: `${predictorName} - ${stateName} Election Prediction ${year}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${predictorName} - ${stateName} 2026 Election Prediction Map`,
+      title: `${predictorName} - ${stateName} ${year} Election Prediction Map`,
       description,
       images: [ogImageUrl],
     },
@@ -96,7 +111,7 @@ export default async function PredictorPredictionMapPage({ params }: Props) {
     predictorId,
   })
 
-  if (!initialData.selectedPredictor) {
+  if (!isPredictorForState(initialData, predictorId)) {
     notFound()
   }
 

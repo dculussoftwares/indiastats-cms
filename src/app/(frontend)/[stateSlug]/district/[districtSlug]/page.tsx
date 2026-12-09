@@ -7,6 +7,7 @@ import { DistrictPageClient } from './DistrictPageClient'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { getStateByCode, getStateBySlug } from '@/config/states'
 import { getServerSideURL } from '@/utilities/getURL'
+import { getLatestElectionYear } from '@/utilities/seoMeta'
 import { DistrictPageJsonLd } from '@/components/seo/JsonLd'
 
 // Revalidate every 24 hours (ISR)
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!district.docs[0]) {
     return {
-      title: 'District Not Found | IndiaStats.org',
+      title: 'District Not Found',
       robots: {
         index: false,
         follow: false,
@@ -79,8 +80,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ogImageUrl = `${baseUrl}/api/og/district/${districtDoc.districtId}`
   const canonicalUrl = `${baseUrl}/${stateSlug}/district/${districtSlug}`
 
+  const latestYear = stateConfig ? getLatestElectionYear(stateConfig) : null
+  const yearLabel = latestYear ? ` ${latestYear}` : ''
+
   return {
-    title: `${cleanName} District Election Results 2026 — Winners, MLAs & Constituency Data`,
+    title: `${cleanName} District Election Results${yearLabel}: Winners, MLAs & Constituency Data`,
     description:
       districtDoc.metaDescription ||
       `Complete election data for ${cleanName} district, ${stateName}. Explore all assembly constituencies, voter statistics, MLA history, and booth-level information.`,
@@ -355,6 +359,7 @@ export default async function DistrictPage({ params }: PageProps) {
         }
         url={`https://indiastats.org/${stateSlug}/district/${districtSlug}`}
         assemblies={data.assemblies.map((a) => ({ name: a.name.split(' / ')[1] || a.name }))}
+        stateName={stateName}
       />
       <DistrictPageClient data={data} stateSlug={stateSlug} stateName={stateName} />
     </div>

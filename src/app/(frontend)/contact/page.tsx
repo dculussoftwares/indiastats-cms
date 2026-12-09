@@ -6,7 +6,7 @@ import { getServerSideURL } from '@/utilities/getURL'
 const baseUrl = getServerSideURL()
 
 export const metadata: Metadata = {
-  title: 'Contact Us | IndiaStats.org',
+  title: 'Contact Us',
   description:
     'Get in touch with the IndiaStats.org team. Report data errors, request features, or ask about Tamil Nadu election data, assembly constituencies, and voter statistics.',
   alternates: {

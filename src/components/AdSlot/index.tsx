@@ -8,6 +8,15 @@ declare global {
   }
 }
 
+/**
+ * Space kept for each ad format (px). Mobile responsive units and in-article
+ * fluid units both render about 250-280px tall on a ~400px wide screen.
+ */
+const RESERVED_HEIGHT = {
+  auto: 280,
+  'in-article': 280,
+} as const
+
 interface AdSlotProps {
   /** AdSense ad unit slot ID (create in AdSense → Ads → By ad unit). */
   slot: string | undefined
@@ -44,16 +53,23 @@ export function AdSlot({ slot, layout, className }: AdSlotProps) {
 
   if (!client || !slot) return null
 
+  // Reserve the ad's height up front so content below never jumps when the
+  // creative loads (CLS). The box keeps its height even if the slot stays
+  // unfilled: collapsing it would be a layout shift of its own.
+  const minHeight = layout === 'in-article' ? RESERVED_HEIGHT['in-article'] : RESERVED_HEIGHT.auto
+
   return (
-    <ins
-      ref={insRef}
-      className={`adsbygoogle block ${className ?? ''}`}
-      style={{ display: 'block', minHeight: 120 }}
-      data-ad-client={client}
-      data-ad-slot={slot}
-      data-ad-format={layout === 'in-article' ? 'fluid' : 'auto'}
-      {...(layout === 'in-article' ? { 'data-ad-layout': 'in-article' } : {})}
-      data-full-width-responsive="true"
-    />
+    <div className={className} style={{ minHeight }}>
+      <ins
+        ref={insRef}
+        className="adsbygoogle block"
+        style={{ display: 'block', minHeight }}
+        data-ad-client={client}
+        data-ad-slot={slot}
+        data-ad-format={layout === 'in-article' ? 'fluid' : 'auto'}
+        {...(layout === 'in-article' ? { 'data-ad-layout': 'in-article' } : {})}
+        data-full-width-responsive="true"
+      />
+    </div>
   )
 }

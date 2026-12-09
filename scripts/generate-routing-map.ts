@@ -22,15 +22,33 @@ async function generateRoutingMap() {
 
   const assemblies = assembliesResult.docs
 
+  const districtsResult = await payload.find({
+    collection: 'districts',
+    limit: 1000,
+    pagination: false,
+    select: { districtId: true, slug: true },
+  })
+  const districtIdToSlug = new Map<string, string>()
+  districtsResult.docs.forEach((d: any) => {
+    if (d.districtId && d.slug) districtIdToSlug.set(d.districtId, d.slug)
+  })
+
   console.log(`✅ Fetched ${assemblies.length} assemblies\n`)
 
-  const routingEntries: Array<{ assemblyId: string; districtId: string; slug: string; stateSlug: string }> = []
+  const routingEntries: Array<{
+    assemblyId: string
+    districtId: string
+    districtSlug: string
+    slug: string
+    stateSlug: string
+  }> = []
 
   assemblies.forEach((doc: any) => {
     if (doc.assemblyId && doc.slug && doc.districtId && doc.stateCode) {
       routingEntries.push({
         assemblyId: doc.assemblyId,
         districtId: doc.districtId,
+        districtSlug: districtIdToSlug.get(doc.districtId) || doc.districtId,
         slug: doc.slug
           .toLowerCase()
           .replace(/\s+/g, '-')
@@ -50,14 +68,15 @@ async function generateRoutingMap() {
 export interface AssemblyRouteInfo {
   state_slug: string
   district_id: string
+  district_slug: string
   slug: string
 }
 
 export const ASSEMBLY_ROUTING_MAP: Record<string, AssemblyRouteInfo> = {
 `
 
-  routingEntries.forEach(({ assemblyId, districtId, slug, stateSlug }) => {
-    output += `  '${assemblyId}': { state_slug: '${stateSlug}', district_id: '${districtId}', slug: '${slug}' },\n`
+  routingEntries.forEach(({ assemblyId, districtId, districtSlug, slug, stateSlug }) => {
+    output += `  '${assemblyId}': { state_slug: '${stateSlug}', district_id: '${districtId}', district_slug: '${districtSlug}', slug: '${slug}' },\n`
   })
 
   output += `}
@@ -69,7 +88,7 @@ export function getAssemblyRoute(assemblyId: string): AssemblyRouteInfo | null {
 export function buildAssemblyUrl(assemblyId: string): string | null {
   const route = getAssemblyRoute(assemblyId)
   if (!route) return null
-  return \`/\${route.state_slug}/assembly/\${route.district_id}/\${route.slug}\`
+  return \`/\${route.state_slug}/assembly/\${route.district_slug}/\${route.slug}\`
 }
 `
 

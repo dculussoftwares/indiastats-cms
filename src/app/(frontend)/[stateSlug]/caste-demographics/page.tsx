@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stateConfig = getStateBySlug(stateSlug)
   if (!stateConfig || stateConfig.code !== 'TN') {
     return {
-      title: 'Not Found | IndiaStats.org',
+      title: 'Not Found',
       robots: { index: false, follow: false, nocache: true },
     }
   }

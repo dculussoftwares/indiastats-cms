@@ -33,7 +33,8 @@ export async function GET(request: NextRequest) {
     // First, fetch district slugs mapping
     const districtsResult = await payload.find({
       collection: 'districts',
-      limit: 100,
+      // TN + UP together exceed 100; a cut-off list made URLs fall back to district IDs
+      limit: 1000,
       pagination: false,
       depth: 0,
       select: { districtId: true, slug: true },

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${baseUrl}/${stateSlug}/dashboard`
 
   return {
-    title: `${stateName} Election Data | IndiaStats.org`,
+    title: `${stateName} Election Data`,
     description: `Comprehensive ${stateName} election data, assembly constituency analysis, and electoral insights.`,
     alternates: {
       canonical: canonicalUrl,
