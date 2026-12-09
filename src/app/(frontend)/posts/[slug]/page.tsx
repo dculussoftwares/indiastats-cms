@@ -18,8 +18,15 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { BlogPostingJsonLd } from '@/components/seo/JsonLd'
 import { getServerSideURL } from '@/utilities/getURL'
 
-// Force dynamic rendering - Payload CMS requires database at runtime
-export const dynamic = 'force-dynamic'
+// ISR: rendered on first request, then served from cache. The Posts afterChange hook
+// revalidates /posts/<slug> on publish, so edits still show immediately.
+export const revalidate = 600
+
+// Empty list: nothing is built ahead, but each post is cached on its first request (ISR).
+// Without generateStaticParams this dynamic route would render on every request.
+export function generateStaticParams() {
+  return []
+}
 
 type Args = {
   params: Promise<{

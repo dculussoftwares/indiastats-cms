@@ -1,6 +1,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { unstable_cache } from 'next/cache'
 import { Map as MapIcon, MapPinned, Locate, UsersRound } from 'lucide-react'
@@ -249,6 +250,20 @@ export default async function DashboardPage({ params }: Props) {
     stateConfig?.electionYears.filter((y) => y <= currentYear).at(-1) ??
     new Date().getFullYear()
 
+  // Server-rendered district index so crawlers can reach every district page
+  const assemblyCountByDistrict = new Map<string, number>()
+  for (const a of assemblies) {
+    assemblyCountByDistrict.set(a.districtName, (assemblyCountByDistrict.get(a.districtName) ?? 0) + 1)
+  }
+  const browseDistricts = districts
+    .filter((d) => d.districtSlug)
+    .map((d) => ({
+      slug: d.districtSlug,
+      name: (d.districtName?.split(' / ')[1] || d.districtName || '').trim(),
+      assemblyCount: assemblyCountByDistrict.get(d.districtName) ?? 0,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+
   return (
     <div className="container py-8">
       <JsonLd data={{
@@ -316,6 +331,32 @@ export default async function DashboardPage({ params }: Props) {
         snapshot={snapshot}
         lastElectionYear={lastElectionYear}
       />
+
+      {browseDistricts.length > 0 && (
+        <section className="mt-10" aria-labelledby="browse-districts-heading">
+          <h2
+            id="browse-districts-heading"
+            className="mb-4 border-l-4 border-red-600 pl-3 text-xl font-bold"
+          >
+            Browse districts
+          </h2>
+          <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {browseDistricts.map((d) => (
+              <li key={d.slug} className="border-b border-border">
+                <Link
+                  href={`/${stateSlug}/district/${d.slug}`}
+                  className="flex items-baseline justify-between gap-3 py-2 text-sm hover:text-red-600"
+                >
+                  <span className="font-medium">{d.name}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {d.assemblyCount} {d.assemblyCount === 1 ? 'seat' : 'seats'}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )
 }

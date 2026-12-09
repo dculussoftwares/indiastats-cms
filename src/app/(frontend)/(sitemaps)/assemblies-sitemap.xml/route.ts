@@ -67,6 +67,17 @@ const getAssembliesSitemap = unstable_cache(
       },
     })
 
+    // Assemblies that actually have booth rows: the same rule the booths page uses for noindex
+    const boothAssemblies = await payload.findDistinct({
+      collection: 'booths',
+      field: 'assemblyId',
+      limit: 5000,
+      depth: 0,
+    })
+    const hasBooths = new Set(
+      boothAssemblies.values.map((v) => String((v as { assemblyId?: unknown }).assemblyId)),
+    )
+
     const dateFallback = new Date().toISOString()
 
     const sitemap: Array<{
@@ -96,7 +107,8 @@ const getAssembliesSitemap = unstable_cache(
             changefreq: 'monthly' as const,
           })
 
-          // Also include the booths sub-page for each assembly
+          // Booths sub-page only where booth rows exist (UP has none yet; those pages are noindex)
+          if (!hasBooths.has(assembly.assemblyId)) return
           sitemap.push({
             loc: `${assemblyUrl}/booths`,
             lastmod,
