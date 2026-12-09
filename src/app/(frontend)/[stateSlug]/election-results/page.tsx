@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cache } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
@@ -21,9 +22,10 @@ interface Props {
  * counting has started (rows past 'pending') count, so pre-created rows for a future
  * election are ignored. The page renders that year and the metadata names the same year.
  */
-async function getResultsYear(
+// Memoized per request with primitive args, so metadata and page share one answer
+const getResultsYear = cache(async function getResultsYear(
   stateCode: string,
-  { withResults = false }: { withResults?: boolean } = {},
+  withResults: boolean,
 ): Promise<number | null> {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
@@ -41,7 +43,7 @@ async function getResultsYear(
     select: { year: true },
   })
   return (docs[0] as { year?: number } | undefined)?.year ?? null
-}
+})
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { stateSlug } = await params
@@ -51,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const baseUrl = getServerSideURL()
   const canonicalUrl = `${baseUrl}/${stateSlug}/election-results`
   const ogImageUrl = `${baseUrl}/api/og/state/${stateSlug}`
-  const year = await getResultsYear(stateConfig.code, { withResults: true })
+  const year = await getResultsYear(stateConfig.code, true)
   const yearLabel = year ? ` ${year}` : ''
   const title = `${stateConfig.name} Election Results${yearLabel}: Seat Map & Party Tally`
   const description = `${stateConfig.name} assembly election results${yearLabel}: interactive map with seat counts, party tallies and constituency-level results.`
@@ -102,8 +104,8 @@ export default async function ElectionResultsPage({ params }: Props) {
   }
 
   const year =
-    (await getResultsYear(stateConfig.code, { withResults: true })) ??
-    (await getResultsYear(stateConfig.code)) ??
+    (await getResultsYear(stateConfig.code, true)) ??
+    (await getResultsYear(stateConfig.code, false)) ??
     2026
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
@@ -112,7 +114,7 @@ export default async function ElectionResultsPage({ params }: Props) {
       stateCode: { equals: stateConfig.code },
       year: { equals: year },
     },
-    limit: 300,
+    limit: 1000, // UP has 403 seats; one row per seat
     pagination: false,
     depth: 0,
   })
