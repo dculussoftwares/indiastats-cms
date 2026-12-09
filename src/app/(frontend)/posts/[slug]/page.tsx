@@ -22,6 +22,12 @@ import { getServerSideURL } from '@/utilities/getURL'
 // revalidates /posts/<slug> on publish, so edits still show immediately.
 export const revalidate = 600
 
+// Empty list: nothing is built ahead, but each post is cached on its first request (ISR).
+// Without generateStaticParams this dynamic route would render on every request.
+export function generateStaticParams() {
+  return []
+}
+
 type Args = {
   params: Promise<{
     slug?: string

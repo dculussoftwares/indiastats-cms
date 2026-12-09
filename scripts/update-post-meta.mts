@@ -65,6 +65,19 @@ async function main() {
       console.log(`  - not found: ${slug}`)
       continue
     }
+    // Payload updates from the latest version: if a newer unpublished draft exists, a write here
+    // would copy that draft (and its _status) into the live post. Leave such posts alone.
+    const { docs: latest } = await payload.find({
+      collection: 'posts',
+      where: { id: { equals: post.id } },
+      draft: true,
+      limit: 1,
+      depth: 0,
+    })
+    if (latest[0]?._status !== 'published') {
+      console.log(`  - skipped (has an unpublished draft; edit it in the admin): ${slug}`)
+      continue
+    }
     console.log(`  ${slug}\n    old: ${post.meta?.title}\n    new: ${meta.title}`)
     if (dryRun) continue
 

@@ -16,6 +16,8 @@ export interface BoothRow {
 
 export interface BoothsAssembly {
   assemblyId: string
+  /** Stored slug; canonical URLs use it even when the request used the legacy id. */
+  slug: string
   name: string
   districtName: string
   voters: AssemblyVoters
@@ -50,12 +52,13 @@ export const getBoothsAssembly = cache(
       },
       limit: 1,
       depth: 0,
-      select: { assemblyId: true, name: true, districtName: true, voters: true, noOfBooths: true },
+      select: { assemblyId: true, slug: true, name: true, districtName: true, voters: true, noOfBooths: true },
     })
     const doc = res.docs[0]
     if (!doc) return null
     return {
       assemblyId: doc.assemblyId,
+      slug: doc.slug || assemblySlug,
       name: doc.name || 'Assembly',
       districtName: doc.districtName || '',
       voters: parseVoters(doc.voters),

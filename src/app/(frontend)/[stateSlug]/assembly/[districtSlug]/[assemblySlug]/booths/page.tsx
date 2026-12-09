@@ -83,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const baseUrl = getServerSideURL()
   const ogImageUrl = `${baseUrl}/api/og/${assembly.assemblyId}`
-  const canonicalUrl = `${baseUrl}/${stateSlug}/assembly/${districtSlug}/${assemblySlug}/booths`
+  const canonicalUrl = `${baseUrl}/${stateSlug}/assembly/${districtSlug}/${assembly.slug}/booths`
 
   const titleParts = [
     boothCount ? `${formatCount(boothCount)} booths` : '',
@@ -150,7 +150,7 @@ export default async function BoothsPage({ params }: Props) {
   const assemblyName = cleanName(assembly.name)
   const districtName = cleanName(districtRaw || assembly.districtName) || 'District'
   const stateName = stateConfig.name
-  const assemblyUrl = `/${stateSlug}/assembly/${districtSlug}/${assemblySlug}`
+  const assemblyUrl = `/${stateSlug}/assembly/${districtSlug}/${assembly.slug}`
   const districtUrl = `/${stateSlug}/district/${districtSlug}`
   const voters = votersPhrase(assembly.voters)
   const boothCount = booths.length

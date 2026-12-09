@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const baseUrl = getServerSideURL()
   const ogImageUrl = `${baseUrl}/api/og/${assembly.assemblyId}`
-  const canonicalUrl = `${baseUrl}/${stateSlug}/assembly/${districtSlug}/${assemblySlug}/booths/${booth.boothId}`
+  const canonicalUrl = `${baseUrl}/${stateSlug}/assembly/${districtSlug}/${assembly.slug}/booths/${booth.boothId}`
 
   const title = `Polling Booth ${booth.boothNo}, ${assemblyName}${station ? `: ${station}` : ''}`
   const description = clampDescription(
@@ -101,7 +101,7 @@ export default async function BoothPage({ params }: Props) {
     notFound()
   }
   const { booth, assembly, assemblyName, districtName, stateConfig } = data
-  const assemblyUrl = `/${stateSlug}/assembly/${districtSlug}/${assemblySlug}`
+  const assemblyUrl = `/${stateSlug}/assembly/${districtSlug}/${assembly.slug}`
 
   return (
     <div className="container py-6">
