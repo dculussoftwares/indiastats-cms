@@ -1,21 +1,17 @@
-# All bots
 User-agent: *
 Allow: /
+Allow: /api/og/
 Disallow: /admin/
 Disallow: /api/
 
-# Explicit AI search crawler opt-ins (improves inclusion probability)
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-SearchBot
 User-agent: PerplexityBot
 Allow: /
+Allow: /api/og/
+Disallow: /admin/
+Disallow: /api/
 
-# Sitemaps
 Sitemap: https://indiastats.org/sitemap.xml

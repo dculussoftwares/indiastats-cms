@@ -14,6 +14,12 @@ const OLD_ASSEMBLY_URL_PATTERN = /^\/([^/]+)\/assembly\/((?:up-)?dt\d+)\/((?:up-
 const OLD_DISTRICT_URL_PATTERN = /^\/([^/]+)\/district\/((?:up-)?dt\d+)(\/.*)?$/
 const OLD_ASSEMBLY_NO_STATE_PATTERN = /^\/assembly\/((?:up-)?dt\d+)\/((?:up-)?ac\d+)(\/.*)?$/
 const OLD_DISTRICT_NO_STATE_PATTERN = /^\/district\/((?:up-)?dt\d+)(\/.*)?$/
+// Slug-based assembly URL (e.g. /tamil-nadu/assembly/chennai/villivakkam/booths)
+const SLUG_ASSEMBLY_URL_PATTERN = /^\/([^/]+)\/assembly\/([^/]+)\/([^/]+)(\/.*)?$/
+
+// Only this exact host is folded into the apex; localhost and preview hosts are untouched
+const WWW_HOST = 'www.indiastats.org'
+const CANONICAL_ORIGIN = 'https://indiastats.org'
 
 // Cache for ID to slug mappings
 let districtIdToSlug: Map<string, string> | null = null
@@ -53,8 +59,60 @@ async function loadSlugMappings() {
   }
 }
 
+// Cache for assembly slug -> districtId (to fix wrong or retired district slugs)
+let assemblySlugToDistrictId: Map<string, string> | null = null
+let assemblyDistrictsLoadedAt = 0
+let assemblyDistrictsFailedAt = 0
+const ASSEMBLY_DISTRICTS_TTL_MS = 60 * 60 * 1000
+
+async function loadAssemblyDistricts() {
+  if (assemblySlugToDistrictId && Date.now() - assemblyDistrictsLoadedAt < ASSEMBLY_DISTRICTS_TTL_MS) {
+    return
+  }
+  if (Date.now() - assemblyDistrictsFailedAt < RETRY_AFTER_FAILURE_MS) {
+    return
+  }
+
+  try {
+    const baseUrl = getServerSideURL()
+    const res = await fetch(
+      `${baseUrl}/api/assemblies?limit=2000&pagination=false&depth=0&select[slug]=true&select[districtId]=true`,
+      // Refreshed by the TTL above, so skip the data cache
+      { cache: 'no-store' },
+    )
+    if (!res.ok) {
+      throw new Error(`assemblies responded ${res.status}`)
+    }
+    const json = (await res.json()) as { docs?: Array<{ slug?: string; districtId?: string }> }
+    const map = new Map<string, string>()
+    for (const doc of json.docs || []) {
+      if (doc.slug && doc.districtId) map.set(doc.slug, doc.districtId)
+    }
+    if (map.size === 0) {
+      throw new Error('assemblies returned no docs')
+    }
+    assemblySlugToDistrictId = map
+    assemblyDistrictsLoadedAt = Date.now()
+  } catch (error) {
+    console.error('Failed to load assembly districts:', error)
+    assemblyDistrictsFailedAt = Date.now()
+  }
+}
+
+function getRequestHost(request: NextRequest): string {
+  const raw = request.headers.get('x-forwarded-host') || request.headers.get('host') || ''
+  return raw.split(',')[0].trim().split(':')[0].toLowerCase()
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  // 0. Fold www into the apex domain (path and query kept)
+  if (getRequestHost(request) === WWW_HOST) {
+    return NextResponse.redirect(`${CANONICAL_ORIGIN}${pathname}${request.nextUrl.search}`, {
+      status: 301,
+    })
+  }
 
   // 1. Auto-redirect UP URLs that were mistakenly indexed with /tamil-nadu/ prefix
   if (
@@ -142,12 +200,36 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+  // 5. Slug-based assembly URL with a wrong or retired district slug
+  //    (e.g. /tamil-nadu/assembly/chennai-north/villivakkam -> /tamil-nadu/assembly/chennai/villivakkam).
+  //    Done here so it is a real 301; the page's own redirect streams as a 200 + meta refresh.
+  const slugAssemblyMatch = pathname.match(SLUG_ASSEMBLY_URL_PATTERN)
+  if (slugAssemblyMatch) {
+    const [, stateSlug, urlDistrictSlug, assemblySlug, rest = ''] = slugAssemblyMatch
+    await Promise.all([loadSlugMappings(), loadAssemblyDistricts()])
+    const districtId = assemblySlugToDistrictId?.get(assemblySlug)
+    const districtSlug = districtId ? districtIdToSlug?.get(districtId) : undefined
+
+    if (districtSlug && districtSlug !== urlDistrictSlug) {
+      const targetState = assemblySlug.startsWith('up-') ? 'uttar-pradesh' : stateSlug
+      const newUrl = new URL(
+        `/${targetState}/assembly/${districtSlug}/${assemblySlug}${rest}`,
+        request.url,
+      )
+      newUrl.search = request.nextUrl.search
+      return NextResponse.redirect(newUrl, { status: 301 })
+    }
+  }
+
   return NextResponse.next()
 }
 
 export const config = {
-  // Correct Next.js matcher syntax to intercept assembly and district paths
   matcher: [
+    // All frontend pages (for the www -> apex redirect). Skips API, admin, Next assets,
+    // the /_e analytics proxy and any path with a file extension.
+    '/((?!api|admin|_next/static|_next/image|_e/|favicon.ico|.*\\..*).*)',
+    // Legacy ID and slug fixes for assembly and district paths
     '/:stateSlug/assembly/:path*',
     '/:stateSlug/district/:path*',
     '/assembly/:path*',

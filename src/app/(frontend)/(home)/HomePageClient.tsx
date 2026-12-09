@@ -91,7 +91,10 @@ function StatCounter({ value, label }: { value: number; label: string }) {
   const animatedValue = useAnimatedCounter(value, 2000)
   return (
     <div className="text-center">
-      <div className="text-3xl md:text-4xl font-bold text-white">{formatNumber(animatedValue)}</div>
+      {/* tabular-nums: digits keep one width while the counter animates, so the text doesn't jitter */}
+      <div className="text-3xl md:text-4xl font-bold text-white tabular-nums">
+        {formatNumber(animatedValue)}
+      </div>
       <div className="text-xs uppercase tracking-wider text-white/60 mt-1">{label}</div>
     </div>
   )
@@ -607,7 +610,7 @@ export function HomePageClient({ stats, states }: HomePageClientProps) {
 
             {/* Vote Transfer Chart */}
             <Link
-              href="/tamil-nadu/assembly/chennai-north/villivakkam"
+              href="/tamil-nadu/assembly/chennai/villivakkam"
               className="group"
               onClick={() => {
                 const pageContext = getPageContext()

@@ -72,7 +72,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 
   if (decodedSlug === '$' || decodedSlug === '&' || decodedSlug.startsWith('$') || decodedSlug.startsWith('&')) {
     return {
-      title: 'Redirecting | IndiaStats.org',
+      title: 'Redirecting',
       robots: { index: false, follow: false, nocache: true },
     }
   }
@@ -83,7 +83,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 
   if (!page) {
     return {
-      title: 'Page Not Found | IndiaStats.org',
+      title: 'Page Not Found',
       robots: { index: false, follow: false, nocache: true },
     }
   }

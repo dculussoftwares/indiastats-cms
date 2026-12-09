@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${baseUrl}/${stateSlug}/assembly-map`
 
   return {
-    title: `${stateName} Assembly Map - Interactive Constituency Visualization | IndiaStats`,
+    title: `${stateName} Assembly Map - Interactive Constituency Visualization`,
     description: `Interactive map of ${stateName} assembly constituencies with detailed electoral data, geographical boundaries, and constituency information.`,
     keywords: `${stateName} assembly map, constituency map, electoral boundaries, assembly seats, district map`,
     alternates: {

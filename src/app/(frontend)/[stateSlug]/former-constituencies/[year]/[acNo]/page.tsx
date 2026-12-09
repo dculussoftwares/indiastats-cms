@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { stateSlug, year, acNo } = await params
   const found = resolve(stateSlug, year, acNo)
   const seat = found && (await getFormerSeat(found.state.code, found.y, found.no))
-  if (!found || !seat) return { title: 'Not Found | IndiaStats.org', robots: { index: false, follow: false } }
+  if (!found || !seat) return { title: 'Not Found', robots: { index: false, follow: false } }
   return {
     title: `${seat.name} ${year} Assembly Election Result (pre-2008 boundaries) | ${found.state.name}`,
     description: `${seat.name} constituency, ${found.state.name}, ${year}: the listed candidates and their votes, on the seat boundaries used before 2008.`,

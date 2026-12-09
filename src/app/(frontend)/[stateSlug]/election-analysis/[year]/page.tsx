@@ -26,14 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const yearNum = parseInt(year, 10)
   if (!stateConfig || isNaN(yearNum) || !stateConfig.electionYears.includes(yearNum)) {
     return {
-      title: 'Not Found | IndiaStats.org',
+      title: 'Not Found',
       robots: { index: false, follow: false, nocache: true },
     }
   }
   const baseUrl = getServerSideURL()
   const canonicalUrl = `${baseUrl}/${stateSlug}/election-analysis/${year}`
   const ogImageUrl = `${baseUrl}/api/og/state/${stateSlug}`
-  const title = `${stateConfig.name} ${year} Election Analysis | IndiaStats`
+  const title = `${stateConfig.name} ${year} Election Analysis`
   const isFormer = stateConfig.formerBoundaryYears?.includes(yearNum) ?? false
   const description = isFormer
     ? `${stateConfig.name} ${year} assembly election on the old pre-2008 constituencies — vote shares, seat tally, closest races and turnout where recorded. Not comparable seat-by-seat with 2012 onward.`

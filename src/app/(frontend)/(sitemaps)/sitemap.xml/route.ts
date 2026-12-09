@@ -1,28 +1,73 @@
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { unstable_cache } from 'next/cache'
 import { getServerSideURL } from '@/utilities/getURL'
 
-// next-sitemap's getServerSideSitemapIndex doesn't support per-entry lastmod.
-// Generate the sitemap index XML directly so Googlebot can prioritise re-fetching.
-export async function GET() {
-  const SITE_URL = getServerSideURL()
-  const now = new Date().toISOString()
+type CollectionSlug = 'pages' | 'posts' | 'districts' | 'assemblies' | 'predictors' | 'election-predictions'
 
-  // Sitemaps that update frequently use current timestamp.
-  // Stable sitemaps (districts) use a fixed date.
-  const sitemaps = [
-    { loc: `${SITE_URL}/pages-sitemap.xml`,      lastmod: now },
-    { loc: `${SITE_URL}/posts-sitemap.xml`,       lastmod: now },
-    { loc: `${SITE_URL}/districts-sitemap.xml`,   lastmod: '2026-04-14T12:25:01.000Z' },
-    { loc: `${SITE_URL}/assemblies-sitemap.xml`,  lastmod: now },
-    { loc: `${SITE_URL}/predictions-sitemap.xml`, lastmod: now },
-  ]
+/**
+ * Newest `updatedAt` across the given collections, or undefined when none is known.
+ * Never falls back to "now": a lastmod that changes on every fetch is a false freshness signal.
+ */
+async function newestUpdatedAt(collections: CollectionSlug[], publishedOnly = false) {
+  const payload = await getPayload({ config })
+  const dates = await Promise.all(
+    collections.map(async (collection) => {
+      try {
+        const res = await payload.find({
+          collection,
+          overrideAccess: false,
+          depth: 0,
+          limit: 1,
+          pagination: false,
+          sort: '-updatedAt',
+          ...(publishedOnly && { where: { _status: { equals: 'published' } } }),
+          select: { updatedAt: true },
+        })
+        return (res.docs[0] as { updatedAt?: string } | undefined)?.updatedAt
+      } catch {
+        return undefined
+      }
+    }),
+  )
+  return dates.filter((d): d is string => Boolean(d)).sort().pop()
+}
+
+const getSitemapIndexEntries = unstable_cache(
+  async () => {
+    const SITE_URL = getServerSideURL()
+    const [pages, posts, districts, assemblies, predictions] = await Promise.all([
+      newestUpdatedAt(['pages'], true),
+      newestUpdatedAt(['posts'], true),
+      newestUpdatedAt(['districts']),
+      newestUpdatedAt(['assemblies']),
+      newestUpdatedAt(['predictors', 'election-predictions']),
+    ])
+
+    return [
+      { loc: `${SITE_URL}/pages-sitemap.xml`, lastmod: pages },
+      { loc: `${SITE_URL}/posts-sitemap.xml`, lastmod: posts },
+      { loc: `${SITE_URL}/districts-sitemap.xml`, lastmod: districts },
+      { loc: `${SITE_URL}/assemblies-sitemap.xml`, lastmod: assemblies },
+      { loc: `${SITE_URL}/predictions-sitemap.xml`, lastmod: predictions },
+    ]
+  },
+  ['sitemap-index'],
+  { tags: ['sitemap-index'], revalidate: 3600 },
+)
+
+// next-sitemap's getServerSideSitemapIndex doesn't support per-entry lastmod.
+// Generate the sitemap index XML directly; lastmod is the newest real updatedAt of the
+// documents behind each child sitemap, and is omitted when unknown.
+export async function GET() {
+  const sitemaps = await getSitemapIndexEntries()
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemaps
   .map(
     (s) => `  <sitemap>
-    <loc>${s.loc}</loc>
-    <lastmod>${s.lastmod}</lastmod>
+    <loc>${s.loc}</loc>${s.lastmod ? `\n    <lastmod>${s.lastmod}</lastmod>` : ''}
   </sitemap>`,
   )
   .join('\n')}

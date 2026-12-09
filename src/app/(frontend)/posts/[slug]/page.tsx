@@ -40,10 +40,16 @@ export default async function Post({ params: paramsPromise }: Args) {
   const baseUrl = getServerSideURL()
   const postUrl = `${baseUrl}/posts/${decodedSlug}`
   const metaImage = post.meta?.image
-  const imageUrl =
+  const rawImageUrl: string | null | undefined =
     metaImage && typeof metaImage === 'object' && 'url' in metaImage
-      ? `${baseUrl}${(metaImage as any).sizes?.og?.url ?? (metaImage as any).url}`
-      : `${baseUrl}/indiastats-logo-1024.png`
+      ? ((metaImage as any).sizes?.og?.url ?? (metaImage as any).url)
+      : null
+  // R2 media URLs are already absolute; only prefix the site URL for relative paths
+  const imageUrl = rawImageUrl
+    ? /^https?:\/\//i.test(rawImageUrl)
+      ? rawImageUrl
+      : `${baseUrl}${rawImageUrl.startsWith('/') ? '' : '/'}${rawImageUrl}`
+    : `${baseUrl}/indiastats-logo-1024.png`
 
   return (
     <article className="pt-16 pb-16">
@@ -102,7 +108,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 
   if (!post) {
     return {
-      title: 'Post Not Found | IndiaStats.org',
+      title: 'Post Not Found',
       robots: { index: false, follow: false, nocache: true },
     }
   }

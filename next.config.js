@@ -12,6 +12,17 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const nextConfig = {
   output: 'standalone', // Required for Docker deployment
   poweredByHeader: false,
+  // Next 15 streams generateMetadata output into <body> for every user agent
+  // except "HTML-limited" bots, and it treats Googlebot as a JS bot. Our
+  // <title>, description and rel=canonical therefore landed in <body> for
+  // Googlebot, and Google ignores a canonical outside <head>: Search Console
+  // reported 193 "Duplicate without user-selected canonical" URLs (e.g.
+  // /uttar-pradesh/assembly-map?ac=246). Giving search crawlers blocking
+  // metadata puts these tags back in <head>. Browsers still get streaming.
+  // The second half is Next's default list (next/dist/shared/lib/router/utils/html-bots.js),
+  // which this option replaces rather than extends.
+  htmlLimitedBots:
+    /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|PerplexityBot|GPTBot|ClaudeBot|OAI-SearchBot/i,
   eslint: {
     ignoreDuringBuilds: true, // Allow build with ESLint warnings
   },

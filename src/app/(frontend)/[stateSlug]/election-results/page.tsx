@@ -8,6 +8,7 @@ import { getStateBySlug } from '@/config/states'
 import { ElectionResultsMap } from '@/components/ElectionResultsMap'
 import { buildLiveResultsDataset, type LiveResultDoc } from '@/lib/liveResults'
 import { getServerSideURL } from '@/utilities/getURL'
+import { getLatestElectionYear } from '@/utilities/seoMeta'
 
 // Full-screen TV page — always fresh (no ISR cache)
 export const revalidate = 0
@@ -19,28 +20,30 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { stateSlug } = await params
   const stateConfig = getStateBySlug(stateSlug)
-  if (!stateConfig) return { title: 'Not Found | IndiaStats.org', robots: { index: false, follow: false, nocache: true } }
+  if (!stateConfig) return { title: 'Not Found', robots: { index: false, follow: false, nocache: true } }
 
   const baseUrl = getServerSideURL()
   const canonicalUrl = `${baseUrl}/${stateSlug}/election-results`
   const ogImageUrl = `${baseUrl}/api/og/state/${stateSlug}`
-  const title = `${stateConfig.name} Election Results 2026 — Live Count | IndiaStats`
-  const description = `Live assembly election results for ${stateConfig.name} 2026. Interactive TV-mode map with real-time seat counts, party tallies, and constituency-level results.`
+  const year = getLatestElectionYear(stateConfig)
+  const yearLabel = year ? ` ${year}` : ''
+  const title = `${stateConfig.name} Election Results${yearLabel}: Seat Map & Party Tally`
+  const description = `${stateConfig.name} assembly election results${yearLabel}: interactive map with seat counts, party tallies and constituency-level results.`
 
   return {
     title,
     description,
     keywords: [
-      `${stateConfig.name} election results 2026`,
-      `${stateConfig.name} live election count`,
+      `${stateConfig.name} election results${yearLabel}`,
+      `${stateConfig.name} election count`,
       'assembly results map',
-      `${stateConfig.name} election 2026`,
+      `${stateConfig.name} election${yearLabel}`,
       'seat tally live',
       `${stateConfig.name} election seat count`,
     ],
     alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${stateConfig.name} 2026 Election Results — Live`,
+      title: `${stateConfig.name}${yearLabel} Election Results`,
       description: `Interactive live results map for the ${stateConfig.name} assembly elections.`,
       type: 'website',
       url: canonicalUrl,
@@ -49,13 +52,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${stateConfig.name} 2026 Election Results`,
+          alt: `${stateConfig.name}${yearLabel} Election Results`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${stateConfig.name} 2026 Election Results — Live`,
+      title: `${stateConfig.name}${yearLabel} Election Results`,
       description,
       images: [ogImageUrl],
     },

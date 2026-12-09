@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const assembly = assemblies.docs[0] as any
   if (!assembly) {
     return {
-      title: 'Booths Not Found | IndiaStats.org',
+      title: 'Booths Not Found',
       robots: {
         index: false,
         follow: false,

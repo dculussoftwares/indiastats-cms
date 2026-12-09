@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const assembly = assemblies.docs[0] as any
   if (!assembly) {
-    return { title: 'Booth Not Found | IndiaStats.org', robots: { index: false, follow: false, nocache: true } }
+    return { title: 'Booth Not Found', robots: { index: false, follow: false, nocache: true } }
   }
   const assemblyName = assembly.name || 'Assembly'
   const cleanName = assemblyName.split(' / ')[1] || assemblyName
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `${baseUrl}/${stateSlug}/assembly/${districtSlug}/${assemblySlug}/booths/${boothId}`
 
   return {
-    title: `Polling Booth ${boothId} - ${cleanName} Assembly | IndiaStats`,
+    title: `Polling Booth ${boothId} - ${cleanName} Assembly`,
     description: `Detailed voter information and statistics for polling booth ${boothId} in ${cleanName} assembly constituency, ${assembly?.districtName || ''}.`,
     alternates: {
       canonical: canonicalUrl,

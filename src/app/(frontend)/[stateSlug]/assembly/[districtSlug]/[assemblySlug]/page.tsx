@@ -8,6 +8,7 @@ import { AssemblyPageClient } from './AssemblyPageClient'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { getStateBySlug, getStateByCode, stateCodeToSlug } from '@/config/states'
 import { getServerSideURL } from '@/utilities/getURL'
+import { clampDescription } from '@/utilities/seoMeta'
 import { getFormerSeat, INCOMPLETE_SEATS } from '@/lib/formerBoundary'
 import { formerSeatFor, isNewSinceDelimitation } from '@/lib/formerSeatMap'
 import { AssemblyPageJsonLd, DatasetJsonLd } from '@/components/seo/JsonLd'
@@ -53,32 +54,64 @@ interface PageProps {
   params: Promise<{ districtSlug: string; assemblySlug: string; stateSlug: string }>
 }
 
+const cleanBilingual = (value: string | null | undefined): string =>
+  value ? (value.split(' / ')[1] || value).trim() : ''
+
+/**
+ * Data-driven meta description, built from whole clauses so it never ends mid-sentence:
+ * "<Seat> (<District>, <State>): <year> winner <Name> (<Party>), <N> voters, <B> booths and
+ * results since <first year>." Optional clauses are dropped (last first) until it fits.
+ */
+function buildAssemblyDescription(args: {
+  seat: string
+  district: string
+  state: string
+  latest?: { year: number; winner: string; winnerParty: string } | null
+  voters?: number | null
+  booths?: number | null
+  firstYear?: number | null
+}): string {
+  const MAX = 155
+  const head = `${args.seat} (${[args.district, args.state].filter(Boolean).join(', ')})`
+  const winnerName = cleanBilingual(args.latest?.winner)
+  const lead =
+    args.latest && winnerName && winnerName !== 'Unknown'
+      ? `${args.latest.year} winner ${winnerName}${args.latest.winnerParty ? ` (${args.latest.winnerParty})` : ''}`
+      : null
+  const optional: string[] = []
+  if (args.voters && args.voters > 0) optional.push(`${args.voters.toLocaleString('en-IN')} voters`)
+  if (args.booths && args.booths > 0) optional.push(`${args.booths.toLocaleString('en-IN')} booths`)
+  if (args.firstYear) optional.push(`results since ${args.firstYear}`)
+
+  const compose = (clauses: string[]): string => {
+    if (clauses.length === 0) return `${head}.`
+    const list =
+      clauses.length === 1
+        ? clauses[0]
+        : `${clauses.slice(0, -1).join(', ')} and ${clauses[clauses.length - 1]}`
+    return `${head}: ${list}.`
+  }
+
+  const clauses = lead ? [lead, ...optional] : optional
+  while (clauses.length > 0) {
+    const text = compose(clauses)
+    if (text.length <= MAX) return text
+    clauses.pop()
+  }
+  return clampDescription(compose([]), MAX)
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { assemblySlug, districtSlug, stateSlug } = await params
   const stateConfig = getStateBySlug(stateSlug)
   const stateCode = stateConfig?.code ?? 'TN'
   const stateName = stateConfig?.name ?? stateSlug
-  const payload = await getPayload({ config })
 
-  const assembly = await payload.find({
-    collection: 'assemblies',
-    where: {
-      and: [
-        {
-          or: [
-            { slug: { equals: assemblySlug } },
-            { assemblyId: { equals: assemblySlug } },
-          ]
-        },
-        { stateCode: { equals: stateCode } }
-      ]
-    },
-    limit: 1,
-  })
+  const data = stateConfig ? await getAssemblyData(stateCode, districtSlug, assemblySlug) : null
 
-  if (!assembly.docs[0]) {
+  if (!data) {
     return {
-      title: 'Assembly Not Found | IndiaStats.org',
+      title: 'Assembly Not Found',
       robots: {
         index: false,
         follow: false,
@@ -87,25 +120,35 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const assemblyDoc = assembly.docs[0] as any
-  const assemblyName = assemblyDoc.name
-  const cleanName = assemblyName.split(' / ')[1] || assemblyName
+  const cleanName = cleanBilingual(data.name)
+  const cleanDistrictName = cleanBilingual(data.districtName)
+  const latest = data.electionHistory[0] ?? null
+  const firstYear = data.electionHistory[data.electionHistory.length - 1]?.year ?? null
+  const titleYear = latest?.year ?? latestElectionYear(stateCode)
+
+  const description = buildAssemblyDescription({
+    seat: cleanName,
+    district: cleanDistrictName,
+    state: stateName,
+    latest,
+    voters: data.voters?.total ?? null,
+    booths: data.noOfBooths ?? null,
+    firstYear: firstYear && firstYear !== latest?.year ? firstYear : null,
+  })
 
   // Generate OG image URL
   const baseUrl = getServerSideURL()
-  const ogImageUrl = `${baseUrl}/api/og/${assemblyDoc.assemblyId}`
+  const ogImageUrl = `${baseUrl}/api/og/${data.assemblyId}`
   const canonicalUrl = `${baseUrl}/${stateSlug}/assembly/${districtSlug}/${assemblySlug}`
 
   return {
-    title: `${cleanName} Assembly Election Result ${latestElectionYear(stateCode)} — Winner, MLA List & Vote Share`,
-    description:
-      assemblyDoc.metaDescription ||
-      `${cleanName} assembly constituency, ${stateName}. ${latestElectionYear(stateCode)} election results, candidate vote shares and election history.`,
+    title: `${cleanName} Assembly Election Result${titleYear ? ` ${titleYear}` : ''}: Winner, MLA List & Vote Share`,
+    description,
     keywords: [
       `${cleanName} assembly`,
       `${cleanName} MLA`,
       `${stateName} elections`,
-      `${assemblyDoc.districtName} district`,
+      `${cleanDistrictName} district`,
       'voter data',
       'election history',
     ],
@@ -114,9 +157,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     openGraph: {
       title: `${cleanName} Assembly - Election Data & Statistics`,
-      description:
-        assemblyDoc.metaDescription ||
-        `View election history, voter stats, and political insights for ${cleanName} Assembly, ${assemblyDoc.districtName} District, ${stateName}.`,
+      description,
       type: 'website',
       url: canonicalUrl,
       images: [
@@ -131,9 +172,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: `${cleanName} Assembly - Election Data`,
-      description:
-        assemblyDoc.metaDescription ||
-        `View election history, voter stats, and political insights for ${cleanName} Assembly, ${stateName}.`,
+      description,
       images: [ogImageUrl],
     },
   }
@@ -425,7 +464,7 @@ export default async function AssemblyPage({ params }: PageProps) {
     redirect(`/${stateSlug}/assembly/${data.districtSlug}/${data.assemblySlug}`)
   }
 
-  const stateName = getStateBySlug(stateSlug)?.name ?? 'Tamil Nadu'
+  const stateName = stateConfig.name
   const cleanName = data.name.split(' / ')[1] || data.name
   const cleanDistrictName = data.districtName.split(' / ')[1] || data.districtName
   const baseUrl = getServerSideURL()

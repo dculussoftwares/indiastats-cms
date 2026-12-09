@@ -28,42 +28,65 @@ const getPagesSitemap = unstable_cache(
       },
     })
 
-    // Use current timestamp only for pages that genuinely update frequently.
-    // Static pages use a stable date so Google doesn't see spurious "modified" signals.
-    const now = new Date().toISOString()
-    const stableDate = '2026-04-23T21:10:30.000Z' // last major content update
+    // lastmod is only emitted when a real modification date exists. Static pages have none,
+    // so they omit it rather than sending "now" (which Google learns to ignore).
+    const latestUpdatedAt = async (
+      collection: 'assemblies' | 'live-election-results',
+      stateCode: string,
+    ): Promise<string | undefined> => {
+      try {
+        const res = await payload.find({
+          collection,
+          overrideAccess: false,
+          depth: 0,
+          limit: 1,
+          pagination: false,
+          sort: '-updatedAt',
+          where: { stateCode: { equals: stateCode } },
+          select: { updatedAt: true },
+        })
+        return (res.docs[0] as { updatedAt?: string } | undefined)?.updatedAt || undefined
+      } catch {
+        return undefined
+      }
+    }
+    const newest = (...dates: Array<string | undefined>): string | undefined =>
+      dates.filter((d): d is string => Boolean(d)).sort().pop()
 
-    const defaultSitemap = [
-      // Utility / info pages — low priority, infrequent change
-      { loc: `${SITE_URL}/search`,         lastmod: stableDate, priority: 0.3, changefreq: 'monthly' as const },
-      { loc: `${SITE_URL}/posts`,          lastmod: stableDate, priority: 0.5, changefreq: 'monthly' as const },
-      { loc: `${SITE_URL}/about`,          lastmod: stableDate, priority: 0.3, changefreq: 'monthly' as const },
-      { loc: `${SITE_URL}/methodology`,    lastmod: stableDate, priority: 0.3, changefreq: 'monthly' as const },
-      { loc: `${SITE_URL}/contact`,        lastmod: stableDate, priority: 0.3, changefreq: 'monthly' as const },
-      { loc: `${SITE_URL}/terms`,          lastmod: stableDate, priority: 0.3, changefreq: 'monthly' as const },
-      { loc: `${SITE_URL}/privacy-policy`, lastmod: stableDate, priority: 0.3, changefreq: 'monthly' as const },
-      // Top-level election data page
-      { loc: `${SITE_URL}/election-data`,  lastmod: stableDate, priority: 0.8, changefreq: 'weekly' as const },
-      // State-specific pages (one set per registered state)
-      ...getAllStates().flatMap((state) => {
-        const statePages = [
+    type Entry = {
+      loc: string
+      lastmod?: string
+      priority?: number
+      changefreq?: 'monthly' | 'weekly' | 'daily' | 'hourly'
+    }
+
+    const stateEntries = await Promise.all(
+      getAllStates().map(async (state) => {
+        const [assembliesUpdated, resultsUpdated] = await Promise.all([
+          latestUpdatedAt('assemblies', state.code),
+          latestUpdatedAt('live-election-results', state.code),
+        ])
+        const dataUpdated = newest(assembliesUpdated, resultsUpdated)
+
+        // The bare state URL (/tamil-nadu) permanently redirects to /dashboard, so the
+        // dashboard is the state home page listed here.
+        const statePages: Entry[] = [
           {
             loc: `${SITE_URL}/${state.slug}/dashboard`,
-            lastmod: now,
+            ...(dataUpdated && { lastmod: dataUpdated }),
             priority: 1.0,
-            changefreq: 'daily' as const,
+            changefreq: 'daily',
           },
           {
             loc: `${SITE_URL}/${state.slug}/assembly-map`,
-            lastmod: stableDate,
             priority: 0.7,
-            changefreq: 'monthly' as const,
+            changefreq: 'monthly',
           },
           {
             loc: `${SITE_URL}/${state.slug}/election-results`,
-            lastmod: now,
+            ...(resultsUpdated && { lastmod: resultsUpdated }),
             priority: 0.9,
-            changefreq: 'hourly' as const,
+            changefreq: 'daily',
           },
         ]
 
@@ -71,34 +94,48 @@ const getPagesSitemap = unstable_cache(
         if (state.code === 'TN') {
           statePages.push({
             loc: `${SITE_URL}/${state.slug}/caste-demographics`,
-            lastmod: stableDate,
             priority: 0.6,
-            changefreq: 'monthly' as const,
+            changefreq: 'monthly',
           })
         }
 
         // Only include election analysis for valid election years of that state
         const validAnalysisYears = (state.electionYears || []).filter((year: number) => year >= 2016)
+        const latestYear = Math.max(...validAnalysisYears)
         for (const year of validAnalysisYears) {
           statePages.push({
             loc: `${SITE_URL}/${state.slug}/election-analysis/${year}`,
-            lastmod: year === 2026 ? now : `${year}-05-02T00:00:00.000Z`,
-            priority: year === 2026 ? 0.8 : 0.7,
-            changefreq: 'monthly' as const,
+            priority: year === latestYear ? 0.8 : 0.7,
+            changefreq: 'monthly',
           })
         }
 
         return statePages
       }),
+    )
+
+    const defaultSitemap: Entry[] = [
+      // Utility / info pages — low priority, infrequent change
+      { loc: `${SITE_URL}/search`,         priority: 0.3, changefreq: 'monthly' },
+      { loc: `${SITE_URL}/posts`,          priority: 0.5, changefreq: 'monthly' },
+      { loc: `${SITE_URL}/about`,          priority: 0.3, changefreq: 'monthly' },
+      { loc: `${SITE_URL}/methodology`,    priority: 0.3, changefreq: 'monthly' },
+      { loc: `${SITE_URL}/contact`,        priority: 0.3, changefreq: 'monthly' },
+      { loc: `${SITE_URL}/terms`,          priority: 0.3, changefreq: 'monthly' },
+      { loc: `${SITE_URL}/privacy-policy`, priority: 0.3, changefreq: 'monthly' },
+      // Top-level election data page
+      { loc: `${SITE_URL}/election-data`,  priority: 0.8, changefreq: 'weekly' },
+      // State-specific pages (one set per registered state)
+      ...stateEntries.flat(),
     ]
 
     const sitemap = results.docs
       ? results.docs
           .filter((page) => Boolean(page?.slug))
-          .map((page) => {
+          .map((page): Entry => {
             return {
               loc: page?.slug === 'home' ? `${SITE_URL}/` : `${SITE_URL}/${page?.slug}`,
-              lastmod: page.updatedAt || stableDate,
+              ...(page.updatedAt && { lastmod: page.updatedAt }),
             }
           })
       : []

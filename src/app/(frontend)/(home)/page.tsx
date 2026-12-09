@@ -10,7 +10,7 @@ import { DataCatalogJsonLd } from '@/components/seo/JsonLd'
 const baseUrl = getServerSideURL()
 
 export const metadata: Metadata = {
-  title: 'IndiaStats.org - India Election Data & Statistics',
+  title: { absolute: 'IndiaStats.org - India Election Data & Statistics' },
   description: `Explore India's assembly constituencies — election history, voter data, booth statistics, and political analysis across Tamil Nadu, Uttar Pradesh, and more.`,
   keywords: [
     'India elections',

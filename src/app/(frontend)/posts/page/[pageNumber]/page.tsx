@@ -69,7 +69,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   const baseUrl = getServerSideURL()
   const canonicalUrl = pageNumber === '1' ? `${baseUrl}/posts` : `${baseUrl}/posts/page/${pageNumber}`
   return {
-    title: `IndiaStats.org Posts Page ${pageNumber || ''}`,
+    title: `Posts Page ${pageNumber || ''}`,
     alternates: {
       canonical: canonicalUrl,
     },
