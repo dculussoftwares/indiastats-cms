@@ -3,14 +3,27 @@ import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { getServerSideURL } from '@/utilities/getURL'
 
-type CollectionSlug = 'pages' | 'posts' | 'districts' | 'assemblies' | 'predictors' | 'election-predictions'
+type CollectionSlug =
+  | 'pages'
+  | 'posts'
+  | 'districts'
+  | 'assemblies'
+  | 'predictors'
+  | 'election-predictions'
+  | 'live-election-results'
 
 /**
  * Newest `updatedAt` across the given collections, or undefined when none is known.
  * Never falls back to "now": a lastmod that changes on every fetch is a false freshness signal.
  */
 async function newestUpdatedAt(collections: CollectionSlug[], publishedOnly = false) {
-  const payload = await getPayload({ config })
+  let payload: Awaited<ReturnType<typeof getPayload>>
+  try {
+    payload = await getPayload({ config })
+  } catch {
+    // Database unavailable: list the sitemaps without dates rather than failing the index
+    return undefined
+  }
   const dates = await Promise.all(
     collections.map(async (collection) => {
       try {
@@ -37,7 +50,11 @@ const getSitemapIndexEntries = unstable_cache(
   async () => {
     const SITE_URL = getServerSideURL()
     const [pages, posts, districts, assemblies, predictions] = await Promise.all([
-      newestUpdatedAt(['pages'], true),
+      // pages-sitemap also dates dashboard/election-results from election data
+      Promise.all([
+        newestUpdatedAt(['pages'], true),
+        newestUpdatedAt(['assemblies', 'live-election-results']),
+      ]).then((d) => d.filter((x): x is string => Boolean(x)).sort().pop()),
       newestUpdatedAt(['posts'], true),
       newestUpdatedAt(['districts']),
       newestUpdatedAt(['assemblies']),

@@ -93,7 +93,7 @@ const getPredictionsSitemap = unstable_cache(
     return entries
   },
   ['predictions-sitemap'],
-  { tags: ['predictions-sitemap'] },
+  { tags: ['predictions-sitemap'], revalidate: 3600 },
 )
 
 export async function GET() {

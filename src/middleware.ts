@@ -64,6 +64,8 @@ let assemblySlugToDistrictId: Map<string, string> | null = null
 let assemblyDistrictsLoadedAt = 0
 let assemblyDistrictsFailedAt = 0
 const ASSEMBLY_DISTRICTS_TTL_MS = 60 * 60 * 1000
+// How long a page request waits for the mappings before rendering without the correction
+const MAPPING_LOOKUP_DEADLINE_MS = 1500
 
 async function loadAssemblyDistricts() {
   if (assemblySlugToDistrictId && Date.now() - assemblyDistrictsLoadedAt < ASSEMBLY_DISTRICTS_TTL_MS) {
@@ -206,7 +208,11 @@ export async function middleware(request: NextRequest) {
   const slugAssemblyMatch = pathname.match(SLUG_ASSEMBLY_URL_PATTERN)
   if (slugAssemblyMatch) {
     const [, stateSlug, urlDistrictSlug, assemblySlug, rest = ''] = slugAssemblyMatch
-    await Promise.all([loadSlugMappings(), loadAssemblyDistricts()])
+    // Optional correction: never let a slow mapping fetch block the page itself
+    await Promise.race([
+      Promise.all([loadSlugMappings(), loadAssemblyDistricts()]),
+      new Promise((resolve) => setTimeout(resolve, MAPPING_LOOKUP_DEADLINE_MS)),
+    ])
     const districtId = assemblySlugToDistrictId?.get(assemblySlug)
     const districtSlug = districtId ? districtIdToSlug?.get(districtId) : undefined
 

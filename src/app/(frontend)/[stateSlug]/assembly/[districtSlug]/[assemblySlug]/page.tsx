@@ -66,7 +66,7 @@ function buildAssemblyDescription(args: {
   seat: string
   district: string
   state: string
-  latest?: { year: number; winner: string; winnerParty: string } | null
+  latest?: { year: number; winner: string; winnerParty: string; provisional?: boolean } | null
   voters?: number | null
   booths?: number | null
   firstYear?: number | null
@@ -76,7 +76,7 @@ function buildAssemblyDescription(args: {
   const winnerName = cleanBilingual(args.latest?.winner)
   const lead =
     args.latest && winnerName && winnerName !== 'Unknown'
-      ? `${args.latest.year} winner ${winnerName}${args.latest.winnerParty ? ` (${args.latest.winnerParty})` : ''}`
+      ? `${args.latest.year} ${args.latest.provisional ? 'leading' : 'winner'} ${winnerName}${args.latest.winnerParty ? ` (${args.latest.winnerParty})` : ''}`
       : null
   const optional: string[] = []
   if (args.voters && args.voters > 0) optional.push(`${args.voters.toLocaleString('en-IN')} voters`)
@@ -263,6 +263,8 @@ async function _getAssemblyData(stateCode: string, districtSlug: string, assembl
       const winner = parties[0]
       return {
         year: doc.year as number,
+        // Counting-day rows (counting/leading) are provisional until declared
+        provisional: doc.status !== 'declared',
         winner: winner?.candidateName || 'Unknown',
         winnerParty: winner?.name || 'IND',
         winnerVotes: winner?.votes || 0,

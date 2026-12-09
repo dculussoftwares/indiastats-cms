@@ -8,13 +8,39 @@ import { getStateBySlug } from '@/config/states'
 import { ElectionResultsMap } from '@/components/ElectionResultsMap'
 import { buildLiveResultsDataset, type LiveResultDoc } from '@/lib/liveResults'
 import { getServerSideURL } from '@/utilities/getURL'
-import { getLatestElectionYear } from '@/utilities/seoMeta'
 
 // Full-screen TV page — always fresh (no ISR cache)
 export const revalidate = 0
 
 interface Props {
   params: Promise<{ stateSlug: string }>
+}
+
+/**
+ * Newest year with live-result rows for the state. With `withResults`, only years where
+ * counting has started (rows past 'pending') count, so pre-created rows for a future
+ * election are ignored. The page renders that year and the metadata names the same year.
+ */
+async function getResultsYear(
+  stateCode: string,
+  { withResults = false }: { withResults?: boolean } = {},
+): Promise<number | null> {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'live-election-results',
+    where: {
+      and: [
+        { stateCode: { equals: stateCode } },
+        ...(withResults ? [{ status: { not_equals: 'pending' } }] : []),
+      ],
+    },
+    sort: '-year',
+    limit: 1,
+    pagination: false,
+    depth: 0,
+    select: { year: true },
+  })
+  return (docs[0] as { year?: number } | undefined)?.year ?? null
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -25,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const baseUrl = getServerSideURL()
   const canonicalUrl = `${baseUrl}/${stateSlug}/election-results`
   const ogImageUrl = `${baseUrl}/api/og/state/${stateSlug}`
-  const year = getLatestElectionYear(stateConfig)
+  const year = await getResultsYear(stateConfig.code, { withResults: true })
   const yearLabel = year ? ` ${year}` : ''
   const title = `${stateConfig.name} Election Results${yearLabel}: Seat Map & Party Tally`
   const description = `${stateConfig.name} assembly election results${yearLabel}: interactive map with seat counts, party tallies and constituency-level results.`
@@ -42,6 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${stateConfig.name} election seat count`,
     ],
     alternates: { canonical: canonicalUrl },
+    // No results loaded for this state yet: the map would be empty
+    ...(year ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: `${stateConfig.name}${yearLabel} Election Results`,
       description: `Interactive live results map for the ${stateConfig.name} assembly elections.`,
@@ -73,19 +101,23 @@ export default async function ElectionResultsPage({ params }: Props) {
     notFound()
   }
 
+  const year =
+    (await getResultsYear(stateConfig.code, { withResults: true })) ??
+    (await getResultsYear(stateConfig.code)) ??
+    2026
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'live-election-results',
     where: {
       stateCode: { equals: stateConfig.code },
-      year: { equals: 2026 },
+      year: { equals: year },
     },
     limit: 300,
     pagination: false,
     depth: 0,
   })
 
-  const data = buildLiveResultsDataset(docs as unknown as LiveResultDoc[], stateConfig)
+  const data = buildLiveResultsDataset(docs as unknown as LiveResultDoc[], stateConfig, year)
 
   return (
     <div className="relative h-screen overflow-hidden">
