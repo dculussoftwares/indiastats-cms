@@ -78,7 +78,7 @@ Ariyalur, Chengalpattu, Chennai, Coimbatore, Cuddalore, Dharmapuri, Dindigul, Er
 ## Contact
 
 - Site: ${SITE_URL}
-- Email: contact@indiastats.org
+- Email: support@dculus.com
 - X/Twitter: @india_stats_org (https://x.com/india_stats_org)
 `
 

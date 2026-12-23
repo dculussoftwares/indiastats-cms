@@ -257,8 +257,8 @@ export default async function AboutPage() {
             We believe civic data infrastructure is a public good. If you are a researcher,
             journalist, or civic technologist who would like to collaborate or access bulk data, we
             would love to hear from you at{' '}
-            <a href="mailto:contact@indiastats.org" className="text-red-600 hover:underline">
-              contact@indiastats.org
+            <a href="mailto:support@dculus.com" className="text-red-600 hover:underline">
+              support@dculus.com
             </a>
             .
           </p>

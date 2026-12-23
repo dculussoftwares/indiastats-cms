@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
   return (
     <div className="container mx-auto px-4 py-12 max-w-4xl">
       <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-      <p className="text-muted-foreground mb-8">Last updated: June 18, 2026</p>
+      <p className="text-muted-foreground mb-8">Last updated: December 23, 2026</p>
 
       <div className="prose prose-lg dark:prose-invert max-w-none space-y-8">
         <section>
@@ -319,8 +319,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               Email:{' '}
-              <a href="mailto:contact@indiastats.org" className="text-primary hover:underline">
-                contact@indiastats.org
+              <a href="mailto:support@dculus.com" className="text-primary hover:underline">
+                support@dculus.com
               </a>
             </p>
             <p className="mt-2 text-sm text-muted-foreground">

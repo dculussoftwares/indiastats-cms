@@ -24,7 +24,7 @@ export default function TermsPage() {
     <div className="container mx-auto px-4 py-12 max-w-4xl">
       <div className="border-l-4 border-red-600 pl-4 mb-10">
         <h1 className="text-3xl md:text-4xl font-bold">Terms of Service</h1>
-        <p className="text-muted-foreground mt-2">Last updated: April 24, 2026</p>
+        <p className="text-muted-foreground mt-2">Last updated: December 23, 2026</p>
       </div>
 
       <div className="prose prose-lg dark:prose-invert max-w-none space-y-8">
@@ -217,8 +217,8 @@ export default function TermsPage() {
           <h2 className="text-2xl font-semibold mb-4">12. Contact</h2>
           <p>
             If you have any questions about these Terms of Service, please contact us at{' '}
-            <a href="mailto:contact@indiastats.org" className="text-red-600 hover:underline">
-              contact@indiastats.org
+            <a href="mailto:support@dculus.com" className="text-red-600 hover:underline">
+              support@dculus.com
             </a>{' '}
             or visit our{' '}
             <Link href="/contact" className="text-red-600 hover:underline">
