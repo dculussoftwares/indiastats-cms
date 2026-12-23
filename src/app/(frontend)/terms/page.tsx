@@ -24,7 +24,7 @@ export default function TermsPage() {
     <div className="container mx-auto px-4 py-12 max-w-4xl">
       <div className="border-l-4 border-red-600 pl-4 mb-10">
         <h1 className="text-3xl md:text-4xl font-bold">Terms of Service</h1>
-        <p className="text-muted-foreground mt-2">Last updated: April 24, 2026</p>
+        <p className="text-muted-foreground mt-2">Last updated: December 23, 2026</p>
       </div>
 
       <div className="prose prose-lg dark:prose-invert max-w-none space-y-8">
