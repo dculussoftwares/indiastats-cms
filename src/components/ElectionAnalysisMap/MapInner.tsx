@@ -8,7 +8,7 @@ import { ExternalLink, MapPin } from 'lucide-react'
 
 import '@/components/AssemblyMap/leaflet-style-import'
 import { getPartyColor } from '@/lib/partyColors'
-import { TamilNaduGeoJson } from '@/components/AssemblyMap/staticData'
+import { useStateConfig } from '@/components/providers/StateProvider'
 import type { ConstituencyResult } from '@/lib/electionAnalysis'
 import { PartyLogo } from '@/components/PartyLogo'
 import { formatNumber } from '@/utilities/formatNumber'
@@ -24,8 +24,10 @@ const Popup = dynamic(() => import('react-leaflet').then((m) => m.Popup), {
   ssr: false,
 })
 
-function acToId(ac: number): string {
-  return `ac${String(ac).padStart(3, '0')}`
+// Tamil Nadu ids have no prefix (ac001); other states use theirs (up-ac001, pb-ac001)
+function acToId(ac: number, stateCode: string): string {
+  const id = `ac${String(ac).padStart(3, '0')}`
+  return stateCode === 'TN' ? id : `${stateCode.toLowerCase()}-${id}`
 }
 
 export type ElectionAnalysisMapProps = {
@@ -46,21 +48,34 @@ function GeoLayer({
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const map = require('react-leaflet').useMap()
   const layerRef = useRef<any>(null)
+  const { code: stateCode, mapGeoJson } = useStateConfig()
+  const [geoJson, setGeoJson] = useState<any>(null)
 
   useEffect(() => {
-    if (!map || !L) return
+    const controller = new AbortController()
+    fetch(mapGeoJson, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`map file: ${res.status}`))))
+      .then(setGeoJson)
+      .catch((err) => {
+        if (err.name !== 'AbortError') console.error('Failed to load constituency map:', err)
+      })
+    return () => controller.abort()
+  }, [mapGeoJson])
+
+  useEffect(() => {
+    if (!map || !L || !geoJson) return
 
     if (layerRef.current) {
       map.removeLayer(layerRef.current)
     }
 
-    const geoLayer = L.geoJSON(TamilNaduGeoJson, {
+    const geoLayer = L.geoJSON(geoJson, {
       style: (feature: any) => {
         const ac = feature?.properties?.ac
         if (!ac) return { fillColor: '#e5e7eb', weight: 0.5, color: '#d1d5db', fillOpacity: 0.85 }
-        const result = resultMap[acToId(ac)]
+        const result = resultMap[acToId(ac, stateCode)]
         return {
-          fillColor: result ? getPartyColor(result.winner.party) : '#e5e7eb',
+          fillColor: result ? getPartyColor(result.winner.party, stateCode) : '#e5e7eb',
           weight: 0.8,
           color: '#ffffff',
           fillOpacity: 0.85,
@@ -69,7 +84,7 @@ function GeoLayer({
       onEachFeature: (feature: any, layer: any) => {
         const ac = feature?.properties?.ac
         if (!ac) return
-        const result = resultMap[acToId(ac)]
+        const result = resultMap[acToId(ac, stateCode)]
 
         layer.on({
           mouseover: (e: any) => {
@@ -106,7 +121,7 @@ function GeoLayer({
       if (layerRef.current) map.removeLayer(layerRef.current)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, resultMap])
+  }, [map, resultMap, geoJson, stateCode])
 
   return null
 }

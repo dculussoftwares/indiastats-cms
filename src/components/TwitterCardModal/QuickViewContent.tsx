@@ -433,7 +433,7 @@ export default function QuickViewContent({
                         {cardData.assemblyName}
                       </h2>
                       <p style={{ fontSize: 16, color: '#6b7280', margin: '2px 0 0 0' }}>
-                        {cardData.districtName} District, Tamil Nadu
+                        {cardData.districtName} District, {state.name}
                       </p>
                     </div>
 

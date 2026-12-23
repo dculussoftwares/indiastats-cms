@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     template: '%s | IndiaStats.org',
   },
   description:
-    'Comprehensive election data, voter statistics, and political insights for Indian assembly constituencies. Explore MLA history, booth-level data, and demographic trends across Tamil Nadu, Uttar Pradesh, and more.',
+    'Comprehensive election data, voter statistics, and political insights for Indian assembly constituencies. Explore MLA history, booth-level data, and demographic trends across Tamil Nadu, Uttar Pradesh, Punjab, and more.',
   keywords: [
     'India elections',
     'assembly constituency',
@@ -123,6 +123,7 @@ export const metadata: Metadata = {
     'election statistics',
     'Tamil Nadu elections',
     'Uttar Pradesh elections',
+    'Punjab elections',
   ],
   authors: [{ name: 'IndiaStats.org' }],
   openGraph: mergeOpenGraph(),

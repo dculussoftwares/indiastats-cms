@@ -414,6 +414,7 @@ async function _getAssemblyData(stateCode: string, districtSlug: string, assembl
     name: assembly.name,
     districtName: assembly.districtName,
     noOfBooths: assembly.noOfBooths || boothsCount.totalDocs,
+    hasBoothList: boothsCount.totalDocs > 0,
     voters: assembly.voters
       ? {
           male: Number(assembly.voters.male) || 0,
@@ -444,7 +445,7 @@ async function _getAssemblyData(stateCode: string, districtSlug: string, assembl
 const getAssemblyData = (stateCode: string, districtSlug: string, assemblySlug: string) =>
   unstable_cache(
     () => _getAssemblyData(stateCode, districtSlug, assemblySlug),
-    ['assembly-data-v5', stateCode, districtSlug, assemblySlug],
+    ['assembly-data-v6', stateCode, districtSlug, assemblySlug],
     {
       tags: [`assembly_${stateCode}_${assemblySlug}`],
       revalidate: 86400, // 24 hours

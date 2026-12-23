@@ -102,6 +102,7 @@ interface AssemblyData {
   name: string
   districtName: string
   noOfBooths: number
+  hasBoothList: boolean
   voters: {
     male: number
     female: number
@@ -286,6 +287,7 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
             {cleanAssemblyName} Assembly Overview
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {data.hasBoothList ? (
             <Link
               href={`/${stateSlug}/assembly/${data.districtSlug}/${data.assemblySlug}/booths`}
               onClick={() => {
@@ -313,6 +315,21 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
                 </CardContent>
               </Card>
             </Link>
+            ) : (
+              <Card>
+                <CardContent className="pt-4 pb-3">
+                  <div className="flex items-center gap-3">
+                    <Locate className="h-5 w-5 text-gray-500" />
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                        Booths
+                      </p>
+                      <p className="text-xl font-bold">{data.noOfBooths || '–'}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
             <Card>
               <CardContent className="pt-4 pb-3">
                 <div className="flex items-center gap-3">
@@ -560,12 +577,14 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
       )}
 
       {/* Caste Demographics */}
-      <section className="mb-8">
-        <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
-          Caste Demographics in {cleanAssemblyName}
-        </h2>
-        <CasteDemographicsCard casteData={data.casteData} />
-      </section>
+      {data.casteData && (
+        <section className="mb-8">
+          <h2 className="text-lg font-bold border-l-4 border-red-600 pl-3 mb-4">
+            Caste Demographics in {cleanAssemblyName}
+          </h2>
+          <CasteDemographicsCard casteData={data.casteData} />
+        </section>
+      )}
 
       {/* Population Changes */}
       {data.voters && data.lastElectionVoters && (

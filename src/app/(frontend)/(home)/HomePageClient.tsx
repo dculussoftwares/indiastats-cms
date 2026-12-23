@@ -28,6 +28,7 @@ import { Button } from '@/components/ui/button'
 import { trackViewed, trackClicked, getPageContext, setPageContext, PAGE_NAMES } from '@/analytics'
 import { getCurrentUTM } from '@/utilities/utm'
 import type { StateConfig } from '@/config/states/types'
+import { STATE_NAMES_TEXT } from '@/config/siteStats'
 
 interface HomePageClientProps {
   stats: {
@@ -227,7 +228,7 @@ export function HomePageClient({ stats, states }: HomePageClientProps) {
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Browse by State</h2>
             <p className="text-white/50 text-sm">Choose a state to explore its election data</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {states.map((state) => {
               const now = new Date().getFullYear()
               const nextYear = state.electionYears.find((y) => y > now)
@@ -720,7 +721,7 @@ export function HomePageClient({ stats, states }: HomePageClientProps) {
 
             <p>
               The platform currently covers{' '}
-              <strong className="text-foreground">{stats.totalAssemblies} assembly constituencies across Tamil Nadu and Uttar Pradesh</strong>
+              <strong className="text-foreground">{stats.totalAssemblies} assembly constituencies across {STATE_NAMES_TEXT}</strong>
               , with detailed records spanning decades of election history. Each constituency page
               shows vote counts, winning margins, candidate lists, voter turnout, and demographic
               breakdowns — all sourced from official Election Commission of India data.
@@ -730,7 +731,7 @@ export function HomePageClient({ stats, states }: HomePageClientProps) {
               <div className="border border-border rounded p-5">
                 <div className="text-2xl font-bold text-red-600 mb-1">15+ Elections</div>
                 <p className="text-sm text-muted-foreground">
-                  Historical data across {stats.totalAssemblies} constituencies in Tamil Nadu and Uttar Pradesh
+                  Historical data across {stats.totalAssemblies} constituencies in {STATE_NAMES_TEXT}
                 </p>
               </div>
               <div className="border border-border rounded p-5">
@@ -751,8 +752,8 @@ export function HomePageClient({ stats, states }: HomePageClientProps) {
               India&apos;s state assembly elections tell the story of its democracy — caste arithmetic,
               alliance shifts, anti-incumbency waves, and emergence of new political forces.
               IndiaStats.org lets you trace these stories ward by ward, district by district,
-              election by election — across Tamil Nadu&apos;s Dravidian politics and Uttar Pradesh&apos;s
-              BJP-SP-BSP triangle, with more states coming soon.
+              election by election — across Tamil Nadu&apos;s Dravidian politics, Uttar Pradesh&apos;s
+              BJP-SP-BSP triangle and Punjab&apos;s AAP-Congress-Akali contests, with more states coming soon.
             </p>
 
             <p>

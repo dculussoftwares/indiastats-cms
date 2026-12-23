@@ -156,7 +156,7 @@ async function _getDistrictData(stateCode: string, districtSlug: string) {
   // Get assemblies in this district
   const assembliesResult = await payload.find({
     collection: 'assemblies',
-    where: { districtName: { equals: district.districtName } },
+    where: { districtName: { equals: district.districtName }, stateCode: { equals: stateCode } },
     limit: 100,
   })
 

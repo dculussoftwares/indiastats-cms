@@ -701,7 +701,7 @@ export function ElectionResultsMap({ data, geoJsonUrl }: ElectionResultsMapProps
                 {data.stateName} Election Results
               </h1>
               <p className="text-[11px] text-gray-500">
-                {data.electionYear} — Tamil Nadu Legislative Assembly
+                {data.electionYear} — {data.stateName} Legislative Assembly
               </p>
             </div>
           </div>

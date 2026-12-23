@@ -58,6 +58,13 @@ Ariyalur, Chengalpattu, Chennai, Coimbatore, Cuddalore, Dharmapuri, Dindigul, Er
 - [Election Results](${SITE_URL}/uttar-pradesh/election-results): Result maps
 - [Election Analysis 2022](${SITE_URL}/uttar-pradesh/election-analysis/2022): Analysis of the 2022 Uttar Pradesh assembly election
 
+## Punjab Pages
+
+- [Punjab Home](${SITE_URL}/punjab): State overview and trends since 2002
+- [Assembly Constituencies Map](${SITE_URL}/punjab/assembly-map): Interactive map of all 117 constituencies
+- [Election Analysis 2022](${SITE_URL}/punjab/election-analysis/2022): Analysis of the 2022 Punjab assembly election
+- [Election Analysis 2017](${SITE_URL}/punjab/election-analysis/2017): Analysis of the 2017 Punjab assembly election
+
 ## Blog & Analysis
 
 - [Posts](${SITE_URL}/posts): Articles on election history and party analysis

@@ -157,10 +157,12 @@ async function _getDashboardData(stateCode: string) {
 
   // Calculate total voters from assemblies
   let totalVoters = 0
+  let officialBooths = 0
   assembliesData.docs.forEach((assembly: any) => {
     if (assembly.voters?.total) {
       totalVoters += Number(assembly.voters.total)
     }
+    officialBooths += Number(assembly.noOfBooths) || 0
   })
 
   // Create maps for lookup
@@ -202,7 +204,8 @@ async function _getDashboardData(stateCode: string) {
     stats: {
       totalDistricts: districtsCount.totalDocs,
       totalAssemblies: assembliesCount.totalDocs,
-      totalBooths: boothsCount.totalDocs,
+      // states without booth rows fall back to the per-seat polling station counts
+      totalBooths: boothsCount.totalDocs || officialBooths,
       totalVoters,
     },
     assemblies,
@@ -211,7 +214,7 @@ async function _getDashboardData(stateCode: string) {
 }
 
 const getDashboardData = (stateCode: string) =>
-  unstable_cache(() => _getDashboardData(stateCode), [`dashboard-data-${stateCode}`], {
+  unstable_cache(() => _getDashboardData(stateCode), [`dashboard-data-v2-${stateCode}`], {
     tags: ['dashboard', 'assemblies', 'districts'],
     revalidate: 86400,
   })()
@@ -270,7 +273,7 @@ export default async function DashboardPage({ params }: Props) {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         name: `${stateName} Election Data — IndiaStats.org`,
-        description: `${stats.totalAssemblies} assembly constituencies, ${stats.totalDistricts} districts, ${stats.totalBooths.toLocaleString()}+ polling booths. Complete ${stateName} election statistics.`,
+        description: `${stats.totalAssemblies} assembly constituencies, ${stats.totalDistricts} districts${stats.totalBooths ? `, ${stats.totalBooths.toLocaleString()} polling booths` : ''}. Complete ${stateName} election statistics.`,
         url: `${getServerSideURL()}/${stateSlug}/dashboard`,
         about: {
           '@type': 'AdministrativeArea',
@@ -286,7 +289,8 @@ export default async function DashboardPage({ params }: Props) {
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight">{stateName} Election Data</h1>
         <p className="text-muted-foreground">
-          {stats.totalAssemblies} assembly constituencies · {stats.totalDistricts} districts · {stats.totalBooths.toLocaleString()} polling booths
+          {stats.totalAssemblies} assembly constituencies · {stats.totalDistricts} districts
+          {stats.totalBooths > 0 && ` · ${stats.totalBooths.toLocaleString()} polling booths`}
         </p>
       </div>
 
@@ -306,12 +310,14 @@ export default async function DashboardPage({ params }: Props) {
             icon={<MapPinned className="h-4 w-4" />}
             description={`${stats.totalAssemblies} assembly constituencies`}
           />
-          <StatCard
-            title="Booths"
-            value={stats.totalBooths}
-            icon={<Locate className="h-4 w-4" />}
-            description={`${stats.totalBooths} polling booths`}
-          />
+          {stats.totalBooths > 0 && (
+            <StatCard
+              title="Booths"
+              value={stats.totalBooths}
+              icon={<Locate className="h-4 w-4" />}
+              description={`${stats.totalBooths.toLocaleString()} polling booths`}
+            />
+          )}
           <StatCard
             title="Voters"
             value={stats.totalVoters}

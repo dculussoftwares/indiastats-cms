@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { ChevronRight, Search } from 'lucide-react'
+import { useStateConfig } from '@/components/providers/StateProvider'
 import { trackViewed, trackClicked, getPageContext } from '@/analytics'
 
 export interface District {
@@ -39,6 +40,7 @@ export const AssemblySearch: React.FC<AssemblySearchProps> = ({
   onSearch,
 }) => {
   const router = useRouter()
+  const state = useStateConfig()
   const hasHydratedRef = useRef(false)
 
   // Use passed districts or derive from assemblies as fallback
@@ -265,7 +267,7 @@ export const AssemblySearch: React.FC<AssemblySearchProps> = ({
         district_name: selectedDistrict.districtName,
       })
       router.push(
-        `/tamil-nadu/assembly/${selectedDistrict.districtSlug}/${selectedAssembly.assemblySlug}`,
+        `/${state.slug}/assembly/${selectedDistrict.districtSlug}/${selectedAssembly.assemblySlug}`,
       )
       if (onSearch) {
         onSearch(selectedDistrict, selectedAssembly)

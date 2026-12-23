@@ -237,7 +237,8 @@ export function DashboardClient({
           <p className="text-white/50 text-sm">All the tools available for this state</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {EXPLORE_CARDS.map((card) => (
+          {/* the caste page exists for Tamil Nadu only; it is a 404 elsewhere */}
+          {EXPLORE_CARDS.filter((card) => card.key !== 'caste' || stateSlug === 'tamil-nadu').map((card) => (
             <Link
               key={card.key}
               href={card.href(stateSlug, lastElectionYear)}

@@ -6,6 +6,7 @@
 import { StateConfig } from './types'
 import { tamilNaduConfig } from './tamil-nadu'
 import { uttarPradeshConfig } from './uttar-pradesh'
+import { punjabConfig } from './punjab'
 
 // Registry of all state configurations
 const stateRegistry: Map<string, StateConfig> = new Map()
@@ -17,6 +18,10 @@ stateRegistry.set('tamil-nadu', tamilNaduConfig)
 // Register Uttar Pradesh
 stateRegistry.set('UP', uttarPradeshConfig)
 stateRegistry.set('uttar-pradesh', uttarPradeshConfig)
+
+// Register Punjab
+stateRegistry.set('PB', punjabConfig)
+stateRegistry.set('punjab', punjabConfig)
 
 /**
  * Get state config by state code (e.g., "TN")
@@ -75,4 +80,4 @@ export function getBlocs(stateCode: string) {
 
 // Export types
 export * from './types'
-export { tamilNaduConfig, uttarPradeshConfig }
+export { tamilNaduConfig, uttarPradeshConfig, punjabConfig }
