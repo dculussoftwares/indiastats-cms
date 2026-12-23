@@ -45,10 +45,10 @@ export default function ContactPage() {
               For all enquiries, data corrections, and feedback, write to us at:
             </p>
             <a
-              href="mailto:contact@indiastats.org"
+              href="mailto:support@dculus.com"
               className="text-red-600 font-medium hover:underline break-all"
             >
-              contact@indiastats.org
+              support@dculus.com
             </a>
             <p className="text-xs text-muted-foreground mt-3">
               We aim to respond within 2 business days.

@@ -319,8 +319,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               Email:{' '}
-              <a href="mailto:contact@indiastats.org" className="text-primary hover:underline">
-                contact@indiastats.org
+              <a href="mailto:support@dculus.com" className="text-primary hover:underline">
+                support@dculus.com
               </a>
             </p>
             <p className="mt-2 text-sm text-muted-foreground">

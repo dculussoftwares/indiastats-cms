@@ -217,8 +217,8 @@ export default function TermsPage() {
           <h2 className="text-2xl font-semibold mb-4">12. Contact</h2>
           <p>
             If you have any questions about these Terms of Service, please contact us at{' '}
-            <a href="mailto:contact@indiastats.org" className="text-red-600 hover:underline">
-              contact@indiastats.org
+            <a href="mailto:support@dculus.com" className="text-red-600 hover:underline">
+              support@dculus.com
             </a>{' '}
             or visit our{' '}
             <Link href="/contact" className="text-red-600 hover:underline">

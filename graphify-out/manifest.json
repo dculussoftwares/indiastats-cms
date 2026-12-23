@@ -732,15 +732,15 @@
     "semantic_hash": "2c3f93f0c6a2835c74c9b83f4155fb21"
   },
   "src/app/(frontend)/about/page.tsx": {
-    "mtime": 1796848149.5179584,
-    "seen": 1796848462.335553,
-    "ast_hash": "cc47b79a8a7274e0be8d6b7bf408125b",
+    "mtime": 1798028453.2882547,
+    "seen": 1798028458.552632,
+    "ast_hash": "c58dd8ff332007acf55a2361fc147013",
     "semantic_hash": ""
   },
   "src/app/(frontend)/contact/page.tsx": {
-    "mtime": 1796848149.518123,
-    "seen": 1796848462.3355541,
-    "ast_hash": "086397dbdd9fea327c7f504cd9ee2cd3",
+    "mtime": 1798028453.288524,
+    "seen": 1798028458.552633,
+    "ast_hash": "2b129e63d4f4894f77eb25302b796154",
     "semantic_hash": ""
   },
   "src/app/(frontend)/election-data/page.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "src/app/(frontend)/llms-full.txt/route.ts": {
-    "mtime": 1796848149.51829,
-    "seen": 1796848462.3356001,
-    "ast_hash": "8c09f52792b11336253dc676d62a843e",
+    "mtime": 1798028453.2889297,
+    "seen": 1798028458.552682,
+    "ast_hash": "49d4da3a409d58f7f0f3783d986ebf2e",
     "semantic_hash": ""
   },
   "src/app/(frontend)/methodology/page.tsx": {
@@ -864,9 +864,9 @@
     "semantic_hash": ""
   },
   "src/app/(frontend)/privacy-policy/page.tsx": {
-    "mtime": 1796848149.5191114,
-    "seen": 1796848462.335826,
-    "ast_hash": "b624e8fbea6a98fc1d4b00b8b56572e8",
+    "mtime": 1798028453.2892685,
+    "seen": 1798028458.552968,
+    "ast_hash": "f00a113a4deeb5f7275f56ad1bff678d",
     "semantic_hash": ""
   },
   "src/app/(frontend)/search/page.client.tsx": {
@@ -894,9 +894,9 @@
     "semantic_hash": ""
   },
   "src/app/(frontend)/terms/page.tsx": {
-    "mtime": 1796848149.519546,
-    "seen": 1796848462.335876,
-    "ast_hash": "968785ddc6afbaf1698b84455fe87609",
+    "mtime": 1798028453.2895572,
+    "seen": 1798028458.553031,
+    "ast_hash": "1174c296b166505eed165108ef7eb3b7",
     "semantic_hash": ""
   },
   "src/app/(payload)/admin/[[...segments]]/not-found.tsx": {
@@ -2466,9 +2466,9 @@
     "semantic_hash": "115088e6f9a5d388e093bb456aba29a6"
   },
   "public/llms.txt": {
-    "mtime": 1796848149.5131605,
-    "seen": 1796848462.341311,
-    "ast_hash": "519cb1618fd7167aae93aa79bbd5e802",
+    "mtime": 1798028453.2878847,
+    "seen": 1798028458.558557,
+    "ast_hash": "845ac8d192b518180306cfea6e742f54",
     "semantic_hash": ""
   },
   "public/robots.txt": {
