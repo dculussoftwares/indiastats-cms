@@ -74,20 +74,32 @@ export default function MethodologyPage() {
               <a href="https://github.com/datameet/maps" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
                 DataMeet
               </a>
-              , CC BY 2.5 India.
+              ,{' '}
+              <a href="https://creativecommons.org/licenses/by/2.5/in/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                CC BY 2.5 India
+              </a>
+              .
             </li>
             <li>
               Local places on constituency pages: partly ©{' '}
               <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
                 OpenStreetMap contributors
               </a>
-              , ODbL; partly Wikipedia, CC BY-SA 4.0. These lists are selected with the help of an AI
+              , ODbL; partly Wikipedia,{' '}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                CC BY-SA 4.0
+              </a>
+              . These lists are selected with the help of an AI
               model from the source data and are not complete.
             </li>
             <li>
               Images via Wikimedia Commons, cropped: Bhagwant Mann (Press Information Bureau, GODL-India),
               Sukhbir Singh Badal (Ministry of Power, GODL-India), Simranjit Singh Mann (Nirlambh, CC0),
-              Shiromani Akali Dal flag (SangrurUser, CC BY-SA 4.0).
+              Shiromani Akali Dal flag (SangrurUser,{' '}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                CC BY-SA 4.0
+              </a>
+              ).
             </li>
           </ul>
         </section>

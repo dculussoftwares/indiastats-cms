@@ -2,6 +2,7 @@
 -- Aborts if any PB row already exists, if an input is incomplete, or if any row of another state changed.
 -- Dry run (default, ends in ROLLBACK):  psql "$URL" -X -f data-scraper/db/load_pb.sql
 -- Apply (only the literal value 1):     psql "$URL" -X -v apply=1 -f data-scraper/db/load_pb.sql
+-- Inputs: data-scraper/output/PB/db/load_*.csv. Like the other scraper output they are NOT in git; without them the script stops before loading.
 -- Run from the repo root; PostgreSQL 15+. Undo: delete rows with state_code = 'PB' from the five tables.
 \set ON_ERROR_STOP on
 \if :{?apply}

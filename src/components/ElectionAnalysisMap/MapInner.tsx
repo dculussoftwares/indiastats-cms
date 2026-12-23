@@ -50,17 +50,22 @@ function GeoLayer({
   const layerRef = useRef<any>(null)
   const { code: stateCode, mapGeoJson } = useStateConfig()
   const [geoJson, setGeoJson] = useState<any>(null)
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
+    setLoadFailed(false)
     fetch(mapGeoJson, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`map file: ${res.status}`))))
       .then(setGeoJson)
       .catch((err) => {
-        if (err.name !== 'AbortError') console.error('Failed to load constituency map:', err)
+        if (err.name === 'AbortError') return
+        console.error('Failed to load constituency map:', err)
+        setLoadFailed(true)
       })
     return () => controller.abort()
-  }, [mapGeoJson])
+  }, [mapGeoJson, attempt])
 
   useEffect(() => {
     if (!map || !L || !geoJson) return
@@ -123,7 +128,22 @@ function GeoLayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, resultMap, geoJson, stateCode])
 
-  return null
+  if (!loadFailed) return null
+  return (
+    <div
+      role="alert"
+      className="absolute inset-0 z-[1000] flex flex-col items-center justify-center gap-3 text-sm text-gray-600"
+    >
+      <p>The map could not be loaded.</p>
+      <button
+        type="button"
+        onClick={() => setAttempt((n) => n + 1)}
+        className="rounded border border-gray-300 bg-white px-3 py-1.5 font-medium hover:border-red-600 hover:text-red-600"
+      >
+        Try again
+      </button>
+    </div>
+  )
 }
 
 // ── Zoom control ──────────────────────────────────────────────────────────────
