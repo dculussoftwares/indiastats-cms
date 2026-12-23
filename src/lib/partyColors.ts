@@ -1,4 +1,4 @@
-import { getStateByCode } from '@/config/states'
+import { getAllStates, getStateByCode } from '@/config/states'
 
 // Fallback color for unknown parties
 const FALLBACK_COLOR = '#607d8b'
@@ -44,6 +44,15 @@ export function getPartyColor(party: string, stateCode = 'TN'): string {
     if (pattern.test(upper) && config.partyColors[abbrev]) {
       return config.partyColors[abbrev]
     }
+  }
+
+  // Many shared charts don't pass a state. Rather than grey, use the colour of a state that defines
+  // the party (e.g. AAP or SAD from Punjab, SP from Uttar Pradesh).
+  for (const other of getAllStates()) {
+    const color = other.partyColors[other.partyNameMap[upper] ?? upper]
+    if (color) return color
+    // codes with lower-case letters, e.g. ApnaDal(S)
+    if (other.partyColors[party.trim()]) return other.partyColors[party.trim()]
   }
 
   return FALLBACK_COLOR

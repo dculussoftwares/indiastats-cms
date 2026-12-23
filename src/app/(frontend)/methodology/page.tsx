@@ -62,6 +62,50 @@ export default function MethodologyPage() {
 
         <section>
           <h2 className="text-2xl font-semibold mb-4 border-l-4 border-red-600 pl-3">
+            Punjab: Sources and Credits
+          </h2>
+          <p>
+            Punjab results (2002–2022), elector counts and polling station counts come from the ECI
+            statistical reports. Other material is used under open licences:
+          </p>
+          <ul>
+            <li>
+              Constituency boundaries: adapted (simplified, attributes updated) from{' '}
+              <a href="https://github.com/datameet/maps" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                DataMeet
+              </a>
+              ,{' '}
+              <a href="https://creativecommons.org/licenses/by/2.5/in/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                CC BY 2.5 India
+              </a>
+              .
+            </li>
+            <li>
+              Local places on constituency pages: partly ©{' '}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                OpenStreetMap contributors
+              </a>
+              , ODbL; partly Wikipedia,{' '}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                CC BY-SA 4.0
+              </a>
+              . These lists are selected with the help of an AI
+              model from the source data and are not complete.
+            </li>
+            <li>
+              Images via Wikimedia Commons, cropped: Bhagwant Mann (Press Information Bureau, GODL-India),
+              Sukhbir Singh Badal (Ministry of Power, GODL-India), Simranjit Singh Mann (Nirlambh, CC0),
+              Shiromani Akali Dal flag (SangrurUser,{' '}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                CC BY-SA 4.0
+              </a>
+              ).
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-semibold mb-4 border-l-4 border-red-600 pl-3">
             Update Cadence
           </h2>
           <p>

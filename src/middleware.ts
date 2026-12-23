@@ -9,11 +9,23 @@ import { getServerSideURL } from '@/utilities/getURL'
 
 const DEFAULT_STATE_SLUG = 'tamil-nadu'
 
+// IDs and slugs outside Tamil Nadu start with the state code (up-dt63, pb-ac001, pb-sujanpur)
+const PREFIX_TO_STATE_SLUG: Record<string, string> = { up: 'uttar-pradesh', pb: 'punjab' }
+
+/** State slug named by the first prefixed id/slug, else the fallback. */
+function stateSlugFor(fallback: string, ...idsOrSlugs: string[]): string {
+  for (const value of idsOrSlugs) {
+    const slug = PREFIX_TO_STATE_SLUG[value.split('-', 1)[0]]
+    if (slug && value.includes('-')) return slug
+  }
+  return fallback
+}
+
 // Regex patterns to detect old ID-based URLs
-const OLD_ASSEMBLY_URL_PATTERN = /^\/([^/]+)\/assembly\/((?:up-)?dt\d+)\/((?:up-)?ac\d+)(\/.*)?$/
-const OLD_DISTRICT_URL_PATTERN = /^\/([^/]+)\/district\/((?:up-)?dt\d+)(\/.*)?$/
-const OLD_ASSEMBLY_NO_STATE_PATTERN = /^\/assembly\/((?:up-)?dt\d+)\/((?:up-)?ac\d+)(\/.*)?$/
-const OLD_DISTRICT_NO_STATE_PATTERN = /^\/district\/((?:up-)?dt\d+)(\/.*)?$/
+const OLD_ASSEMBLY_URL_PATTERN = /^\/([^/]+)\/assembly\/((?:(?:up|pb)-)?dt\d+)\/((?:(?:up|pb)-)?ac\d+)(\/.*)?$/
+const OLD_DISTRICT_URL_PATTERN = /^\/([^/]+)\/district\/((?:(?:up|pb)-)?dt\d+)(\/.*)?$/
+const OLD_ASSEMBLY_NO_STATE_PATTERN = /^\/assembly\/((?:(?:up|pb)-)?dt\d+)\/((?:(?:up|pb)-)?ac\d+)(\/.*)?$/
+const OLD_DISTRICT_NO_STATE_PATTERN = /^\/district\/((?:(?:up|pb)-)?dt\d+)(\/.*)?$/
 // Slug-based assembly URL (e.g. /tamil-nadu/assembly/chennai/villivakkam/booths)
 const SLUG_ASSEMBLY_URL_PATTERN = /^\/([^/]+)\/assembly\/([^/]+)\/([^/]+)(\/.*)?$/
 
@@ -128,12 +140,13 @@ export async function middleware(request: NextRequest) {
     })
   }
 
-  // 1. Auto-redirect UP URLs that were mistakenly indexed with /tamil-nadu/ prefix
-  if (
-    pathname.startsWith('/tamil-nadu/assembly/up-') ||
-    pathname.startsWith('/tamil-nadu/district/up-')
-  ) {
-    const correctedPath = pathname.replace('/tamil-nadu/', '/uttar-pradesh/')
+  // 1. Auto-redirect UP and Punjab URLs under the /tamil-nadu/ prefix
+  const misfiled = pathname.match(/^\/tamil-nadu\/(?:assembly|district)\/((?:up|pb)-[^/]*)/)
+  if (misfiled) {
+    const correctedPath = pathname.replace(
+      '/tamil-nadu/',
+      `/${stateSlugFor(DEFAULT_STATE_SLUG, misfiled[1])}/`,
+    )
     const newUrl = new URL(correctedPath, request.url)
     newUrl.search = request.nextUrl.search
     return NextResponse.redirect(newUrl, { status: 301 })
@@ -144,8 +157,7 @@ export async function middleware(request: NextRequest) {
   if (assemblyNoStateMatch) {
     const [, districtId, assemblyId, rest = ''] = assemblyNoStateMatch
     await Promise.all([loadSlugMappings(), loadAssemblyDistricts()])
-    const isUp = districtId.startsWith('up-') || assemblyId.startsWith('up-')
-    const stateSlug = isUp ? 'uttar-pradesh' : DEFAULT_STATE_SLUG
+    const stateSlug = stateSlugFor(DEFAULT_STATE_SLUG, assemblyId, districtId)
     const assemblySlug = assemblyIdToSlug?.get(assemblyId)
     const districtSlug = assemblySlug ? resolveAssemblyDistrictSlug(assemblySlug, districtId) : undefined
 
@@ -163,8 +175,7 @@ export async function middleware(request: NextRequest) {
   if (districtNoStateMatch) {
     const [, districtId, rest = ''] = districtNoStateMatch
     await loadSlugMappings()
-    const isUp = districtId.startsWith('up-')
-    const stateSlug = isUp ? 'uttar-pradesh' : DEFAULT_STATE_SLUG
+    const stateSlug = stateSlugFor(DEFAULT_STATE_SLUG, districtId)
     const districtSlug = districtIdToSlug?.get(districtId)
 
     if (districtSlug) {
@@ -186,7 +197,7 @@ export async function middleware(request: NextRequest) {
     const districtSlug = assemblySlug ? resolveAssemblyDistrictSlug(assemblySlug, districtId) : undefined
 
     if (districtSlug && assemblySlug) {
-      const targetState = (assemblyId.startsWith('up-') || districtId.startsWith('up-')) ? 'uttar-pradesh' : stateSlug
+      const targetState = stateSlugFor(stateSlug, assemblyId, districtId)
       const newUrl = new URL(
         `/${targetState}/assembly/${districtSlug}/${assemblySlug}${rest}`,
         request.url,
@@ -204,7 +215,7 @@ export async function middleware(request: NextRequest) {
     const districtSlug = districtIdToSlug?.get(districtId)
 
     if (districtSlug) {
-      const targetState = districtId.startsWith('up-') ? 'uttar-pradesh' : stateSlug
+      const targetState = stateSlugFor(stateSlug, districtId)
       const newUrl = new URL(
         `/${targetState}/district/${districtSlug}${rest}`,
         request.url,
@@ -229,7 +240,7 @@ export async function middleware(request: NextRequest) {
     const districtSlug = districtId ? districtIdToSlug?.get(districtId) : undefined
 
     if (districtSlug && districtSlug !== urlDistrictSlug) {
-      const targetState = assemblySlug.startsWith('up-') ? 'uttar-pradesh' : stateSlug
+      const targetState = stateSlugFor(stateSlug, assemblySlug)
       const newUrl = new URL(
         `/${targetState}/assembly/${districtSlug}/${assemblySlug}${rest}`,
         request.url,

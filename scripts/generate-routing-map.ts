@@ -5,6 +5,7 @@ import fs from 'fs'
 const stateCodeToSlug = (code: string) => {
   if (code === 'TN') return 'tamil-nadu'
   if (code === 'UP') return 'uttar-pradesh'
+  if (code === 'PB') return 'punjab'
   return code.toLowerCase()
 }
 

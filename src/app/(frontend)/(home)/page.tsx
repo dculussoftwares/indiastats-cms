@@ -11,7 +11,7 @@ const baseUrl = getServerSideURL()
 
 export const metadata: Metadata = {
   title: { absolute: 'IndiaStats.org - India Election Data & Statistics' },
-  description: `Explore India's assembly constituencies — election history, voter data, booth statistics, and political analysis across Tamil Nadu, Uttar Pradesh, and more.`,
+  description: `Explore India's assembly constituencies — election history, voter data, booth statistics, and political analysis across Tamil Nadu, Uttar Pradesh, Punjab, and more.`,
   keywords: [
     'India elections',
     'assembly constituency',
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     'election statistics',
     'Tamil Nadu elections',
     'Uttar Pradesh elections',
+    'Punjab elections',
   ],
   alternates: {
     canonical: baseUrl,

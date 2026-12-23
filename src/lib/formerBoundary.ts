@@ -22,6 +22,7 @@ const NOTA = 'NOTA'
 /** Seats whose published source is known to lack candidates, keyed `<STATE>-<year>-<seat>`. */
 export const INCOMPLETE_SEATS: Record<string, string> = {
   'UP-2002-403': 'Nine candidates of this seat are missing from the published report, so the list below is incomplete.',
+  'PB-2007-12': 'The published report has no detailed page for this seat, so only the winner and runner-up are listed.',
 }
 
 /** Stored id of a seat on pre-current boundaries, e.g. up-2002-ac391. */

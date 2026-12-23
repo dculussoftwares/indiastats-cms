@@ -62,7 +62,7 @@ export async function GET(
     // Get assemblies for this district to aggregate stats
     const assembliesResult = await payload.find({
       collection: 'assemblies',
-      where: { districtName: { equals: district.districtName } },
+      where: { districtName: { equals: district.districtName }, stateCode: { equals: stateCode } },
       limit: 100,
       depth: 0,
       select: { voters: true, noOfBooths: true },
