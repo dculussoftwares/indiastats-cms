@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { cache } from 'react'
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
@@ -96,7 +96,10 @@ export default async function ElectionResultsPage({ params }: Props) {
     notFound()
   }
 
-  const year = (await getResultsYear(stateConfig.code)) ?? 2026
+  const year = await getResultsYear(stateConfig.code)
+  // No counting yet: there is nothing to draw, and no year to name
+  if (!year) redirect(`/${stateSlug}/dashboard`)
+
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'live-election-results',
