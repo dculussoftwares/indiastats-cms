@@ -47,6 +47,10 @@ export interface StateConfig {
     // `<state>-<year>-acNNN`); they are browsed on their own pages, not on current assembly pages
     formerBoundaryYears?: number[]
 
+    // Set to publish /<state>/reserved-constituencies. Assembly records only flag a seat as
+    // reserved, so the Scheduled Tribe seat numbers are listed here; the rest are SC seats.
+    reservedSeatsPage?: { stSeats: number[] }
+
     // History configuration - replaces >= 1977 hardcoded filter
     historyStartYear: number
 

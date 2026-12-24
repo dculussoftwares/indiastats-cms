@@ -94,6 +94,14 @@ const getPagesSitemap = unstable_cache(
           },
         ]
 
+        if (state.reservedSeatsPage) {
+          statePages.push({
+            loc: `${SITE_URL}/${state.slug}/reserved-constituencies`,
+            priority: 0.7,
+            changefreq: 'monthly',
+          })
+        }
+
         // Only include caste demographics if state has data (TN currently)
         if (state.code === 'TN') {
           statePages.push({
