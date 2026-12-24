@@ -1,7 +1,7 @@
 # Graph Report - main_page  (2026-12-24)
 
 ## Corpus Check
-- 500 files · ~938,238 words
+- 500 files · ~938,267 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 20 file(s) not represented in the graph (top: (none) 8, .scss 5, .ttf 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0bc3ba4f`
+- Built from commit: `1a368361`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -178,8 +178,6 @@
 10. `cleanName()` - 45 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Security Considerations ✅` --references--> `getStateByCode()`  [INFERRED]
-  docs/archive/VERIFICATION_REPORT.md → src/config/states/index.ts
 - `2. ElectionInsightsPanel Component ✅` --references--> `useStateConfig()`  [INFERRED]
   docs/archive/MULTI_STATE_FIX_SUMMARY.md → src/components/providers/StateProvider.tsx
 - `4. BoothsPageClient ✅` --references--> `useStateConfig()`  [INFERRED]
@@ -188,6 +186,8 @@
   docs/archive/MULTI_STATE_FIX_SUMMARY.md → src/components/providers/StateProvider.tsx
 - `2. **ElectionInsightsPanel Component** ❌ MODERATE` --references--> `useStateConfig()`  [INFERRED]
   docs/archive/MULTI_STATE_ISSUES_ANALYSIS.md → src/components/providers/StateProvider.tsx
+- `2. ElectionInsightsPanel Component ✅` --references--> `useStateConfig()`  [INFERRED]
+  docs/archive/VERIFICATION_REPORT.md → src/components/providers/StateProvider.tsx
 
 ## Import Cycles
 - 2-file cycle: `src/blocks/Banner/Component.tsx -> src/components/RichText/index.tsx -> src/blocks/Banner/Component.tsx`
@@ -730,17 +730,17 @@ Nodes (4): dotenv@16.4.7, dotenv, AUTHOR, POST_SLUGS
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `getServerSideURL` to `AnalyticsTracker.tsx`, `states/index.ts`, `node_modules_types_react_index_d`, `getStateBySlug`, `Runtime Package Dependencies`, `payload.config.ts`, `Dev Package Dependencies`, `AssemblyPageClient.tsx`, `ElectionResultsMap/index.tsx`, `Layout and Select Controls`, `DashboardClient.tsx`, `ui.ts`, `Card/index.tsx`, `AssemblyMap/index.tsx`, `cn`, `ConstituencyLeaderboard/index.tsx`, `reserved-constituencies/page.tsx`, `Rich Text and Links`, `JsonLd.tsx`, `Card`, `[pageSlug]/page.tsx`, `next`, `getStateByCode`, `Payload Plugins`, `ElectionPredictionMap/index.tsx`, `TwitterCardModal/index.tsx`, `election-data-table/route.ts`, `Media Components and Heroes`, `Pages/index.ts`, `node_modules_types_react_index_d_useeffect`, `MostWinningPartiesCard/index.tsx`, `[assemblySlug]/page.tsx`, `[[...segments]]/not-found.tsx`, `[slug]/page.tsx`, `[pageNumber]/page.tsx`, `SharePageClient.tsx`, `booths/page.tsx`, `Update Predictor API`, `MapInner.tsx`, `PayloadRedirects/index.tsx`, `[assemblySlug]/page.tsx`, `homeData.ts`, `useStateConfig`?**
-  _High betweenness centrality (0.164) - this node is a cross-community bridge._
+  _High betweenness centrality (0.152) - this node is a cross-community bridge._
 - **What connects `constituency-wiki-flow`, `Hex Key Text File (6dee7159...)`, `Phase 1 Correctness Bug Fixes (try/catch, MIME type, name split, year validation)` to the rest of the system?**
   _31 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `analytics/index.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.1452991452991453 - nodes in this community are weakly interconnected._
 - **Why does `payload` connect `payload.config.ts` to `node_modules_types_react_index_d`, `states/index.ts`, `import-election-predictions.mts`, `getStateBySlug`, `Runtime Package Dependencies`, `Dev Package Dependencies`, `seed-blog-post-images.mts`, `Layout and Select Controls`, `getServerSideURL`, `(payload)/layout.tsx`, `CMS Seed Data`, `Rich Text and Links`, `JsonLd.tsx`, `Batch Blog Seeding`, `[pageSlug]/page.tsx`, `next`, `getStateByCode`, `Payload Plugins`, `election-data-table/route.ts`, `dotenv`, `Pages/index.ts`, `seed-up-data.mts`, `[assemblySlug]/page.tsx`, `CLAUDE.md Project Guide`, `seed-blog-posts.mts`, `[slug]/page.tsx`, `[pageNumber]/page.tsx`, `seed-up-election-history-historical.mts`, `Database Baseline Migration`, `seed-up-election-history.mts`, `booths/page.tsx`, `Update Predictor API`, `PayloadRedirects/index.tsx`, `import-predictions/route.ts`, `[assemblySlug]/page.tsx`, `homeData.ts`?**
-  _High betweenness centrality (0.142) - this node is a cross-community bridge._
+  _High betweenness centrality (0.134) - this node is a cross-community bridge._
 - **Should `node_modules_types_react_index_d` be split into smaller, more focused modules?**
   _Cohesion score 0.12727272727272726 - nodes in this community are weakly interconnected._
 - **Why does `scripts` connect `Package Scripts` to `Wikidata Queries`, `Dev Package Dependencies`?**
-  _High betweenness centrality (0.118) - this node is a cross-community bridge._
+  _High betweenness centrality (0.103) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

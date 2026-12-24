@@ -48,7 +48,8 @@ const textLink =
 function StateResult({ state }: { state: HomeState }) {
   const [first] = state.parties
   const shown = state.parties.slice(0, 5)
-  const others = state.totalSeats - shown.reduce((n, p) => n + p.seats, 0)
+  // Only seats with a result are counted, so seats still missing one are not called "Others"
+  const others = state.seats.length - shown.reduce((n, p) => n + p.seats, 0)
   const base = `/${state.slug}`
   const links = [
     { label: `${state.name} dashboard`, href: `${base}/dashboard`, track: 'dashboard' },
@@ -77,10 +78,11 @@ function StateResult({ state }: { state: HomeState }) {
           </Link>
         </h3>
         <p className="mt-2 text-base leading-relaxed">
-          {first.party} won {first.seats} of {state.totalSeats} seats in {state.year}
-          {first.seats >= state.majority
-            ? `, past the ${state.majority} needed for a majority.`
-            : `, short of the ${state.majority} needed for a majority.`}{' '}
+          {first
+            ? `${first.party} won ${first.seats} of ${state.totalSeats} seats in ${state.year}, ${
+                first.seats >= state.majority ? 'past' : 'short of'
+              } the ${state.majority} needed for a majority.`
+            : `Results for ${state.year} are not available yet.`}{' '}
           Results go back to {state.historyStartYear} across {state.districtCount} districts.
         </p>
       </div>

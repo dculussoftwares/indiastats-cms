@@ -534,9 +534,9 @@
     "semantic_hash": "3a3b527141c52c5a5875450309a0bdf6"
   },
   "src/app/(frontend)/(home)/page.tsx": {
-    "mtime": 1798112253.8821661,
-    "seen": 1798112280.066259,
-    "ast_hash": "7065c9b63eadd3a5c84099f4d69c869d",
+    "mtime": 1798113013.1468203,
+    "seen": 1798113019.3705301,
+    "ast_hash": "bba6bc6bebd9c8fb0972e29487e84f87",
     "semantic_hash": ""
   },
   "src/app/(frontend)/(sitemaps)/assemblies-sitemap.xml/route.ts": {
