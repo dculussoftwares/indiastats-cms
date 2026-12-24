@@ -62,7 +62,7 @@ async function buildAlliances(stateCode: string, year: number | null) {
     }))
 }
 
-const getAlliances = unstable_cache(buildAlliances, ['alliances'], {
+const getAlliances = unstable_cache(buildAlliances, ['alliances-v2'], {
     tags: ['alliances'],
     revalidate: DATA_REVALIDATE_SECONDS,
 })

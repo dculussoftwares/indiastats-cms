@@ -325,12 +325,12 @@ async function buildElectionYears(stateCode: string): Promise<number[]> {
     return Array.from(new Set(records.docs.map((r) => r.electionYear))).sort((a, b) => b - a)
 }
 
-const getElectionYears = unstable_cache(buildElectionYears, ['election-data-years'], {
+const getElectionYears = unstable_cache(buildElectionYears, ['election-data-years-v2'], {
     tags: ['election-history'],
     revalidate: DATA_REVALIDATE_SECONDS,
 })
 
-const getElectionDataTable = unstable_cache(buildElectionDataTable, ['election-data-table'], {
+const getElectionDataTable = unstable_cache(buildElectionDataTable, ['election-data-table-v2'], {
     tags: ['election-history', 'assemblies', 'districts'],
     revalidate: DATA_REVALIDATE_SECONDS,
 })

@@ -60,7 +60,7 @@ async function buildBooth(boothId: string) {
     }
 }
 
-const getBooth = unstable_cache(buildBooth, ['booth'], {
+const getBooth = unstable_cache(buildBooth, ['booth-v2'], {
     tags: ['booths', 'assemblies'],
     revalidate: DATA_REVALIDATE_SECONDS,
 })

@@ -35,6 +35,10 @@ async function newestUpdatedAt(collections: CollectionSlug[], publishedOnly = fa
           pagination: false,
           sort: '-updatedAt',
           ...(publishedOnly && { where: { _status: { equals: 'published' } } }),
+          // Rows created ahead of counting day are not a data update
+          ...(collection === 'live-election-results' && {
+            where: { status: { not_equals: 'pending' } },
+          }),
           select: { updatedAt: true },
         })
         return (res.docs[0] as { updatedAt?: string } | undefined)?.updatedAt

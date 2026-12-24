@@ -164,7 +164,7 @@ async function buildElectionInsights(year1: number, year2: number, stateCode: st
     }
 }
 
-const getElectionInsights = unstable_cache(buildElectionInsights, ['election-insights'], {
+const getElectionInsights = unstable_cache(buildElectionInsights, ['election-insights-v2'], {
     tags: ['election-history'],
     revalidate: DATA_REVALIDATE_SECONDS,
 })

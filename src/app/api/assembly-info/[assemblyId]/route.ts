@@ -102,7 +102,7 @@ async function buildAssemblyInfo(assemblyId: string) {
   }
 }
 
-const getAssemblyInfo = unstable_cache(buildAssemblyInfo, ['assembly-info'], {
+const getAssemblyInfo = unstable_cache(buildAssemblyInfo, ['assembly-info-v2'], {
   tags: ['assemblies', 'districts', 'election-history'],
   revalidate: DATA_REVALIDATE_SECONDS,
 })

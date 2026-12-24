@@ -222,7 +222,7 @@ async function buildElectionResults(year: number, stateCode: string) {
   }
 }
 
-const getElectionResults = unstable_cache(buildElectionResults, ['election-results'], {
+const getElectionResults = unstable_cache(buildElectionResults, ['election-results-v2'], {
   tags: ['election-history', 'alliances'],
   revalidate: DATA_REVALIDATE_SECONDS,
 })

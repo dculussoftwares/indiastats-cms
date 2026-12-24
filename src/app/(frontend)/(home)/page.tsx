@@ -79,7 +79,7 @@ async function _getHomePageData() {
   }
 }
 
-const getHomePageData = unstable_cache(_getHomePageData, ['home-page-data'], {
+const getHomePageData = unstable_cache(_getHomePageData, ['home-page-data-v2'], {
   tags: ['home', 'assemblies'],
   revalidate: 86400, // 24 hours
 })
