@@ -258,6 +258,20 @@ export function SeatExplorer({
           )}
         </div>
 
+        {(state.code === 'UP' || state.code === 'PB') && (
+          <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+            Boundaries adapted from{' '}
+            <a href="https://github.com/datameet/maps" className="underline">
+              DataMeet
+            </a>
+            ,{' '}
+            <a href="https://creativecommons.org/licenses/by/2.5/in/" className="underline">
+              CC BY 2.5 India
+            </a>
+            . Approximate, not an official record.
+          </p>
+        )}
+
         {/* Fixed height so the page does not move while the pointer crosses the map */}
         <div className="mt-4 min-h-[5.5rem]" aria-live="polite">
           {seat ? (

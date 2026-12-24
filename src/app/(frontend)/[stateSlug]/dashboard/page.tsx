@@ -214,7 +214,7 @@ async function _getDashboardData(stateCode: string) {
 }
 
 const getDashboardData = (stateCode: string) =>
-  unstable_cache(() => _getDashboardData(stateCode), [`dashboard-data-v2-${stateCode}`], {
+  unstable_cache(() => _getDashboardData(stateCode), [`dashboard-data-v3-${stateCode}`], {
     tags: ['dashboard', 'assemblies', 'districts'],
     revalidate: 86400,
   })()
@@ -242,7 +242,7 @@ export default async function DashboardPage({ params }: Props) {
   const snapshot = stateConfig
     ? await unstable_cache(
         () => computeElectionSnapshot(stateCode, stateConfig.blocs, stateConfig.partyColors),
-        [`election-snapshot-${stateCode}`],
+        [`election-snapshot-v2-${stateCode}`],
         { tags: ['election-history', stateCode], revalidate: 86400 },
       )()
     : null

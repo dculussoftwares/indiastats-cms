@@ -10,6 +10,7 @@ import { getPartyColor } from '@/lib/partyColors'
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts'
 import { Skeleton } from '@/components/ui/skeleton'
 import { EarlierSeatNote, type EarlierSeatData } from '@/components/EarlierSeat/EarlierSeatNote'
+import { hasOsmPlaces } from '@/lib/osmPlaces'
 
 // Below-the-fold chart components — split into separate JS chunks to reduce initial bundle.
 // Recharts (~80KB gzipped) loads only when these components enter the viewport.
@@ -919,6 +920,21 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
               </Card>
             )}
           </div>
+
+          {hasOsmPlaces(data.assemblyId, data.knownBusinesses) && (
+            <p className="mt-3 text-xs text-muted-foreground">
+              Local places include data ©{' '}
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-red-600 hover:underline"
+              >
+                OpenStreetMap contributors
+              </a>
+              , ODbL.
+            </p>
+          )}
         </section>
       )}
 

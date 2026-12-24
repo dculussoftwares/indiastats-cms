@@ -42,7 +42,11 @@ const getPagesSitemap = unstable_cache(
           limit: 1,
           pagination: false,
           sort: '-updatedAt',
-          where: { stateCode: { equals: stateCode } },
+          where: {
+            stateCode: { equals: stateCode },
+            // Rows created ahead of counting day are not a data update
+            ...(collection === 'live-election-results' && { status: { not_equals: 'pending' } }),
+          },
           select: { updatedAt: true },
         })
         return (res.docs[0] as { updatedAt?: string } | undefined)?.updatedAt || undefined

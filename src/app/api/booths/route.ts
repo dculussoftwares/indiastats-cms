@@ -50,7 +50,7 @@ async function buildBooths(stateCode: string, assemblyId: string | null, distric
     }
 }
 
-const getBooths = unstable_cache(buildBooths, ['booths'], {
+const getBooths = unstable_cache(buildBooths, ['booths-v2'], {
     tags: ['booths'],
     revalidate: DATA_REVALIDATE_SECONDS,
 })

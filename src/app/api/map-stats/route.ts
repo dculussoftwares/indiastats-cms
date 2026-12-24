@@ -117,7 +117,7 @@ async function buildMapStats(stateCode: string) {
     }
 }
 
-const getMapStats = unstable_cache(buildMapStats, ['map-stats'], {
+const getMapStats = unstable_cache(buildMapStats, ['map-stats-v2'], {
     tags: ['assemblies'],
     revalidate: DATA_REVALIDATE_SECONDS,
 })

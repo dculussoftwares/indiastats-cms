@@ -445,7 +445,7 @@ async function _getAssemblyData(stateCode: string, districtSlug: string, assembl
 const getAssemblyData = (stateCode: string, districtSlug: string, assemblySlug: string) =>
   unstable_cache(
     () => _getAssemblyData(stateCode, districtSlug, assemblySlug),
-    ['assembly-data-v6', stateCode, districtSlug, assemblySlug],
+    ['assembly-data-v7', stateCode, districtSlug, assemblySlug],
     {
       tags: [`assembly_${stateCode}_${assemblySlug}`],
       revalidate: 86400, // 24 hours

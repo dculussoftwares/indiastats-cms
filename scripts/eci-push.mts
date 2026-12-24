@@ -1,11 +1,16 @@
 #!/usr/bin/env tsx
 /**
  * ECI Scrape + Push
- * Usage: pnpm eci:push
+ * Usage:
+ *   pnpm eci:push                      # Tamil Nadu, current year
+ *   pnpm eci:push --state=UP --year=2027 --base-url=https://results.eci.gov.in/<ResultFolder>
+ *   pnpm eci:push --state=PB --year=2027 --base-url=https://results.eci.gov.in/<ResultFolder>
  *
- * Scrapes all 234 Tamil Nadu constituency results from ECI website
- * using Playwright (real browser, bypasses Akamai WAF), then writes
- * the data directly to PostgreSQL.
+ * --base-url is the folder that holds the candidateswise-S<code><n>.htm pages. Only Tamil Nadu
+ * 2026 has a built-in one. --headless hides the browser window.
+ *
+ * Scrapes every constituency of one state from the ECI website using Playwright (real browser,
+ * bypasses Akamai WAF), then updates that state's existing rows for that year in PostgreSQL.
  *
  * Requires: chromium installed (pnpm exec playwright install chromium)
  */
@@ -14,16 +19,42 @@ import { chromium } from 'playwright'
 import { createRequire } from 'module'
 
 const require = createRequire(import.meta.url)
-const { Pool } = require('../functions/node_modules/pg')
+const { Pool } = require('pg')
+// Loaded with require: the state configs are CommonJS to Node, so named ESM imports fail
+const { punjabConfig } = require('../src/config/states/punjab') as typeof import('../src/config/states/punjab')
+const { tamilNaduConfig } = require('../src/config/states/tamil-nadu') as typeof import('../src/config/states/tamil-nadu')
+const { uttarPradeshConfig } = require('../src/config/states/uttar-pradesh') as typeof import('../src/config/states/uttar-pradesh')
 
-// Parse --year=NNNN from CLI args, default to current year
-const yearArg = process.argv.find(a => a.startsWith('--year='))
-const ELECTION_YEAR = yearArg ? parseInt(yearArg.split('=')[1]) : new Date().getFullYear()
+const arg = (name: string) =>
+  process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3)
 
-console.log(`📅 Election year: ${ELECTION_YEAR}`)
+const STATES = {
+  TN: { config: tamilNaduConfig, eciCode: 'S22', idPrefix: '' },
+  UP: { config: uttarPradeshConfig, eciCode: 'S24', idPrefix: 'up-' },
+  PB: { config: punjabConfig, eciCode: 'S19', idPrefix: 'pb-' },
+}
+
+const STATE_CODE = (arg('state') ?? 'TN').toUpperCase() as keyof typeof STATES
+if (!Object.hasOwn(STATES, STATE_CODE)) throw new Error(`--state must be one of ${Object.keys(STATES).join(', ')}`)
+const { config: STATE, eciCode: ECI_CODE, idPrefix: ID_PREFIX } = STATES[STATE_CODE]
+const SEATS = STATE.assemblyCount
+
+// --year=NNNN, default current year
+const ELECTION_YEAR = parseInt(arg('year') ?? String(new Date().getFullYear()))
+
+const BASE_URL = (
+  arg('base-url') ??
+  (STATE_CODE === 'TN' && ELECTION_YEAR === 2026 ? 'https://results.eci.gov.in/ResultAcGenMay2026' : '')
+).replace(/\/+$/, '')
+// Without this, one election's pages could be written into another year's rows
+if (!BASE_URL) throw new Error(`--base-url is required for ${STATE_CODE} ${ELECTION_YEAR}`)
+
+console.log(`📅 ${STATE.name} ${ELECTION_YEAR}: ${BASE_URL}`)
 
 const CONN = process.env.DATABASE_URI
 if (!CONN) throw new Error('DATABASE_URI env var is required')
+const LOCAL_DB = ['localhost', '127.0.0.1'].includes(new URL(CONN).hostname)
+const poolConfig = { connectionString: CONN, ssl: LOCAL_DB ? false : { rejectUnauthorized: false } }
 
 // IndexNow lets Bing/Yandex/Seznam recrawl instantly instead of waiting on their normal
 // crawl schedule — valuable on counting day when 234 pages change within minutes.
@@ -48,6 +79,20 @@ const PARTY_NAME_MAP: Record<string, string> = {
   'Makkal Needhi Maiam': 'MNM',
 }
 
+// ECI names for UP / Punjab parties that are not in the state config
+const EXTRA_PARTY_NAMES: Record<string, string> = {
+  'NIRBAL INDIAN SHOSHIT HAMARA AAM DAL': 'NISHAD',
+  'AZAD SAMAJ PARTY (KANSHI RAM)': 'ASPKR',
+  'NONE OF THE ABOVE': 'NOTA',
+}
+
+// Tamil Nadu keeps its own list: its stored codes differ from the state config (e.g. CPIM)
+function partyCodeFor(name: string): string {
+  if (STATE_CODE === 'TN') return PARTY_NAME_MAP[name] || name
+  const key = name.toUpperCase()
+  return STATE.partyNameMap[key] || EXTRA_PARTY_NAMES[key] || name
+}
+
 type Candidate = { name: string; candidateName: string; votes: number }
 type ConstResult = {
   constNo: number
@@ -64,7 +109,7 @@ type ConstResult = {
 async function scrapeAll(): Promise<ConstResult[]> {
   console.log('🌐 Launching browser...')
   const browser = await chromium.launch({
-    headless: false,
+    headless: process.argv.includes('--headless'),
     args: [
       '--disable-blink-features=AutomationControlled',
       '--no-sandbox',
@@ -102,14 +147,18 @@ async function scrapeAll(): Promise<ConstResult[]> {
 
   const results: ConstResult[] = []
 
-  for (let n = 1; n <= 234; n++) {
-    const url = `https://results.eci.gov.in/ResultAcGenMay2026/candidateswise-S22${n}.htm`
+  for (let n = 1; n <= SEATS; n++) {
+    const url = `${BASE_URL}/candidateswise-${ECI_CODE}${n}.htm`
     try {
       await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 })
       await page.waitForTimeout(800)
 
       const text = await page.evaluate(() => document.body.innerText)
       const lines = text.split('\n').map(l => l.trim()).filter(Boolean)
+
+      if (!text.toLowerCase().includes(STATE.name.toLowerCase())) {
+        throw new Error(`page does not mention ${STATE.name}`)
+      }
 
       // Parse round info (handles both "Round: 20 of 23" and "Round: 20/23" formats)
       const roundMatch = text.match(/Round[^:]*:\s*(\d+)\s*(?:\/|of)\s*(\d+)/i)
@@ -162,10 +211,9 @@ async function scrapeAll(): Promise<ConstResult[]> {
 
       results.push({ constNo: n, top, nota, totalVotes, currentRound, totalRounds, status })
 
-      if (n % 20 === 0) console.log(`  Scraped ${n}/234...`)
+      if (n % 20 === 0) console.log(`  Scraped ${n}/${SEATS}...`)
     } catch (e) {
       console.warn(`  ⚠️  Failed to scrape n=${n}: ${(e as Error).message}`)
-      results.push({ constNo: n, top: [], nota: 0, totalVotes: 0, currentRound: 1, totalRounds: 1, status: 'counting' })
     }
   }
 
@@ -178,12 +226,12 @@ async function scrapeAll(): Promise<ConstResult[]> {
 
 async function pushToDB(data: ConstResult[]) {
   console.log('🗄️  Connecting to PostgreSQL...')
-  const pool = new Pool({ connectionString: CONN, ssl: { rejectUnauthorized: false } })
+  const pool = new Pool(poolConfig)
   const client = await pool.connect()
 
   const { rows: parentRows } = await client.query(
     'SELECT id, assembly_id FROM live_election_results WHERE state_code = $1 AND year = $2',
-    ['TN', ELECTION_YEAR]
+    [STATE_CODE, ELECTION_YEAR]
   )
   const idMap: Record<string, string> = {}
   for (const r of parentRows) idMap[r.assembly_id] = r.id
@@ -192,15 +240,16 @@ async function pushToDB(data: ConstResult[]) {
   const updatedAssemblyIds: string[] = []
 
   for (const row of data) {
-    const assemblyId = `ac${String(row.constNo).padStart(3, '0')}`
+    const assemblyId = `${ID_PREFIX}ac${String(row.constNo).padStart(3, '0')}`
     const parentId = idMap[assemblyId]
-    if (!parentId) { skipped++; continue }
+    // No votes on the page (not started, error page): leave the row as it is
+    if (!parentId || !row.top.some(c => c.votes > 0)) { skipped++; continue }
 
     await client.query('DELETE FROM live_election_results_parties WHERE _parent_id = $1', [parentId])
 
     for (let i = 0; i < row.top.length; i++) {
       const c = row.top[i]
-      const partyCode = PARTY_NAME_MAP[c.name] || c.name
+      const partyCode = partyCodeFor(c.name)
       const uuid = crypto.randomUUID()
       await client.query(
         'INSERT INTO live_election_results_parties (_order, _parent_id, id, name, candidate_name, votes) VALUES ($1,$2,$3,$4,$5,$6)',
@@ -227,18 +276,18 @@ async function pushToDB(data: ConstResult[]) {
   console.log(`✅ Updated ${updated} constituencies, skipped ${skipped}`)
 
   // Summary
-  const pool2 = new Pool({ connectionString: CONN, ssl: { rejectUnauthorized: false } })
+  const pool2 = new Pool(poolConfig)
   const { rows } = await pool2.query(
-    `SELECT status, count(*) FROM live_election_results WHERE state_code='TN' AND year=$1 GROUP BY status ORDER BY count DESC`,
-    [ELECTION_YEAR]
+    `SELECT status, count(*) FROM live_election_results WHERE state_code=$1 AND year=$2 GROUP BY status ORDER BY count DESC`,
+    [STATE_CODE, ELECTION_YEAR]
   )
   const { rows: partyRows } = await pool2.query(
     `SELECT p.name, count(*) as seats
      FROM live_election_results_parties p
      JOIN live_election_results e ON e.id = p._parent_id
-     WHERE e.state_code='TN' AND e.year=$1 AND p._order=1
+     WHERE e.state_code=$1 AND e.year=$2 AND p._order=1
      GROUP BY p.name ORDER BY seats DESC LIMIT 8`,
-    [ELECTION_YEAR]
+    [STATE_CODE, ELECTION_YEAR]
   )
   await pool2.end()
 
@@ -251,21 +300,22 @@ async function pushToDB(data: ConstResult[]) {
 // ── IndexNow ─────────────────────────────────────────────────────────────────
 
 async function submitToIndexNow(assemblyIds: string[]) {
-  if (!assemblyIds.length) return
+  // A local database means a rehearsal: don't ping search engines
+  if (!assemblyIds.length || LOCAL_DB) return
   try {
-    const pool = new Pool({ connectionString: CONN, ssl: { rejectUnauthorized: false } })
+    const pool = new Pool(poolConfig)
     const { rows } = await pool.query(
       `SELECT a.assembly_id, a.slug AS assembly_slug, d.slug AS district_slug
        FROM assemblies a
        JOIN districts d ON d.district_id = a.district_id
-       WHERE a.assembly_id = ANY($1) AND a.state_code = 'TN'`,
-      [assemblyIds]
+       WHERE a.assembly_id = ANY($1) AND a.state_code = $2`,
+      [assemblyIds, STATE_CODE]
     )
     await pool.end()
 
     const urlList = rows
       .filter((r: any) => r.assembly_slug && r.district_slug)
-      .map((r: any) => `https://${SITE_HOST}/tamil-nadu/assembly/${r.district_slug}/${r.assembly_slug}`)
+      .map((r: any) => `https://${SITE_HOST}/${STATE.slug}/assembly/${r.district_slug}/${r.assembly_slug}`)
 
     if (!urlList.length) {
       console.warn('⚠️  IndexNow: no resolvable URLs, skipping')

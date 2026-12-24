@@ -53,7 +53,9 @@ function StateResult({ state }: { state: HomeState }) {
   const base = `/${state.slug}`
   const links = [
     { label: `${state.name} dashboard`, href: `${base}/dashboard`, track: 'dashboard' },
-    { label: 'Result map', href: `${base}/election-results`, track: 'election_results' },
+    ...(state.hasResultMap
+      ? [{ label: 'Result map', href: `${base}/election-results`, track: 'election_results' }]
+      : []),
     {
       label: `${state.year} analysis`,
       href: `${base}/election-analysis/${state.year}`,

@@ -39,6 +39,8 @@ export interface HomeState {
   majority: number
   /** Parties with seats, most first */
   parties: HomeParty[]
+  /** The results-map page redirects away until a state has counting data */
+  hasResultMap: boolean
   seats: HomeSeat[]
 }
 
@@ -81,7 +83,7 @@ async function _getHomeData(): Promise<HomeData> {
   const states = await Promise.all(
     getAllStates().map(async (state): Promise<HomeState> => {
       const year = getLatestElectionYear(state)!
-      const [assemblies, results] = await Promise.all([
+      const [assemblies, results, counted] = await Promise.all([
         payload.find({
           collection: 'assemblies',
           where: { stateCode: { equals: state.code } },
@@ -95,6 +97,10 @@ async function _getHomeData(): Promise<HomeData> {
           pagination: false,
           depth: 0,
           select: { assemblyId: true, candidateName: true, candidateParty: true, candidateVotes: true },
+        }),
+        payload.count({
+          collection: 'live-election-results',
+          where: { stateCode: { equals: state.code }, status: { not_equals: 'pending' } },
         }),
       ])
 
@@ -153,6 +159,7 @@ async function _getHomeData(): Promise<HomeData> {
             seats: count,
           }))
           .sort((a, b) => b.seats - a.seats),
+        hasResultMap: counted.totalDocs > 0,
         seats,
       }
     }),
@@ -166,7 +173,7 @@ async function _getHomeData(): Promise<HomeData> {
   }
 }
 
-export const getHomeData = unstable_cache(_getHomeData, ['home-data-v3'], {
+export const getHomeData = unstable_cache(_getHomeData, ['home-data-v4'], {
   tags: ['home', 'assemblies'],
   revalidate: 86400, // 24 hours
 })
