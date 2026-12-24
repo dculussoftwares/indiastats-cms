@@ -87,7 +87,7 @@ async function buildCasteData(
     }
 }
 
-const getCasteData = unstable_cache(buildCasteData, ['caste-data'], {
+const getCasteData = unstable_cache(buildCasteData, ['caste-data-v2'], {
     tags: ['caste-census', 'assemblies'],
     revalidate: DATA_REVALIDATE_SECONDS,
 })

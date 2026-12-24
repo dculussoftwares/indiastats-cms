@@ -18,23 +18,16 @@ interface Props {
 }
 
 /**
- * Newest year with live-result rows for the state. With `withResults`, only years where
- * counting has started (rows past 'pending') count, so pre-created rows for a future
- * election are ignored. The page renders that year and the metadata names the same year.
+ * Newest year where counting has started (rows past 'pending'), so rows created ahead of a
+ * future election stay hidden. The page renders that year and the metadata names the same year.
  */
-// Memoized per request with primitive args, so metadata and page share one answer
-const getResultsYear = cache(async function getResultsYear(
-  stateCode: string,
-  withResults: boolean,
-): Promise<number | null> {
+// Memoized per request with a primitive arg, so metadata and page share one answer
+const getResultsYear = cache(async function getResultsYear(stateCode: string): Promise<number | null> {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'live-election-results',
     where: {
-      and: [
-        { stateCode: { equals: stateCode } },
-        ...(withResults ? [{ status: { not_equals: 'pending' } }] : []),
-      ],
+      and: [{ stateCode: { equals: stateCode } }, { status: { not_equals: 'pending' } }],
     },
     sort: '-year',
     limit: 1,
@@ -53,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const baseUrl = getServerSideURL()
   const canonicalUrl = `${baseUrl}/${stateSlug}/election-results`
   const ogImageUrl = `${baseUrl}/api/og/state/${stateSlug}`
-  const year = await getResultsYear(stateConfig.code, true)
+  const year = await getResultsYear(stateConfig.code)
   const yearLabel = year ? ` ${year}` : ''
   const title = `${stateConfig.name} Election Results${yearLabel}: Seat Map & Party Tally`
   const description = `${stateConfig.name} assembly election results${yearLabel}: interactive map with seat counts, party tallies and constituency-level results.`
@@ -103,10 +96,7 @@ export default async function ElectionResultsPage({ params }: Props) {
     notFound()
   }
 
-  const year =
-    (await getResultsYear(stateConfig.code, true)) ??
-    (await getResultsYear(stateConfig.code, false)) ??
-    2026
+  const year = (await getResultsYear(stateConfig.code)) ?? 2026
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'live-election-results',

@@ -13,7 +13,7 @@ export type {
   DistrictGenderProfile,
 } from '@/lib/electionAnalysis'
 
-const getElectionAnalysis = unstable_cache(computeElectionAnalysis, ['election-analysis'], {
+const getElectionAnalysis = unstable_cache(computeElectionAnalysis, ['election-analysis-v2'], {
   tags: ['election-history', 'assemblies', 'districts'],
   revalidate: DATA_REVALIDATE_SECONDS,
 })

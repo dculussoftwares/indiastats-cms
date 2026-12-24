@@ -31,9 +31,12 @@ export const formatCount = (n: number): string => n.toLocaleString('en-IN')
 
 export function boothNumber(boothId: string, assemblyId: string): string {
   // boothId = "ac" + 3-digit seat + booth no. (e.g. "ac001183"); assemblyId is "ac001" (TN) or "up-ac001" (UP).
+  // PB boothIds carry the whole assemblyId ("pb-ac001001"), so try that before the bare seat code.
   const seat = assemblyId.match(/ac\d+$/i)?.[0]
-  if (seat && boothId.toLowerCase().startsWith(seat.toLowerCase()) && boothId.length > seat.length) {
-    return boothId.slice(seat.length).replace(/^0+(?=\d)/, '')
+  for (const prefix of [assemblyId, seat]) {
+    if (prefix && boothId.toLowerCase().startsWith(prefix.toLowerCase()) && boothId.length > prefix.length) {
+      return boothId.slice(prefix.length).replace(/^0+(?=\d)/, '')
+    }
   }
   return boothId
 }

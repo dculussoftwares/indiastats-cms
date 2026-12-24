@@ -62,6 +62,31 @@ export default function MethodologyPage() {
 
         <section>
           <h2 className="text-2xl font-semibold mb-4 border-l-4 border-red-600 pl-3">
+            Uttar Pradesh: Map and Local Place Credits
+          </h2>
+          <ul>
+            <li>
+              Constituency boundaries: adapted (simplified, attributes updated) from{' '}
+              <a href="https://github.com/datameet/maps/tree/master/assembly-constituencies" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                DataMeet
+              </a>,{' '}
+              <a href="https://creativecommons.org/licenses/by/2.5/in/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                CC BY 2.5 India
+              </a>
+              . The boundaries are approximate and are not an official delimitation record.
+            </li>
+            <li>
+              Local places on some constituency pages: ©{' '}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">
+                OpenStreetMap contributors
+              </a>
+              , ODbL. These lists are not complete.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-semibold mb-4 border-l-4 border-red-600 pl-3">
             Punjab: Sources and Credits
           </h2>
           <p>
