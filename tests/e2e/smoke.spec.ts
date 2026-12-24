@@ -14,8 +14,8 @@ test.describe('Production Smoke Test', () => {
     await expect(page.locator('a[href="/"]').first()).toContainText('IndiaStats');
     
     // Check for main heading
-    await expect(page.locator('h1')).toContainText('IndiaStats');
-    await expect(page.locator('text=The most comprehensive')).toBeVisible();
+    await expect(page.locator('h1')).toContainText('Assembly election results');
+    await expect(page.getByRole('combobox', { name: 'Find your constituency' })).toBeVisible();
     
     // Check for search button
     const searchBtn = page.locator('button[aria-label*="Search"]');
@@ -141,7 +141,7 @@ test.describe('Production Smoke Test', () => {
     await page.goto(BASE_URL);
     
     // Check if main content is still visible
-    await expect(page.locator('h1').first()).toContainText('IndiaStats', { timeout: 15000 });
+    await expect(page.locator('h1').first()).toContainText('Assembly election results', { timeout: 15000 });
     
     // Check if menu button is visible (if applicable)
     // const menuBtn = page.locator('button[aria-label="Menu"]');

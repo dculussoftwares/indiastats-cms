@@ -35,13 +35,13 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
   return (
     <header
       className={`sticky top-0 z-[1100] border-t-4 border-red-600 shadow-sm ${
-        isHomepage ? 'bg-[#1a1a2e]' : 'bg-background'
+        isHomepage ? 'bg-white dark:bg-[#0b0d11]' : 'bg-background'
       }`}
       {...(theme ? { 'data-theme': theme } : {})}
     >
       <div className="container py-6 flex justify-between">
         <Link href="/">
-          <Logo variant={isHomepage ? 'light' : 'auto'} />
+          <Logo variant="auto" />
         </Link>
         <HeaderNav data={data} />
       </div>

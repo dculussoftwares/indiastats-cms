@@ -64,6 +64,7 @@ export const uttarPradeshConfig: StateConfig = {
 
   voterComparisonYears: { current: 2022, previous: 2017 },
   formerBoundaryYears: [2007, 2002],
+  reservedSeatsPage: { stSeats: [402, 403] },
 
   historyStartYear: 1951,
 

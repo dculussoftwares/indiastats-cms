@@ -72,6 +72,8 @@ export const punjabConfig: StateConfig = {
 
   voterComparisonYears: { current: 2022, previous: 2017 },
   formerBoundaryYears: [2007, 2002],
+  // Punjab has no Scheduled Tribe seats
+  reservedSeatsPage: { stSeats: [] },
 
   historyStartYear: 2002,
 

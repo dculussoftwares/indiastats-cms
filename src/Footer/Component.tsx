@@ -37,6 +37,9 @@ function getSiteLinkColumns(): { heading: string; links: FooterLink[] }[] {
         href: `${base}/election-analysis/${latestYear}`,
       })
     }
+    if (state.reservedSeatsPage) {
+      links.push({ label: 'Reserved constituencies', href: `${base}/reserved-constituencies` })
+    }
     if (CASTE_DEMOGRAPHICS_STATES.has(state.code)) {
       links.push({ label: 'Caste demographics', href: `${base}/caste-demographics` })
     }
