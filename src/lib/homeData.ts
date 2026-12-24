@@ -175,5 +175,5 @@ async function _getHomeData(): Promise<HomeData> {
 
 export const getHomeData = unstable_cache(_getHomeData, ['home-data-v4'], {
   tags: ['home', 'assemblies'],
-  revalidate: 86400, // 24 hours
+  revalidate: 3600, // 1 hour, so the results-map link appears soon after counting starts
 })
