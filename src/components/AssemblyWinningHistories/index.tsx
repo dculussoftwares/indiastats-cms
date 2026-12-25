@@ -1,6 +1,7 @@
 'use client'
 import * as React from 'react'
 import Image from 'next/image'
+import { PartyImage } from '@/components/PartyImage'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 
@@ -96,8 +97,8 @@ export function AssemblyWinningHistories({ electionHistory }: AssemblyWinningHis
                 </div>
               )}
             </div>
-            <Image
-              src={`/images/${topParties[0].party}.png`}
+            <PartyImage
+              party={topParties[0].party}
               alt={`${topParties[0].party} logo`}
               width={40}
               height={30}
@@ -139,8 +140,8 @@ export function AssemblyWinningHistories({ electionHistory }: AssemblyWinningHis
                 </div>
               )}
             </div>
-            <Image
-              src={`/images/${topParties[1].party}.png`}
+            <PartyImage
+              party={topParties[1].party}
               alt={`${topParties[1].party} logo`}
               width={40}
               height={30}

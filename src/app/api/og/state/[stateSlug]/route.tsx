@@ -177,14 +177,17 @@ export async function GET(
             {[
               { label: 'Districts', value: districtsCount, color: '#3b82f6' },
               { label: 'Constituencies', value: assembliesCount, color: '#ef4444' },
-              { label: 'Polling Booths', value: totalBooths.toLocaleString('en-IN'), color: '#10b981' },
+              // No booth data for some states: leave the tile out rather than show 0
+              ...(totalBooths
+                ? [{ label: 'Polling Booths', value: totalBooths.toLocaleString('en-IN'), color: '#10b981' }]
+                : []),
             ].map((stat, i) => (
               <div
                 key={i}
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  width: 'calc(50% - 8px)',
+                  width: '48%',
                   backgroundColor: 'rgba(30, 41, 59, 0.5)',
                   padding: '20px',
                   borderRadius: 24,
@@ -211,7 +214,7 @@ export async function GET(
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                width: 'calc(50% - 8px)',
+                width: '48%',
                 backgroundColor: 'rgba(239, 68, 68, 0.15)',
                 padding: '16px',
                 borderRadius: 24,

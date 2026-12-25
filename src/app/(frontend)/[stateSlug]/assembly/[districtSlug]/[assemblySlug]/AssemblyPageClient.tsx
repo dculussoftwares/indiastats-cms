@@ -2,7 +2,7 @@
 import * as React from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import Image from 'next/image'
+import { PartyImage } from '@/components/PartyImage'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { PopulationChangeCard } from '@/components/PopulationChangeCard'
@@ -442,8 +442,8 @@ export function AssemblyPageClient({ data, stateSlug }: AssemblyPageClientProps)
                     </span>
 
                     {/* Party Logo */}
-                    <Image
-                      src={`/images/${election.winnerParty}.png`}
+                    <PartyImage
+                      party={election.winnerParty}
                       alt={`${election.winnerParty} logo`}
                       width={45}
                       height={35}

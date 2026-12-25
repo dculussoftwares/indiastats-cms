@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 
 import { track } from '@/analytics'
+import { reloadIfStaleChunk } from '@/utilities/staleChunk'
 
 interface Props {
   error: Error & { digest?: string }
@@ -16,8 +17,10 @@ export default function StateError({ error, reset }: Props) {
       page_name: 'State page error',
       error_type: 'render_error',
       error_message: String(error?.message ?? '').slice(0, 200),
+      error_stack: error?.stack?.slice(0, 1000),
       error_digest: error?.digest,
     })
+    reloadIfStaleChunk(error)
   }, [error])
 
   return (

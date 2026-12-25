@@ -248,6 +248,7 @@ export function AnalyticsTracker() {
         error_message: message.slice(0, 200),
         error_source: source ? source.split('?')[0]?.split('/').slice(-2).join('/') : undefined,
         error_line: event.lineno || undefined,
+        error_stack: event.error?.stack?.slice(0, 1000),
       })
     }
 
@@ -255,7 +256,11 @@ export function AnalyticsTracker() {
       const reason = event.reason
       const message = reason instanceof Error ? reason.message : String(reason ?? '')
       if (/AbortError|aborted/i.test(message)) return
-      report({ error_type: 'unhandled_rejection', error_message: message.slice(0, 200) })
+      report({
+        error_type: 'unhandled_rejection',
+        error_message: message.slice(0, 200),
+        error_stack: reason instanceof Error ? reason.stack?.slice(0, 1000) : undefined,
+      })
     }
 
     document.addEventListener('click', onClick, { capture: true })

@@ -1,6 +1,7 @@
 'use client'
 import * as React from 'react'
 import Image from 'next/image'
+import { PartyImage } from '@/components/PartyImage'
 import { Card, CardContent } from '@/components/ui/card'
 import { Trophy, Users } from 'lucide-react'
 import {
@@ -240,8 +241,8 @@ export function MostWinningPartiesCard({
             </div>
 
             <div className="flex items-center justify-center gap-2 mb-2">
-              <Image
-                src={`/images/${topParties[0].party}.png`}
+              <PartyImage
+                party={topParties[0].party}
                 alt={`${topParties[0].party} logo`}
                 width={28}
                 height={22}
@@ -296,8 +297,8 @@ export function MostWinningPartiesCard({
             </div>
 
             <div className="flex items-center justify-center gap-2 mb-2">
-              <Image
-                src={`/images/${topParties[1].party}.png`}
+              <PartyImage
+                party={topParties[1].party}
                 alt={`${topParties[1].party} logo`}
                 width={28}
                 height={22}

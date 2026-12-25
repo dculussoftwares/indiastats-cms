@@ -1,6 +1,14 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 
+import { readdirSync } from 'fs'
+
 import redirects from './redirects.js'
+
+// Parties that have a logo in public/images, so the app never asks the image optimiser for a missing file
+const PARTY_LOGOS = readdirSync(new URL('./public/images', import.meta.url))
+  .filter((file) => file.endsWith('.png'))
+  .map((file) => file.slice(0, -4))
+  .join('|')
 
 const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -12,6 +20,7 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const nextConfig = {
   output: 'standalone', // Required for Docker deployment
   poweredByHeader: false,
+  env: { PARTY_LOGOS },
   // Next 15 streams generateMetadata output into <body> for every user agent
   // except "HTML-limited" bots, and it treats Googlebot as a JS bot. Our
   // <title>, description and rel=canonical therefore landed in <body> for

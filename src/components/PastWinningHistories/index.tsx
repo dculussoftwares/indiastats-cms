@@ -1,7 +1,7 @@
 'use client'
 import * as React from 'react'
 import { useState } from 'react'
-import Image from 'next/image'
+import { PartyImage } from '@/components/PartyImage'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Trophy, TrendingUp, Target, Flame, ChevronDown, ChevronUp } from 'lucide-react'
@@ -216,8 +216,8 @@ export function PastWinningHistories({ electionHistory, earlierSeat }: PastWinni
                         boxShadow: isExpanded ? `0 0 16px ${partyColor}60` : undefined,
                       }}
                     >
-                      <Image
-                        src={`/images/${election.winnerParty}.png`}
+                      <PartyImage
+                        party={election.winnerParty}
                         alt={election.winnerParty}
                         width={isExpanded ? 48 : 36}
                         height={isExpanded ? 48 : 36}
@@ -324,8 +324,8 @@ export function PastWinningHistories({ electionHistory, earlierSeat }: PastWinni
                           className="w-16 h-16 rounded-full overflow-hidden border-4 shadow-lg"
                           style={{ borderColor: partyColor }}
                         >
-                          <Image
-                            src={`/images/${election.winnerParty}.png`}
+                          <PartyImage
+                            party={election.winnerParty}
                             alt={election.winnerParty}
                             width={64}
                             height={64}
@@ -355,8 +355,8 @@ export function PastWinningHistories({ electionHistory, earlierSeat }: PastWinni
                                 className="w-10 h-10 rounded-lg overflow-hidden border-2"
                                 style={{ borderColor: runnerColor }}
                               >
-                                <Image
-                                  src={`/images/${candidate.party}.png`}
+                                <PartyImage
+                                  party={candidate.party}
                                   alt={candidate.party}
                                   width={40}
                                   height={40}
